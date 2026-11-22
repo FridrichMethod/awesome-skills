@@ -4445,6 +4445,10 @@
       "description": "Master Godot 4 GDScript patterns including signals, scenes, state machines, and optimization. Use when building Godot games, implementing game systems, or learning GDScript best practices.",
       "name": "godot-gdscript-patterns"
     },
+    "godot-gdscript-patterns--wshobson-agents--c3101f917f": {
+      "description": "Master Godot 4 GDScript patterns including signals, scenes, state machines, and optimization. Use when building Godot games, implementing game systems, or learning GDScript best practices.",
+      "name": "godot-gdscript-patterns"
+    },
     "golang-patterns": {
       "description": "Idiomatic Go patterns, best practices, and conventions for building robust, efficient, and maintainable Go applications.",
       "name": "golang-patterns"
@@ -5881,6 +5885,10 @@
       "description": "Turn research papers or inventor materials into evidence-grounded Chinese invention patent drafts and technical disclosures. Use for 技术交底书、专利撰写、现有技术对比 and Chinese DOCX patent packages; not general manuscript writing.",
       "name": "nature-paper-to-patent"
     },
+    "nature-paper-to-patent--nature-skills--cae7b9e55f": {
+      "description": "Turn research papers or inventor materials into evidence-grounded Chinese invention patent drafts and technical disclosures. Use for 技术交底书、专利撰写、现有技术对比 and Chinese DOCX patent packages; not general manuscript writing.",
+      "name": "nature-paper-to-patent"
+    },
     "nature-paper-trans": {
       "description": "将英文论文 PDF 的指定页面或全文逐页翻译为简体中文图片型 PDF，尽量保留原文的版式、分栏、图表和公式；最终仅交付中文 PDF。用于论文阅读翻译，不用于可编辑 Word 重建或逐字审校。",
       "name": "nature-paper-trans"
@@ -5921,11 +5929,19 @@
       "description": "Create source-grounded Chinese-English paper readers with aligned text, figures, tables, and equations. Use for 全文翻译、中英文对照、论文精读 or source-linked questions about a paper; respect a requested excerpt or question without generating a full reader.",
       "name": "nature-reader"
     },
+    "nature-reader--nature-skills--7369dabcd2": {
+      "description": "Create source-grounded Chinese-English paper readers with aligned text, figures, tables, and equations. Use for 全文翻译、中英文对照、论文精读 or source-linked questions about a paper; respect a requested excerpt or question without generating a full reader.",
+      "name": "nature-reader"
+    },
     "nature-ref-verifier": {
       "description": "对学术文献逐条执行多源交叉验证，逐字段对比作者、标题、年份、卷期、页码， 标记卷年/DOI年冲突、作者顺序异常、页码偏差等问题，输出结构化验证报告。 可批量处理整篇论文/开题报告的参考文献列表，也可单条校验，支持与 Zotero 同步修正。",
       "name": "nature-ref-verifier"
     },
     "nature-response": {
+      "description": "Draft, audit, or revise responses to peer review, revision cover letters, and marked-manuscript or LaTeX revision packages. Use for 审稿意见回复、逐点回复、返修信、 rebuttals and edits to existing response drafts. Initial-submission materials belong to nature-writing; simulated peer review belongs to nature-reviewer.",
+      "name": "nature-response"
+    },
+    "nature-response--nature-skills--62a0201fb5": {
       "description": "Draft, audit, or revise responses to peer review, revision cover letters, and marked-manuscript or LaTeX revision packages. Use for 审稿意见回复、逐点回复、返修信、 rebuttals and edits to existing response drafts. Initial-submission materials belong to nature-writing; simulated peer review belongs to nature-reviewer.",
       "name": "nature-response"
     },
@@ -6398,6 +6414,10 @@
       "name": "paypal-integration"
     },
     "pci-compliance": {
+      "description": "Implement PCI DSS compliance requirements for secure handling of payment card data and payment systems. Use when securing payment processing, achieving PCI compliance, or implementing payment card security measures.",
+      "name": "pci-compliance"
+    },
+    "pci-compliance--wshobson-agents--84068fd48e": {
       "description": "Implement PCI DSS compliance requirements for secure handling of payment card data and payment systems. Use when securing payment processing, achieving PCI compliance, or implementing payment card security measures.",
       "name": "pci-compliance"
     },
