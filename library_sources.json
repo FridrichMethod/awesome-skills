@@ -12,7 +12,7 @@
         "current": true,
         "path": "skills/13c-metabolic-flux",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -85,14 +85,14 @@
       "academic-paper",
       "academic-paper--imbad-academic--73667df0a3"
     ],
-    "digest": "6ac661a167243e7df228a21b5d91c3bca22ff59548bd6b00305cb9a686534d47",
+    "digest": "3a4c826be3779c59f128c3c8cb327032616184947c5b96593468fdbea22a55ea",
     "name": "academic-paper",
     "origins": [
       {
         "current": true,
         "path": "academic-paper",
         "repository": "https://github.com/Imbad0202/academic-research-skills.git",
-        "revision": "5fd230a44a0ee089674d96517cb65ea52694c8d8"
+        "revision": "2ca37dc0feced1c915b0224027fb5acc399ad8f2"
       }
     ]
   },
@@ -116,14 +116,14 @@
       "academic-paper-reviewer",
       "academic-paper-reviewer--imbad-academic--277487101b"
     ],
-    "digest": "95cd7eb44f3a3b5111094016796e5aa5b66daf81d98246f6d46c1fc436d55105",
+    "digest": "631929c81cbba6c3bb44774892c333c3b1f867074b11e2438de7bbcf127544d7",
     "name": "academic-paper-reviewer",
     "origins": [
       {
         "current": true,
         "path": "academic-paper-reviewer",
         "repository": "https://github.com/Imbad0202/academic-research-skills.git",
-        "revision": "5fd230a44a0ee089674d96517cb65ea52694c8d8"
+        "revision": "2ca37dc0feced1c915b0224027fb5acc399ad8f2"
       }
     ]
   },
@@ -147,14 +147,14 @@
       "academic-pipeline",
       "academic-pipeline--imbad-academic--cbc2ab73c3"
     ],
-    "digest": "76ac59e1f9c8977c8de74efb9823a965e2cfe647a9e4b40a1f81137161dad820",
+    "digest": "b77968c999293a7fc305ea44403d9e7f466a582affb1e858c15b198804bb7b86",
     "name": "academic-pipeline",
     "origins": [
       {
         "current": true,
         "path": "academic-pipeline",
         "repository": "https://github.com/Imbad0202/academic-research-skills.git",
-        "revision": "5fd230a44a0ee089674d96517cb65ea52694c8d8"
+        "revision": "2ca37dc0feced1c915b0224027fb5acc399ad8f2"
       }
     ]
   },
@@ -191,7 +191,7 @@
         "current": true,
         "path": "research-toolkit/skills/academic-writing",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -230,7 +230,7 @@
         "current": true,
         "path": "external_plugins/discord/skills/access",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -247,7 +247,7 @@
         "current": true,
         "path": "external_plugins/telegram/skills/access",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -264,7 +264,7 @@
         "current": true,
         "path": "external_plugins/imessage/skills/access",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -285,7 +285,7 @@
         "current": true,
         "path": "plugins/ui-design/skills/accessibility-compliance",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -301,7 +301,7 @@
         "current": true,
         "path": "dev-toolkit/skills/accessibility-compliance",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -373,7 +373,7 @@
         "current": true,
         "path": "skills/adaptyv",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -459,7 +459,7 @@
         "current": true,
         "path": "skills/aeon",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -487,7 +487,7 @@
         "current": true,
         "path": "plugins/plugin-dev/skills/agent-development",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -565,7 +565,7 @@
         "current": true,
         "path": "plugins/skill-forge-essentials/skills/ai-debt-detector",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -624,7 +624,7 @@
         "current": true,
         "path": "journalism-core/skills/ai-writing-detox",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -641,7 +641,7 @@
         "current": true,
         "path": "plugins/data-engineering/skills/airflow-dag-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -1037,7 +1037,7 @@
         "current": true,
         "path": "skills/alphagenome",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -1228,7 +1228,7 @@
         "current": true,
         "path": "skills/analytical-method-validation",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -1294,7 +1294,7 @@
         "current": true,
         "path": "plugins/framework-migration/skills/angular-migration",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -1311,7 +1311,7 @@
         "current": true,
         "path": "skills/anndata",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -1379,7 +1379,7 @@
         "current": true,
         "path": "plugins/reverse-engineering/skills/anti-reversing-techniques",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -1438,7 +1438,7 @@
         "current": true,
         "path": "plugins/backend-development/skills/api-design-principles",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -1455,7 +1455,7 @@
         "current": true,
         "path": "security-toolkit/skills/api-hardening",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -1472,7 +1472,7 @@
         "current": true,
         "path": "skills/arbor",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -1489,7 +1489,7 @@
         "current": true,
         "path": "skills/arboreto",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -1537,7 +1537,7 @@
         "current": true,
         "path": "plugins/documentation-generation/skills/architecture-decision-records",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -1574,7 +1574,7 @@
         "current": true,
         "path": "plugins/backend-development/skills/architecture-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -1749,7 +1749,7 @@
         "current": true,
         "path": "skills/astropy",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -1797,7 +1797,7 @@
         "current": true,
         "path": "plugins/python-development/skills/async-python-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -1885,6 +1885,18 @@
       }
     ]
   },
+  "attack-surface-analysis": {
+    "digest": "3bc9ae8549abbee66d7730e9a2f608b361eab635ac12234b7c856984f93b4d91",
+    "name": "attack-surface-analysis",
+    "origins": [
+      {
+        "current": true,
+        "path": "plugins/claude-security/skills/attack-surface-analysis",
+        "repository": "https://github.com/anthropics/claude-plugins-official.git",
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
+      }
+    ]
+  },
   "attack-tree-construction": {
     "digest": "addfebde89aebb0565d622ef393035e39bd6750aa4b834466133c96ac761d161",
     "name": "attack-tree-construction",
@@ -1898,7 +1910,7 @@
         "current": true,
         "path": "plugins/security-scanning/skills/attack-tree-construction",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -1929,7 +1941,7 @@
         "current": true,
         "path": "plugins/developer-essentials/skills/auth-implementation-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -2006,7 +2018,7 @@
         "current": true,
         "path": "skills/autoskill",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -2023,7 +2035,7 @@
         "current": true,
         "path": "plugins/avoid-ai-writing/skills/avoid-ai-writing",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -2051,7 +2063,7 @@
         "current": true,
         "path": "plugins/quantitative-trading/skills/backtesting-frameworks",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -2192,7 +2204,7 @@
         "current": true,
         "path": "plugins/shell-scripting/skills/bash-defensive-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -2330,7 +2342,7 @@
         "current": true,
         "path": "plugins/shell-scripting/skills/bats-testing-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -2392,7 +2404,7 @@
         "current": true,
         "path": "plugins/developer-essentials/skills/bazel-build-optimization",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -2502,7 +2514,7 @@
         "current": true,
         "path": "plugins/before-you-build/skills/before-you-build",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -2539,7 +2551,7 @@
         "current": true,
         "path": "skills/benchling-integration",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -2556,7 +2568,7 @@
         "current": true,
         "path": "skills/bgpt-paper-search",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -2573,7 +2585,7 @@
         "current": true,
         "path": "skills/bids",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -2611,7 +2623,7 @@
         "current": true,
         "path": "plugins/payment-processing/skills/billing-automation",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -2628,7 +2640,7 @@
         "current": true,
         "path": "plugins/reverse-engineering/skills/binary-analysis-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -8778,7 +8790,7 @@
         "current": true,
         "path": "skills/biopython",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -8846,7 +8858,7 @@
         "current": true,
         "path": "skills/bioservices",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -8933,7 +8945,7 @@
         "current": true,
         "path": "plugins/block-no-verify/skills/block-no-verify-hook",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -9049,7 +9061,7 @@
         "current": true,
         "path": "superjawn/skills/brainstorming",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -9100,7 +9112,7 @@
         "current": true,
         "path": "plugins/brand-landingpage/skills/brand-landingpage",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -9117,7 +9129,7 @@
         "current": true,
         "path": "journalism-core/skills/brazil-records-requests",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -9129,7 +9141,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/breakdown-diagnosis",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -9141,7 +9153,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/breakdown-to-next-report",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -9175,7 +9187,7 @@
         "current": true,
         "path": "plugins/mcp-server-dev/skills/build-mcp-app",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -9192,7 +9204,7 @@
         "current": true,
         "path": "plugins/mcp-server-dev/skills/build-mcp-server",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -9209,7 +9221,7 @@
         "current": true,
         "path": "plugins/mcp-server-dev/skills/build-mcpb",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -9259,7 +9271,7 @@
         "current": true,
         "path": "skills/bulk-rnaseq",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -9420,7 +9432,7 @@
         "current": true,
         "path": "skills/cantera",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -9454,7 +9466,7 @@
         "current": true,
         "path": "plugins/cwc-makers/skills/cardputer-buddy",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -9754,7 +9766,7 @@
         "current": true,
         "path": "skills/cellprofiler",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -9839,7 +9851,7 @@
         "current": true,
         "path": "skills/cellxgene-census",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -9894,7 +9906,7 @@
         "current": true,
         "path": "plugins/documentation-generation/skills/changelog-automation",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -9906,7 +9918,7 @@
         "current": true,
         "path": "newsroom-agent-ops/skills/chat-mention-triage",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -9934,7 +9946,7 @@
         "current": true,
         "path": "plugins/llm-finetuning/skills/checkpoint-promotion",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -10215,6 +10227,18 @@
       }
     ]
   },
+  "ci-review": {
+    "digest": "c8e393d7a72930fc8f638ec8ed0b2c2d23264edf4cfb8e3e332bd9252562f100",
+    "name": "ci-review",
+    "origins": [
+      {
+        "current": true,
+        "path": "plugins/claude-security/skills/ci-review",
+        "repository": "https://github.com/anthropics/claude-plugins-official.git",
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
+      }
+    ]
+  },
   "circadian-rhythms": {
     "digest": "3b79b94998289c882da9902966b118a4d25d7afd5eaccc1f4362c2c063f403a4",
     "name": "bio-temporal-genomics-circadian-rhythms",
@@ -10266,7 +10290,7 @@
         "current": true,
         "path": "skills/cirq",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -10305,7 +10329,7 @@
         "current": true,
         "path": "skills/citation-management",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -10400,7 +10424,7 @@
         "current": true,
         "path": "plugins/claude-code-setup/skills/claude-automation-recommender",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -10428,7 +10452,7 @@
         "current": true,
         "path": "plugins/claude-md-management/skills/claude-md-improver",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -10465,11 +10489,15 @@
         "current": true,
         "path": "dev-toolkit/skills/claude-md-updater",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
   "claude-security": {
+    "conflicts": [
+      "claude-security",
+      "claude-security--anthropics-plugins--dad3fe196b"
+    ],
     "digest": "3a94339de53f55aff4535ce65bb2788ae3e8d0c6f8dc639c06829266230580c9",
     "name": "claude-security",
     "origins": [
@@ -10479,10 +10507,26 @@
         "path": "skills/claude-security"
       },
       {
-        "current": true,
+        "current": false,
         "path": "plugins/claude-security/skills/claude-security",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
         "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+      }
+    ]
+  },
+  "claude-security--anthropics-plugins--dad3fe196b": {
+    "conflicts": [
+      "claude-security",
+      "claude-security--anthropics-plugins--dad3fe196b"
+    ],
+    "digest": "1e7af4e27ebc79226fb27a02e5b68d0657a939cd23eed3f2c2c64b1f448f5144",
+    "name": "claude-security",
+    "origins": [
+      {
+        "current": true,
+        "path": "plugins/claude-security/skills/claude-security",
+        "repository": "https://github.com/anthropics/claude-plugins-official.git",
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -10555,7 +10599,7 @@
         "current": true,
         "path": "plugins/champion-kit/skills/climb",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -10604,7 +10648,7 @@
         "current": true,
         "path": "skills/clinical-decision-support",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -10724,7 +10768,7 @@
         "current": true,
         "path": "skills/clinical-reports",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -11293,7 +11337,7 @@
         "current": true,
         "path": "skills/cobrapy",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -11341,7 +11385,7 @@
         "current": true,
         "path": "plugins/developer-essentials/skills/code-review-excellence",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -11466,7 +11510,7 @@
         "current": true,
         "path": "plugins/plugin-dev/skills/command-development",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -11601,7 +11645,7 @@
         "current": true,
         "path": "plugins/startup-business-analyst/skills/competitive-landscape",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -11683,7 +11727,7 @@
         "current": true,
         "path": "external_plugins/discord/skills/configure",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -11700,7 +11744,7 @@
         "current": true,
         "path": "external_plugins/imessage/skills/configure",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -11717,7 +11761,7 @@
         "current": true,
         "path": "external_plugins/telegram/skills/configure",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -11762,7 +11806,7 @@
         "current": true,
         "path": "plugins/incident-response/skills/connectivity-triage",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -11779,7 +11823,7 @@
         "current": true,
         "path": "skills/consciousness-council",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -11931,7 +11975,7 @@
         "current": true,
         "path": "research-toolkit/skills/content-access",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -11970,7 +12014,7 @@
         "current": true,
         "path": "plugins/conductor/skills/context-driven-development",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -11987,7 +12031,7 @@
         "current": true,
         "path": "dev-toolkit/skills/context-engineering-fundamentals",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -12131,7 +12175,7 @@
         "current": true,
         "path": "plugins/cloud-infrastructure/skills/cost-optimization",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -12267,7 +12311,7 @@
         "current": true,
         "path": "plugins/backend-development/skills/cqrs-implementation",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -12321,7 +12365,7 @@
         "current": true,
         "path": "journalism-core/skills/crisis-communications",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -12511,7 +12555,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/custom-connector",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -12523,7 +12567,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/customer-inquiry-intake",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -12637,7 +12681,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/daily-production-report",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -12671,7 +12715,7 @@
         "current": true,
         "path": "skills/dask",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -12700,7 +12744,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/data-consolidate",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -12780,7 +12824,7 @@
         "current": true,
         "path": "journalism-core/skills/data-journalism",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -12818,7 +12862,7 @@
         "current": true,
         "path": "plugins/data-engineering/skills/data-quality-frameworks",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -12857,7 +12901,7 @@
         "current": true,
         "path": "plugins/business-analytics/skills/data-storytelling",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -12918,7 +12962,7 @@
         "current": true,
         "path": "skills/database-lookup",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -12935,7 +12979,7 @@
         "current": true,
         "path": "plugins/framework-migration/skills/database-migration",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -12974,7 +13018,7 @@
         "current": true,
         "path": "skills/datalad",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -12991,7 +13035,7 @@
         "current": true,
         "path": "skills/datamol",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -13025,7 +13069,7 @@
         "current": true,
         "path": "plugins/llm-finetuning/skills/dataset-curation",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -13124,7 +13168,7 @@
         "current": true,
         "path": "plugins/data-engineering/skills/dbt-transformation-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -13187,7 +13231,7 @@
         "current": true,
         "path": "newsroom-agent-ops/skills/deadline-and-reply-tracking",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -13218,7 +13262,7 @@
         "current": true,
         "path": "plugins/developer-essentials/skills/debugging-strategies",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -13244,14 +13288,14 @@
       "deep-research--imbad-academic--849875a301",
       "deep-research--legacy--560424e232"
     ],
-    "digest": "51adbb779202b23f484d303bec6aad4321cea1bce8c0233314e5bec8b1ba392d",
+    "digest": "0f7766b4abd182f7e0ed9b6e555d95d83ced8cd8f7afdea2742ae4a6d28ec553",
     "name": "deep-research",
     "origins": [
       {
         "current": true,
         "path": "deep-research",
         "repository": "https://github.com/Imbad0202/academic-research-skills.git",
-        "revision": "5fd230a44a0ee089674d96517cb65ea52694c8d8"
+        "revision": "2ca37dc0feced1c915b0224027fb5acc399ad8f2"
       }
     ]
   },
@@ -13325,7 +13369,7 @@
         "current": true,
         "path": "skills/deepchem",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -13342,7 +13386,7 @@
         "current": true,
         "path": "skills/deepspot-m",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -13359,7 +13403,7 @@
         "current": true,
         "path": "skills/deeptools",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -13414,7 +13458,7 @@
         "current": true,
         "path": "plugins/blockchain-web3/skills/defi-protocol-templates",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -13459,7 +13503,7 @@
         "current": true,
         "path": "plugins/framework-migration/skills/dependency-upgrade",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -13507,7 +13551,7 @@
         "current": true,
         "path": "plugins/cicd-automation/skills/deployment-pipeline-design",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -13524,7 +13568,7 @@
         "current": true,
         "path": "skills/depmap",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -13587,7 +13631,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/design-space-explore",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -13604,7 +13648,7 @@
         "current": true,
         "path": "plugins/ui-design/skills/design-system-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -13621,7 +13665,7 @@
         "current": true,
         "path": "skills/dhdna-profiler",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -13716,7 +13760,7 @@
         "current": true,
         "path": "skills/diffdock",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -13998,7 +14042,7 @@
         "current": true,
         "path": "research-toolkit/skills/digital-archive",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -14063,7 +14107,7 @@
         "current": true,
         "path": "dev-toolkit/skills/director",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -14117,7 +14161,7 @@
         "current": true,
         "path": "superjawn/skills/dispatching-parallel-agents",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -14155,7 +14199,7 @@
         "current": true,
         "path": "plugins/observability-monitoring/skills/distributed-tracing",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -14303,7 +14347,7 @@
         "current": true,
         "path": "skills/dnanexus-integration",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -14343,7 +14387,7 @@
         "current": true,
         "path": "newsroom-agent-ops/skills/document-delivery",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -14380,7 +14424,7 @@
         "current": true,
         "path": "pdf-playground/skills/document-design",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -14520,7 +14564,7 @@
         "current": true,
         "path": "plugins/dotnet-contribution/skills/dotnet-backend-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -14720,7 +14764,7 @@
         "current": true,
         "path": "plugins/developer-essentials/skills/e2e-testing-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -14765,7 +14809,7 @@
         "current": true,
         "path": "journalism-core/skills/editorial-workflow",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -14861,7 +14905,7 @@
         "current": true,
         "path": "dev-toolkit/skills/electron-dev",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -14890,7 +14934,7 @@
         "current": true,
         "path": "newsroom-agent-ops/skills/email-request-intake",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -14907,7 +14951,7 @@
         "current": true,
         "path": "plugins/llm-application-dev/skills/embedding-strategies",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -14989,7 +15033,7 @@
         "current": true,
         "path": "plugins/hr-legal-compliance/skills/employment-contract-templates",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -15401,7 +15445,7 @@
         "current": true,
         "path": "plugins/developer-essentials/skills/error-handling-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -15438,7 +15482,7 @@
         "current": true,
         "path": "skills/esm",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -15492,7 +15536,7 @@
         "current": true,
         "path": "skills/etetoolkit",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -15537,7 +15581,7 @@
         "current": true,
         "path": "plugins/llm-finetuning/skills/eval-harness-first",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -15554,7 +15598,7 @@
         "current": true,
         "path": "plugins/plugin-eval/skills/evaluation-methodology",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -15571,7 +15615,7 @@
         "current": true,
         "path": "plugins/backend-development/skills/event-store-design",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -15605,7 +15649,7 @@
         "current": true,
         "path": "skills/exa-search",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -15622,7 +15666,7 @@
         "current": true,
         "path": "plugins/example-plugin/skills/example-command",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -15639,7 +15683,7 @@
         "current": true,
         "path": "plugins/example-plugin/skills/example-skill",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -15678,7 +15722,7 @@
         "current": true,
         "path": "superjawn/skills/executing-plans",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -15723,7 +15767,7 @@
         "current": true,
         "path": "skills/experimental-design",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -15760,7 +15804,7 @@
         "current": true,
         "path": "skills/exploratory-data-analysis",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -15798,7 +15842,7 @@
         "current": true,
         "path": "journalism-core/skills/fact-check-workflow",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -15832,7 +15876,7 @@
         "current": true,
         "path": "plugins/champion-kit/skills/faq",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -15863,7 +15907,7 @@
         "current": true,
         "path": "plugins/api-scaffolding/skills/fastapi-templates",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -16069,7 +16113,7 @@
         "current": true,
         "path": "skills/fictiv",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -16107,7 +16151,7 @@
         "current": true,
         "path": "plugins/file-conversion/skills/file-conversion",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -16198,7 +16242,7 @@
         "current": true,
         "path": "plugins/llm-finetuning/skills/finetuning-method-selection",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -16235,7 +16279,7 @@
         "current": true,
         "path": "superjawn/skills/finishing-a-development-branch",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -16280,7 +16324,7 @@
         "current": true,
         "path": "skills/flowio",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -16314,7 +16358,7 @@
         "current": true,
         "path": "skills/flowkit",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -16331,7 +16375,7 @@
         "current": true,
         "path": "skills/fluidsim",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -16406,7 +16450,7 @@
         "current": true,
         "path": "journalism-core/skills/foia-requests",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -16477,7 +16521,7 @@
         "current": true,
         "path": "skills/folklore-variant-evidence",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -16623,7 +16667,7 @@
         "current": true,
         "path": "research-toolkit/skills/free-apis-catalog",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -16657,7 +16701,7 @@
         "current": true,
         "path": "plugins/frontend-design/skills/frontend-design",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       },
       {
         "current": true,
@@ -16847,7 +16891,7 @@
         "current": true,
         "path": "plugins/hr-legal-compliance/skills/gdpr-data-handling",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -17017,7 +17061,7 @@
         "current": true,
         "path": "skills/generate-image",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -17088,7 +17132,7 @@
         "current": true,
         "path": "skills/geniml",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -17224,7 +17268,7 @@
         "current": true,
         "path": "skills/genomic-coordinates",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -17241,7 +17285,7 @@
         "current": true,
         "path": "skills/genomic-intelligence",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -17334,7 +17378,7 @@
         "current": true,
         "path": "skills/geomaster",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -17368,7 +17412,7 @@
         "current": true,
         "path": "skills/geopandas",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -17436,7 +17480,7 @@
         "current": true,
         "path": "skills/get-available-resources",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -17453,7 +17497,7 @@
         "current": true,
         "path": "skills/gget",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -17508,7 +17552,7 @@
         "current": true,
         "path": "skills/ginkgo-cloud-lab",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -17539,7 +17583,7 @@
         "current": true,
         "path": "plugins/developer-essentials/skills/git-advanced-workflows",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -17556,7 +17600,7 @@
         "current": true,
         "path": "plugins/cicd-automation/skills/github-actions-templates",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -17573,7 +17617,7 @@
         "current": true,
         "path": "plugins/cicd-automation/skills/gitlab-ci-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -17590,7 +17634,7 @@
         "current": true,
         "path": "plugins/kubernetes-operations/skills/gitops-workflow",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -17607,7 +17651,7 @@
         "current": true,
         "path": "skills/glycoengineering",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -17726,7 +17770,7 @@
         "current": true,
         "path": "plugins/systems-programming/skills/go-concurrency-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -17770,7 +17814,7 @@
         "current": true,
         "path": "project-templates-toolkit/skills/goal-progress-bar",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -17807,7 +17851,7 @@
         "current": true,
         "path": "plugins/game-development/skills/godot-gdscript-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -17863,7 +17907,7 @@
         "current": true,
         "path": "plugins/observability-monitoring/skills/grafana-dashboards",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -17946,7 +17990,7 @@
         "current": true,
         "path": "plugins/documentation-standards/skills/grounded-vault",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -17963,7 +18007,7 @@
         "current": true,
         "path": "plugins/llm-finetuning/skills/grpo-rlvr-training",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -18049,7 +18093,7 @@
         "current": true,
         "path": "skills/gtars",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -18214,7 +18258,7 @@
         "current": true,
         "path": "plugins/champion-kit/skills/hackathon",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -18231,7 +18275,7 @@
         "current": true,
         "path": "plugins/documentation-standards/skills/hads",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -18379,7 +18423,7 @@
         "current": true,
         "path": "plugins/kubernetes-operations/skills/helm-chart-scaffolding",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -18424,7 +18468,7 @@
         "current": true,
         "path": "plugins/hermes-tweet/skills/hermes-tweet",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -18633,7 +18677,7 @@
         "current": true,
         "path": "skills/histolab",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -18743,7 +18787,19 @@
         "current": true,
         "path": "plugins/plugin-dev/skills/hook-development",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
+      }
+    ]
+  },
+  "hosted": {
+    "digest": "fda9d17f00b14e8a67ab64f0b65ad99e6b35a4140ce33e7692c6988ea2390db9",
+    "name": "hosted",
+    "origins": [
+      {
+        "current": true,
+        "path": "plugins/claude-security/skills/hosted",
+        "repository": "https://github.com/anthropics/claude-plugins-official.git",
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -18799,7 +18855,7 @@
         "current": true,
         "path": "skills/hugging-science",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -18853,7 +18909,7 @@
         "current": true,
         "path": "plugins/cloud-infrastructure/skills/hybrid-cloud-networking",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -18870,7 +18926,7 @@
         "current": true,
         "path": "plugins/llm-application-dev/skills/hybrid-search-implementation",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -18887,7 +18943,7 @@
         "current": true,
         "path": "skills/hypogenic",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -18943,7 +18999,7 @@
         "current": true,
         "path": "skills/hypothesis-generation",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -19030,7 +19086,7 @@
         "current": true,
         "path": "skills/imaging-data-commons",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -19159,7 +19215,7 @@
         "current": true,
         "path": "plugins/incident-response/skills/incident-runbook-templates",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -19208,7 +19264,7 @@
         "current": true,
         "path": "skills/infographics",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -19237,7 +19293,19 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/inspection-to-capa",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
+      }
+    ]
+  },
+  "install-cli": {
+    "digest": "acb70a5d0d2081de6938bf0c5712ff63415a84f5cc210d2e77f891db80da69f9",
+    "name": "install-cli",
+    "origins": [
+      {
+        "current": true,
+        "path": "plugins/claude-security/skills/install-cli",
+        "repository": "https://github.com/anthropics/claude-plugins-official.git",
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -19299,7 +19367,7 @@
         "current": true,
         "path": "plugins/ui-design/skills/interaction-design",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -19474,7 +19542,7 @@
         "current": true,
         "path": "journalism-core/skills/interview-prep",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -19511,7 +19579,7 @@
         "current": true,
         "path": "journalism-core/skills/interview-transcription",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -19606,7 +19674,7 @@
         "current": true,
         "path": "skills/iso-standards-readiness",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -19677,7 +19745,7 @@
         "current": true,
         "path": "newsroom-agent-ops/skills/issue-pool-progression",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -19694,7 +19762,7 @@
         "current": true,
         "path": "plugins/cloud-infrastructure/skills/istio-traffic-management",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -19815,7 +19883,7 @@
         "current": true,
         "path": "plugins/javascript-typescript/skills/javascript-testing-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -19916,7 +19984,7 @@
         "current": true,
         "path": "plugins/kubernetes-operations/skills/k8s-manifest-generator",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -19933,7 +20001,7 @@
         "current": true,
         "path": "plugins/kubernetes-operations/skills/k8s-security-policies",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -20088,7 +20156,7 @@
         "current": true,
         "path": "plugins/business-analytics/skills/kpi-dashboard-design",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -20137,7 +20205,7 @@
         "current": true,
         "path": "skills/lab-hardware-cad",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -20165,7 +20233,7 @@
         "current": true,
         "path": "skills/labarchive-integration",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -20193,7 +20261,7 @@
         "current": true,
         "path": "skills/lamindb",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -20261,7 +20329,7 @@
         "current": true,
         "path": "plugins/llm-application-dev/skills/langchain-architecture",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -20333,7 +20401,7 @@
         "current": true,
         "path": "skills/latchbio-integration",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -20382,7 +20450,7 @@
         "current": true,
         "path": "skills/latex-posters",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -20535,7 +20603,7 @@
         "current": true,
         "path": "plugins/cloud-infrastructure/skills/linkerd-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -20623,7 +20691,7 @@
         "current": true,
         "path": "skills/liteparse",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -20662,7 +20730,7 @@
         "current": true,
         "path": "skills/literature-review",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -20867,7 +20935,7 @@
         "current": true,
         "path": "plugins/llm-application-dev/skills/llm-evaluation",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -21107,7 +21175,7 @@
         "current": true,
         "path": "plugins/llm-finetuning/skills/lora-qlora-recipes",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -21124,7 +21192,7 @@
         "current": true,
         "path": "plugins/cwc-makers/skills/m5-onboard",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -21249,7 +21317,7 @@
         "current": true,
         "path": "skills/mageck",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -21304,7 +21372,7 @@
         "current": true,
         "path": "skills/marine-carbonate-chemistry",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -21321,7 +21389,7 @@
         "current": true,
         "path": "skills/markdown-mermaid-writing",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -21402,7 +21470,7 @@
         "current": true,
         "path": "skills/market-research-reports",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -21419,7 +21487,7 @@
         "current": true,
         "path": "plugins/startup-business-analyst/skills/market-sizing-analysis",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -21468,7 +21536,7 @@
         "current": true,
         "path": "skills/markitdown",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -21485,7 +21553,7 @@
         "current": true,
         "path": "skills/matchms",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -21519,7 +21587,7 @@
         "current": true,
         "path": "plugins/math-olympiad/skills/math-olympiad",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -21536,7 +21604,7 @@
         "current": true,
         "path": "skills/matlab",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -21570,7 +21638,7 @@
         "current": true,
         "path": "skills/matplotlib",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -21637,7 +21705,7 @@
         "current": true,
         "path": "plugins/champion-kit/skills/maturity",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -21728,7 +21796,7 @@
         "current": true,
         "path": "plugins/plugin-dev/skills/mcp-integration",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -21838,7 +21906,7 @@
         "current": true,
         "path": "skills/medchem",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -21926,7 +21994,7 @@
         "current": true,
         "path": "journalism-core/skills/meeting-transcript-actions",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -21943,7 +22011,7 @@
         "current": true,
         "path": "plugins/reverse-engineering/skills/memory-forensics",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -21960,7 +22028,7 @@
         "current": true,
         "path": "plugins/systems-programming/skills/memory-safety-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -22463,7 +22531,7 @@
         "current": true,
         "path": "plugins/backend-development/skills/microservices-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -22598,7 +22666,7 @@
         "current": true,
         "path": "plugins/machine-learning-ops/skills/ml-pipeline-workflow",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -22615,7 +22683,7 @@
         "current": true,
         "path": "plugins/ui-design/skills/mobile-android-design",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -22632,7 +22700,7 @@
         "current": true,
         "path": "dev-toolkit/skills/mobile-debugging",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -22649,7 +22717,7 @@
         "current": true,
         "path": "plugins/ui-design/skills/mobile-ios-design",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -22666,7 +22734,7 @@
         "current": true,
         "path": "skills/modal",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -22736,7 +22804,7 @@
         "current": true,
         "path": "plugins/javascript-typescript/skills/modern-javascript-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -22875,7 +22943,7 @@
         "current": true,
         "path": "skills/molecular-dynamics",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -22969,7 +23037,7 @@
         "current": true,
         "path": "skills/molfeat",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -23034,7 +23102,7 @@
         "current": true,
         "path": "plugins/developer-essentials/skills/monorepo-management",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -23046,7 +23114,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/morning-plant-pulse",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -23273,7 +23341,7 @@
         "current": true,
         "path": "plugins/cloud-infrastructure/skills/mtls-configuration",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -23285,7 +23353,7 @@
         "current": true,
         "path": "newsroom-agent-ops/skills/multi-agent-coordinator",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -23313,7 +23381,7 @@
         "current": true,
         "path": "plugins/cloud-infrastructure/skills/multi-cloud-architecture",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -23351,7 +23419,7 @@
         "current": true,
         "path": "plugins/agent-teams/skills/multi-reviewer-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -23710,14 +23778,14 @@
       "nature-academic-search",
       "nature-academic-search--nature-skills--8a003b5da2"
     ],
-    "digest": "5d4df90b598bb81481282c8c36ea2c6c78ea1e8f1f3a2dacc9617f70bc832977",
+    "digest": "e0a2478f21f2246f9c3012f26c3ecbb663cfd6e2ebe051d3025ec4a1a20dd9f0",
     "name": "nature-academic-search",
     "origins": [
       {
         "current": true,
         "path": "skills/nature-academic-search",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -23754,7 +23822,7 @@
         "current": true,
         "path": "skills/nature-citation",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -23771,7 +23839,7 @@
         "current": true,
         "path": "skills/nature-data",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -23808,7 +23876,7 @@
         "current": true,
         "path": "skills/nature-downloader",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -23825,7 +23893,7 @@
         "current": true,
         "path": "skills/nature-experiment-log",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -23862,7 +23930,7 @@
         "current": true,
         "path": "skills/nature-figure",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -23916,7 +23984,7 @@
         "current": true,
         "path": "skills/nature-image2ppt",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -23933,7 +24001,7 @@
         "current": true,
         "path": "skills/nature-literature-pipeline",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -23970,7 +24038,7 @@
         "current": true,
         "path": "skills/nature-paper-card",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24007,7 +24075,7 @@
         "current": true,
         "path": "skills/nature-paper-to-patent",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24044,7 +24112,7 @@
         "current": true,
         "path": "skills/nature-paper-trans",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24061,7 +24129,7 @@
         "current": true,
         "path": "skills/nature-paper-xray",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24098,7 +24166,7 @@
         "current": true,
         "path": "skills/nature-paper2ppt",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24110,7 +24178,7 @@
         "current": true,
         "path": "skills/nature-paper2word",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24127,7 +24195,7 @@
         "current": true,
         "path": "skills/nature-polishing",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24164,7 +24232,7 @@
         "current": true,
         "path": "skills/nature-proposal-writer",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24201,7 +24269,7 @@
         "current": true,
         "path": "skills/nature-reader",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24218,7 +24286,7 @@
         "current": true,
         "path": "skills/nature-ref-verifier",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24255,7 +24323,7 @@
         "current": true,
         "path": "skills/nature-response",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24272,7 +24340,7 @@
         "current": true,
         "path": "skills/nature-reviewer",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24289,7 +24357,7 @@
         "current": true,
         "path": "skills/nature-shared",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24306,7 +24374,7 @@
         "current": true,
         "path": "skills/nature-social-science",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24323,7 +24391,7 @@
         "current": true,
         "path": "skills/nature-statistics",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24340,7 +24408,7 @@
         "current": true,
         "path": "skills/nature-writing",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "8a7713697d4567b3337cb20cddc55613d88f518e"
+        "revision": "efcd39d975ef7db817c9513e91ea83f6556739eb"
       }
     ]
   },
@@ -24357,7 +24425,7 @@
         "current": true,
         "path": "skills/ncats-arax",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -24423,7 +24491,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/ncr-writeup",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -24567,7 +24635,7 @@
         "current": true,
         "path": "skills/networkx",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -24621,7 +24689,7 @@
         "current": true,
         "path": "skills/neurokit2",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -24658,7 +24726,7 @@
         "current": true,
         "path": "skills/neuropixels-analysis",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -24675,7 +24743,7 @@
         "current": true,
         "path": "journalism-core/skills/newsletter-publishing",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -24692,7 +24760,7 @@
         "current": true,
         "path": "journalism-core/skills/newsroom-style",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -24709,7 +24777,7 @@
         "current": true,
         "path": "skills/nextflow",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -24775,7 +24843,7 @@
         "current": true,
         "path": "plugins/frontend-mobile-development/skills/nextjs-app-router-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -24809,7 +24877,7 @@
         "current": true,
         "path": "plugins/blockchain-web3/skills/nft-standards",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -24859,7 +24927,7 @@
         "current": true,
         "path": "skills/nmrglue",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -24893,7 +24961,7 @@
         "current": true,
         "path": "plugins/javascript-typescript/skills/nodejs-backend-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -25024,7 +25092,7 @@
         "current": true,
         "path": "skills/nwb-conversion",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -25041,7 +25109,7 @@
         "current": true,
         "path": "plugins/developer-essentials/skills/nx-workspace-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -25085,7 +25153,7 @@
         "current": true,
         "path": "plugins/champion-kit/skills/office-hours",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -25122,7 +25190,7 @@
         "current": true,
         "path": "okf-wiki",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -25159,7 +25227,7 @@
         "current": true,
         "path": "skills/omero-integration",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -25231,7 +25299,7 @@
         "current": true,
         "path": "plugins/incident-response/skills/on-call-handoff-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -25243,7 +25311,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/onboarding",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -25297,7 +25365,7 @@
         "current": true,
         "path": "dev-toolkit/skills/one-way-door",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -25314,7 +25382,7 @@
         "current": true,
         "path": "skills/onekgpd",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -25353,7 +25421,7 @@
         "current": true,
         "path": "skills/ontology-term-resolution",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -25381,7 +25449,7 @@
         "current": true,
         "path": "skills/open-notebook",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -25426,7 +25494,7 @@
         "current": true,
         "path": "plugins/documentation-generation/skills/openapi-spec-generation",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -25508,7 +25576,7 @@
         "current": true,
         "path": "skills/openpiv",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -25606,7 +25674,7 @@
         "current": true,
         "path": "skills/opentrons-integration",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -25651,7 +25719,7 @@
         "current": true,
         "path": "skills/optimize-for-gpu",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -25788,7 +25856,7 @@
         "current": true,
         "path": "skills/pacsomatic",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -25805,7 +25873,7 @@
         "current": true,
         "path": "research-toolkit/skills/page-monitoring",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -25903,7 +25971,7 @@
         "current": true,
         "path": "skills/paper-lookup",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -25920,7 +25988,7 @@
         "current": true,
         "path": "skills/paperclip",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -25937,7 +26005,7 @@
         "current": true,
         "path": "skills/paperzilla",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -25954,7 +26022,7 @@
         "current": true,
         "path": "plugins/agent-teams/skills/parallel-debugging",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -25971,7 +26039,7 @@
         "current": true,
         "path": "plugins/agent-teams/skills/parallel-feature-development",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -26020,7 +26088,7 @@
         "current": true,
         "path": "skills/parallel-web",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -26079,7 +26147,7 @@
         "current": true,
         "path": "skills/pathml",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -26117,7 +26185,7 @@
         "current": true,
         "path": "skills/pathogen-variant-surveillance",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -26134,7 +26202,7 @@
         "current": true,
         "path": "skills/pathway-enrichment",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -26178,7 +26246,7 @@
         "current": true,
         "path": "plugins/champion-kit/skills/patterns",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -26195,7 +26263,7 @@
         "current": true,
         "path": "plugins/payment-processing/skills/paypal-integration",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -26232,7 +26300,7 @@
         "current": true,
         "path": "plugins/payment-processing/skills/pci-compliance",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -26516,7 +26584,7 @@
         "current": true,
         "path": "pdf-design",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -26640,7 +26708,7 @@
         "current": true,
         "path": "skills/peer-review",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -26674,7 +26742,7 @@
         "current": true,
         "path": "skills/pennylane",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -26920,7 +26988,7 @@
         "current": true,
         "path": "journalism-core/skills/photo-metadata",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -26958,7 +27026,7 @@
         "current": true,
         "path": "skills/phylogenetics",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -26975,7 +27043,7 @@
         "current": true,
         "path": "skills/pi-agent",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -27013,7 +27081,7 @@
         "current": true,
         "path": "skills/pkpd-modeling",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -27058,7 +27126,7 @@
         "current": true,
         "path": "plugins/playground/skills/playground",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -27179,7 +27247,7 @@
         "current": true,
         "path": "plugins/plugin-dev/skills/plugin-settings",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -27196,7 +27264,7 @@
         "current": true,
         "path": "plugins/plugin-dev/skills/plugin-structure",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -27230,7 +27298,7 @@
         "current": true,
         "path": "skills/polars",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -27247,7 +27315,7 @@
         "current": true,
         "path": "skills/polars-bio",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -27297,7 +27365,7 @@
         "current": true,
         "path": "dev-toolkit/skills/ponytail-dev",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -27473,7 +27541,7 @@
         "current": true,
         "path": "plugins/database-design/skills/postgresql-table-design",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -27510,7 +27578,7 @@
         "current": true,
         "path": "plugins/incident-response/skills/postmortem-writing",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -27670,7 +27738,7 @@
         "current": true,
         "path": "plugins/pptx-deck-creation/skills/pptx-deck-context",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -27737,7 +27805,7 @@
         "current": true,
         "path": "skills/pptx-posters",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -27754,7 +27822,7 @@
         "current": true,
         "path": "plugins/pptx-deck-creation/skills/pptx-quality-gates",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -27771,7 +27839,7 @@
         "current": true,
         "path": "plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -27788,7 +27856,7 @@
         "current": true,
         "path": "plugins/pptx-deck-creation/skills/pptx-slide-specification",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -27805,7 +27873,7 @@
         "current": true,
         "path": "plugins/pptx-deck-creation/skills/pptx-visual-assets",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -27891,7 +27959,7 @@
         "current": true,
         "path": "plugins/llm-finetuning/skills/preference-optimization",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -27984,7 +28052,7 @@
         "current": true,
         "path": "skills/primekg",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -28022,7 +28090,7 @@
         "current": true,
         "path": "skills/primer-design",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -28119,7 +28187,7 @@
         "current": true,
         "path": "security-toolkit/skills/private-secret-scanning",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -28158,7 +28226,7 @@
         "current": true,
         "path": "plugins/project-artifact/skills/project-artifact",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -28206,7 +28274,7 @@
         "current": true,
         "path": "project-templates-toolkit/skills/project-memory",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -28223,7 +28291,7 @@
         "current": true,
         "path": "project-templates-toolkit/skills/project-retrospective",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -28240,7 +28308,7 @@
         "current": true,
         "path": "plugins/backend-development/skills/projection-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -28291,7 +28359,7 @@
         "current": true,
         "path": "plugins/observability-monitoring/skills/prometheus-configuration",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -28308,7 +28376,7 @@
         "current": true,
         "path": "plugins/llm-application-dev/skills/prompt-engineering-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -28384,7 +28452,7 @@
         "current": true,
         "path": "plugins/protect-mcp/skills/protect-mcp-setup",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -28648,7 +28716,7 @@
         "current": true,
         "path": "plugins/reverse-engineering/skills/protocol-reverse-engineering",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -28685,7 +28753,7 @@
         "current": true,
         "path": "skills/protocolsio-integration",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -28947,7 +29015,7 @@
         "current": true,
         "path": "skills/pufferlib",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -28964,7 +29032,7 @@
         "current": true,
         "path": "skills/pybamm",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -28981,7 +29049,7 @@
         "current": true,
         "path": "skills/pycalphad",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -28998,7 +29066,7 @@
         "current": true,
         "path": "skills/pydeseq2",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29032,7 +29100,7 @@
         "current": true,
         "path": "skills/pydicom",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29086,7 +29154,7 @@
         "current": true,
         "path": "skills/pyhealth",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29140,7 +29208,7 @@
         "current": true,
         "path": "skills/pylabrobot",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29177,7 +29245,7 @@
         "current": true,
         "path": "skills/pymatgen",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29194,7 +29262,7 @@
         "current": true,
         "path": "skills/pymc",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29285,7 +29353,7 @@
         "current": true,
         "path": "skills/pymoo",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29302,7 +29370,7 @@
         "current": true,
         "path": "skills/pyopenms",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29336,7 +29404,7 @@
         "current": true,
         "path": "skills/pysam",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29370,7 +29438,7 @@
         "current": true,
         "path": "skills/pytdc",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29404,7 +29472,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-anti-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29421,7 +29489,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-background-jobs",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29438,7 +29506,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-code-style",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29475,7 +29543,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-configuration",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29492,7 +29560,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-design-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29509,7 +29577,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-error-handling",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29546,7 +29614,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-observability",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29583,7 +29651,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-packaging",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29631,7 +29699,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-performance-optimization",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29668,7 +29736,7 @@
         "current": true,
         "path": "dev-toolkit/skills/python-pipeline",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -29685,7 +29753,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-project-structure",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29702,7 +29770,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-resilience",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29739,7 +29807,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-resource-management",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29787,7 +29855,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-testing-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29804,7 +29872,7 @@
         "current": true,
         "path": "plugins/python-development/skills/python-type-safety",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -29821,7 +29889,7 @@
         "current": true,
         "path": "skills/pytorch-lightning",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29838,7 +29906,7 @@
         "current": true,
         "path": "skills/pyzotero",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29855,7 +29923,7 @@
         "current": true,
         "path": "skills/qiime2-amplicon",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -29893,7 +29961,7 @@
         "current": true,
         "path": "skills/qiskit",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -30043,7 +30111,7 @@
         "current": true,
         "path": "plugins/llm-finetuning/skills/quantized-export",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -30137,7 +30205,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/quote-build",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -30154,7 +30222,7 @@
         "current": true,
         "path": "skills/qutip",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -30213,7 +30281,7 @@
         "current": true,
         "path": "plugins/llm-application-dev/skills/rag-implementation",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -30275,7 +30343,7 @@
         "current": true,
         "path": "skills/rdkit",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -30326,7 +30394,7 @@
         "current": true,
         "path": "plugins/framework-migration/skills/react-modernization",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -30343,7 +30411,7 @@
         "current": true,
         "path": "plugins/frontend-mobile-development/skills/react-native-architecture",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -30360,7 +30428,7 @@
         "current": true,
         "path": "plugins/ui-design/skills/react-native-design",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -30377,7 +30445,7 @@
         "current": true,
         "path": "plugins/frontend-mobile-development/skills/react-state-management",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -30518,7 +30586,7 @@
         "current": true,
         "path": "plugins/receipts/skills/receipts",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -30555,7 +30623,7 @@
         "current": true,
         "path": "superjawn/skills/receiving-code-review",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -30567,7 +30635,7 @@
         "current": true,
         "path": "newsroom-agent-ops/skills/record-reconciliation",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -30595,7 +30663,7 @@
         "current": true,
         "path": "plugins/machine-learning-ops/skills/recsys-pipeline-architect",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -30732,7 +30800,7 @@
         "current": true,
         "path": "skills/relion",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -30749,7 +30817,7 @@
         "current": true,
         "path": "skills/relsa-severity-assessment",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -30869,7 +30937,7 @@
         "current": true,
         "path": "superjawn/skills/requesting-code-review",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -30918,7 +30986,7 @@
         "current": true,
         "path": "skills/research-grants",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -30978,7 +31046,7 @@
         "current": true,
         "path": "skills/research-lookup",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -30995,7 +31063,7 @@
         "current": true,
         "path": "plugins/ui-design/skills/responsive-design",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -31123,7 +31191,7 @@
         "current": true,
         "path": "plugins/review-agent-governance/skills/review-agent-setup",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -31152,7 +31220,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/rfq-to-quote",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -31253,7 +31321,7 @@
         "current": true,
         "path": "plugins/quantitative-trading/skills/risk-metrics-calculation",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -31352,7 +31420,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/root-cause-capa",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -31364,7 +31432,7 @@
         "current": true,
         "path": "plugins/champion-kit/skills/routines",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -31401,7 +31469,7 @@
         "current": true,
         "path": "skills/rowan",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -31418,7 +31486,7 @@
         "current": true,
         "path": "plugins/systems-programming/skills/rust-async-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -31457,7 +31525,7 @@
         "current": true,
         "path": "plugins/backend-development/skills/saga-orchestration",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -31608,7 +31676,7 @@
         "current": true,
         "path": "plugins/security-scanning/skills/sast-configuration",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -31677,7 +31745,7 @@
         "current": true,
         "path": "plugins/ship-mate/skills/scan",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -31694,7 +31762,7 @@
         "current": true,
         "path": "skills/scanpy",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -31792,7 +31860,7 @@
         "current": true,
         "path": "newsroom-agent-ops/skills/scheduled-briefing",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -31841,7 +31909,7 @@
         "current": true,
         "path": "skills/scholar-evaluation",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -31923,7 +31991,7 @@
         "current": true,
         "path": "skills/scientific-brainstorming",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -31962,7 +32030,7 @@
         "current": true,
         "path": "skills/scientific-critical-thinking",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -32086,7 +32154,7 @@
         "current": true,
         "path": "skills/scientific-schematics",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -32154,7 +32222,7 @@
         "current": true,
         "path": "skills/scientific-slides",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -32220,7 +32288,7 @@
         "current": true,
         "path": "skills/scientific-visualization",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -32269,7 +32337,7 @@
         "current": true,
         "path": "skills/scientific-writing",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -32327,7 +32395,7 @@
         "current": true,
         "path": "skills/scikit-bio",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -32361,7 +32429,7 @@
         "current": true,
         "path": "skills/scikit-learn",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -32395,7 +32463,7 @@
         "current": true,
         "path": "skills/scikit-survival",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -32485,7 +32553,7 @@
         "current": true,
         "path": "plugins/accessibility-compliance/skills/screen-reader-testing",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -32545,7 +32613,7 @@
         "current": true,
         "path": "skills/scvelo",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -32562,7 +32630,7 @@
         "current": true,
         "path": "skills/scvi-tools",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -32596,7 +32664,7 @@
         "current": true,
         "path": "skills/seaborn",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -32706,7 +32774,7 @@
         "current": true,
         "path": "plugins/cicd-automation/skills/secrets-management",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -32723,7 +32791,7 @@
         "current": true,
         "path": "security-toolkit/skills/secure-auth",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -32760,7 +32828,7 @@
         "current": true,
         "path": "security-toolkit/skills/security-checklist",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -32777,7 +32845,7 @@
         "current": true,
         "path": "plugins/security-scanning/skills/security-requirement-extraction",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -32964,7 +33032,7 @@
         "current": true,
         "path": "plugins/cloud-infrastructure/skills/service-mesh-observability",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -32981,7 +33049,7 @@
         "current": true,
         "path": "plugins/skill-forge-essentials/skills/session-guard",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -32998,7 +33066,7 @@
         "current": true,
         "path": "plugins/session-report/skills/session-report",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -33049,7 +33117,7 @@
         "current": true,
         "path": "skills/shap",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -33100,7 +33168,7 @@
         "current": true,
         "path": "plugins/shell-scripting/skills/shellcheck-configuration",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -33138,7 +33206,7 @@
         "current": true,
         "path": "plugins/math-proof/skills/siege",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -33169,7 +33237,7 @@
         "current": true,
         "path": "plugins/signed-audit-trails/skills/signed-audit-trails-recipe",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -33207,7 +33275,7 @@
         "current": true,
         "path": "plugins/llm-application-dev/skills/similarity-search-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -33273,7 +33341,7 @@
         "current": true,
         "path": "skills/simpy",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -33499,7 +33567,7 @@
         "current": true,
         "path": "plugins/skill-creator/skills/skill-creator",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -33537,7 +33605,7 @@
         "current": true,
         "path": "plugins/plugin-dev/skills/skill-development",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -33593,7 +33661,7 @@
         "current": true,
         "path": "plugins/observability-monitoring/skills/slo-implementation",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -33730,7 +33798,7 @@
         "current": true,
         "path": "plugins/content-marketing/skills/social-evidence-research",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -33747,7 +33815,7 @@
         "current": true,
         "path": "journalism-core/skills/social-media-intelligence",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -33764,7 +33832,7 @@
         "current": true,
         "path": "plugins/social-publishing/skills/social-publishing",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -33781,7 +33849,7 @@
         "current": true,
         "path": "plugins/blockchain-web3/skills/solidity-security",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -33798,7 +33866,7 @@
         "current": true,
         "path": "plugins/math-proof/skills/solo",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -33874,7 +33942,7 @@
         "current": true,
         "path": "journalism-core/skills/source-verification",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -33891,7 +33959,7 @@
         "current": true,
         "path": "plugins/dgx-spark-ops/skills/spark-environment-setup",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -33908,7 +33976,7 @@
         "current": true,
         "path": "plugins/dgx-spark-ops/skills/spark-memory-thermal-ops",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -33925,7 +33993,7 @@
         "current": true,
         "path": "plugins/data-engineering/skills/spark-optimization",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -33942,7 +34010,7 @@
         "current": true,
         "path": "plugins/dgx-spark-ops/skills/spark-training-gotchas",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -34643,7 +34711,7 @@
         "current": true,
         "path": "plugins/developer-essentials/skills/sql-optimization-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -34674,7 +34742,7 @@
         "current": true,
         "path": "sr-screener",
         "repository": "https://github.com/Imbad0202/academic-research-skills.git",
-        "revision": "5fd230a44a0ee089674d96517cb65ea52694c8d8"
+        "revision": "2ca37dc0feced1c915b0224027fb5acc399ad8f2"
       }
     ]
   },
@@ -34712,7 +34780,7 @@
         "current": true,
         "path": "skills/stable-baselines3",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -34784,7 +34852,7 @@
         "current": true,
         "path": "plugins/startup-business-analyst/skills/startup-financial-modeling",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -34815,7 +34883,7 @@
         "current": true,
         "path": "plugins/startup-business-analyst/skills/startup-metrics-framework",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -34868,7 +34936,7 @@
         "current": true,
         "path": "skills/statistical-analysis",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -34902,7 +34970,7 @@
         "current": true,
         "path": "skills/statistical-power",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -34936,7 +35004,7 @@
         "current": true,
         "path": "skills/statsmodels",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -34970,7 +35038,7 @@
         "current": true,
         "path": "journalism-core/skills/story-pitch",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -35053,7 +35121,7 @@
         "current": true,
         "path": "plugins/security-scanning/skills/stride-analysis-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -35142,7 +35210,7 @@
         "current": true,
         "path": "plugins/payment-processing/skills/stripe-integration",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -35349,7 +35417,7 @@
         "current": true,
         "path": "superjawn/skills/subagent-driven-development",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -35459,7 +35527,7 @@
         "current": true,
         "path": "plugins/superself/skills/superself",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -35471,7 +35539,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/supplier-escape-to-alternate-source",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -35483,7 +35551,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/supplier-quote-request",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -35520,7 +35588,7 @@
         "current": true,
         "path": "security-toolkit/skills/supply-chain-hardening",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -35532,7 +35600,7 @@
         "current": true,
         "path": "dev-toolkit/skills/surface-completeness",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -35626,7 +35694,7 @@
         "current": true,
         "path": "skills/sympy",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -35703,7 +35771,7 @@
         "current": true,
         "path": "superjawn/skills/systematic-debugging",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -35758,7 +35826,7 @@
         "current": true,
         "path": "plugins/frontend-mobile-development/skills/tailwind-design-system",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -35775,7 +35843,7 @@
         "current": true,
         "path": "skills/tamarind",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -35834,7 +35902,7 @@
         "current": true,
         "path": "plugins/agent-teams/skills/task-coordination-strategies",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -35991,7 +36059,7 @@
         "current": true,
         "path": "plugins/agent-teams/skills/team-communication-protocols",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -36008,7 +36076,7 @@
         "current": true,
         "path": "plugins/startup-business-analyst/skills/team-composition-analysis",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -36025,7 +36093,7 @@
         "current": true,
         "path": "plugins/agent-teams/skills/team-composition-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -36042,7 +36110,7 @@
         "current": true,
         "path": "skills/tellurium",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -36096,7 +36164,7 @@
         "current": true,
         "path": "project-templates-toolkit/skills/template-selector",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -36147,7 +36215,7 @@
         "current": true,
         "path": "plugins/backend-development/skills/temporal-python-testing",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -36164,7 +36232,7 @@
         "current": true,
         "path": "plugins/cloud-infrastructure/skills/terraform-module-library",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -36226,7 +36294,19 @@
         "current": true,
         "path": "plugins/security-scanning/skills/threat-mitigation-mapping",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
+      }
+    ]
+  },
+  "threat-model": {
+    "digest": "301ca67301310ec68f51a11c1cded62c77c11cc1c7332b85e405c4a34ae4a6c4",
+    "name": "threat-model",
+    "origins": [
+      {
+        "current": true,
+        "path": "plugins/claude-security/skills/threat-model",
+        "repository": "https://github.com/anthropics/claude-plugins-official.git",
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -36243,7 +36323,7 @@
         "current": true,
         "path": "skills/tiledbvcf",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -36320,7 +36400,7 @@
         "current": true,
         "path": "skills/timesfm-forecasting",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -36957,7 +37037,7 @@
         "current": true,
         "path": "skills/torch-geometric",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -37026,7 +37106,7 @@
         "current": true,
         "path": "skills/torchdrug",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -37054,7 +37134,7 @@
         "current": true,
         "path": "plugins/llm-finetuning/skills/trace-to-training-data",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -37071,7 +37151,7 @@
         "current": true,
         "path": "plugins/conductor/skills/track-management",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -37100,7 +37180,7 @@
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/trade-study-report",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -37205,7 +37285,7 @@
         "current": true,
         "path": "skills/transformers",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -37324,7 +37404,7 @@
         "current": true,
         "path": "skills/treatment-plans",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -37536,7 +37616,19 @@
         "current": true,
         "path": "plugins/developer-essentials/skills/turborepo-caching",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
+      }
+    ]
+  },
+  "tv-debloat": {
+    "digest": "c00179384acbd4b7739c8b7e020819148c05201678a759f9da9ed5a7780d3865",
+    "name": "tv-debloat",
+    "origins": [
+      {
+        "current": true,
+        "path": "dev-toolkit/skills/tv-debloat",
+        "repository": "https://github.com/jamditis/claude-skills-journalism.git",
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -37574,7 +37666,7 @@
         "current": true,
         "path": "plugins/javascript-typescript/skills/typescript-advanced-types",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -37676,7 +37768,7 @@
         "current": true,
         "path": "skills/umap-learn",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -37709,7 +37801,7 @@
         "current": true,
         "path": "newsroom-agent-ops/skills/unattended-agent-runs",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -37726,7 +37818,7 @@
         "current": true,
         "path": "skills/uncertainty-and-units",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -37927,7 +38019,7 @@
         "current": true,
         "path": "plugins/game-development/skills/unity-ecs-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -37976,7 +38068,7 @@
         "current": true,
         "path": "skills/usfiscaldata",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -38013,7 +38105,7 @@
         "current": true,
         "path": "superjawn/skills/using-git-worktrees",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -38050,7 +38142,7 @@
         "current": true,
         "path": "superjawn/skills/using-superjawn",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -38149,7 +38241,7 @@
         "current": true,
         "path": "plugins/python-development/skills/uv-package-manager",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -38166,7 +38258,7 @@
         "current": true,
         "path": "skills/vaex",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -38439,7 +38531,7 @@
         "current": true,
         "path": "plugins/llm-application-dev/skills/vector-index-tuning",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -38488,7 +38580,7 @@
         "current": true,
         "path": "skills/venue-templates",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -38525,7 +38617,7 @@
         "current": true,
         "path": "superjawn/skills/verification-before-completion",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -38573,7 +38665,7 @@
         "current": true,
         "path": "dev-toolkit/skills/vibe-coding",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -38590,7 +38682,7 @@
         "current": true,
         "path": "video-toolkit/skills/video-dashboard",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -38607,7 +38699,7 @@
         "current": true,
         "path": "video-toolkit/skills/video-download",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -38635,7 +38727,7 @@
         "current": true,
         "path": "video-toolkit/skills/video-frames",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -38652,7 +38744,7 @@
         "current": true,
         "path": "video-toolkit/skills/video-transcribe",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -38740,7 +38832,7 @@
         "current": true,
         "path": "plugins/llm-finetuning/skills/vision-sft",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -38757,7 +38849,7 @@
         "current": true,
         "path": "plugins/ui-design/skills/visual-design-foundations",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -38774,7 +38866,7 @@
         "current": true,
         "path": "plugins/skill-forge-essentials/skills/visual-edit-precision",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -38811,7 +38903,7 @@
         "current": true,
         "path": "visual-explainer",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -38860,7 +38952,7 @@
         "current": true,
         "path": "skills/waypoint-bio",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -38877,7 +38969,7 @@
         "current": true,
         "path": "plugins/accessibility-compliance/skills/wcag-audit-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -38926,7 +39018,7 @@
         "current": true,
         "path": "research-toolkit/skills/web-archiving",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -38960,7 +39052,7 @@
         "current": true,
         "path": "plugins/ui-design/skills/web-component-design",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -38997,7 +39089,7 @@
         "current": true,
         "path": "web-design-picker",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -39034,7 +39126,7 @@
         "current": true,
         "path": "dev-toolkit/skills/web-scraping",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -39051,7 +39143,7 @@
         "current": true,
         "path": "dev-toolkit/skills/web-ui-best-practices",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -39068,7 +39160,7 @@
         "current": true,
         "path": "plugins/blockchain-web3/skills/web3-testing",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -39141,7 +39233,7 @@
         "current": true,
         "path": "skills/what-if-oracle",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -39224,7 +39316,7 @@
         "current": true,
         "path": "plugins/backend-development/skills/workflow-orchestration-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -39241,7 +39333,7 @@
         "current": true,
         "path": "plugins/conductor/skills/workflow-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "12bcec79ec7f24868bc75fe8cd21428ebf5e96d0"
+        "revision": "c96b5f6552dba32e4492307493ee613581430715"
       }
     ]
   },
@@ -39336,7 +39428,7 @@
         "current": true,
         "path": "superjawn/skills/writing-plans",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -39353,7 +39445,7 @@
         "current": true,
         "path": "plugins/hookify/skills/writing-rules",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "73c8cf3ea7e296057b467990f2f5d61b4c922260"
+        "revision": "0fbfda5a91f4adc311daca25acc99132f40f0b6e"
       }
     ]
   },
@@ -39392,7 +39484,7 @@
         "current": true,
         "path": "superjawn/skills/writing-skills",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
@@ -39626,7 +39718,7 @@
         "current": true,
         "path": "skills/zarr-python",
         "repository": "https://github.com/K-Dense-AI/claude-scientific-skills.git",
-        "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876"
+        "revision": "c21d13b3cc2894680229ba9959a53281acb9200e"
       }
     ]
   },
@@ -39643,7 +39735,7 @@
         "current": true,
         "path": "dev-toolkit/skills/zero-build-frontend",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
-        "revision": "a6383bd0c4cb22cc04056875f4d50603489b003b"
+        "revision": "5ceeed19d69e1f17fbcda206cf0c2cbac8630f7b"
       }
     ]
   },
