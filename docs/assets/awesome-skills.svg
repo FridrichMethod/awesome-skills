@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="208" viewBox="0 0 1200 208" role="img" aria-labelledby="title desc">
+  <title id="title">awesome-skills</title>
+  <desc id="desc">A cyan double helix and a violet wireframe landscape frame the project name.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="208" rx="22"/></clipPath>
+    <linearGradient id="sky" x2="1" y2=".2">
+      <stop stop-color="#083248"/>
+      <stop offset=".31" stop-color="#081b35"/>
+      <stop offset=".63" stop-color="#101932"/>
+      <stop offset="1" stop-color="#241b4d"/>
+    </linearGradient>
+    <radialGradient id="blue">
+      <stop stop-color="#00e7df" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#00bde8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violet">
+      <stop stop-color="#9152ff" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#9152ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" gradientUnits="userSpaceOnUse" x1="669" y1="91" x2="924" y2="126">
+      <stop stop-color="#57f5df"/>
+      <stop offset=".54" stop-color="#74d9ff"/>
+      <stop offset="1" stop-color="#b7a1ff"/>
+    </linearGradient>
+    <linearGradient id="surface" x2="1" y2="0">
+      <stop stop-color="#6386fa" stop-opacity="0"/>
+      <stop offset=".34" stop-color="#899bff"/>
+      <stop offset=".7" stop-color="#ce8fff"/>
+      <stop offset="1" stop-color="#8574ef" stop-opacity=".4"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#7caee3" stroke-opacity=".11"/>
+      <circle r="1.2" fill="#9bdcf8" fill-opacity=".32"/>
+    </pattern>
+    <path id="spark" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path id="cross" d="M-5 0H5M0 -5V5" stroke="#9bdcf8" stroke-width="1.4"/>
+    <g id="rungs" stroke-linecap="round">
+      <path d="M0 -49V49M13 -46V46M26 -36V36M39 -19V19M65 -19V19M78 -36V36M91 -46V46"
+            stroke="#80e6ff" stroke-width="2.2" opacity=".65"/>
+      <path d="M0 -49V49M13 -46V46M26 -36V36M39 -19V19M65 -19V19M78 -36V36M91 -46V46"
+            stroke="#a7fcfc" stroke-width="7" stroke-dasharray=".01 1000"/>
+    </g>
+    <path id="strand" d="M0 -49C43 -49 61 49 104 49S165 -49 208 -49"/>
+    <g id="twist" fill="none">
+      <use xlink:href="#rungs"/>
+      <use xlink:href="#rungs" transform="translate(104) scale(1 -1)"/>
+      <use xlink:href="#strand" stroke="#38ead5" stroke-width="5"/>
+      <use xlink:href="#strand" transform="scale(1 -1)" stroke="#5eafff" stroke-width="5"/>
+      <path d="M104 49C147 49 165 -49 208 -49" stroke="#38ead5" stroke-width="5"/>
+      <g fill="#bffffa">
+        <circle cy="-49" r="5"/><circle cx="104" cy="49" r="5"/>
+        <circle cx="26" cy="-36" r="4"/><circle cx="78" cy="36" r="4"/>
+        <circle cx="130" cy="36" r="4"/><circle cx="182" cy="-36" r="4"/>
+      </g>
+    </g>
+    <path id="curve" d="M0 100C75 122 91 83 123 88S159 114 196 47S250 2 273 44S313 85 370 40"/>
+    <g id="curves" fill="none" stroke="url(#surface)" stroke-width="1.5">
+      <use xlink:href="#curve"/>
+      <use xlink:href="#curve" x="4" y="6"/>
+      <use xlink:href="#curve" x="8" y="12"/>
+      <use xlink:href="#curve" x="12" y="18"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="208" fill="url(#sky)"/>
+    <ellipse cx="96" cy="115" rx="280" ry="220" fill="url(#blue)"/>
+    <ellipse cx="1130" cy="127" rx="280" ry="200" fill="url(#violet)"/>
+    <rect width="1200" height="208" fill="url(#grid)"/>
+    <g transform="translate(76 114) rotate(-32)">
+      <use xlink:href="#twist" x="-312" opacity=".5"/>
+      <use xlink:href="#twist" x="-104"/>
+      <use xlink:href="#twist" x="104" opacity=".8"/>
+    </g>
+    <g transform="translate(904 33)">
+      <use xlink:href="#curves" opacity=".9"/>
+      <use xlink:href="#curves" x="16" y="24" opacity=".85"/>
+      <use xlink:href="#curves" x="32" y="48" opacity=".7"/>
+      <use xlink:href="#curves" x="48" y="72" opacity=".55"/>
+      <use xlink:href="#curves" x="64" y="96" opacity=".35"/>
+      <path d="M64 104.4l76 114M80 99.5l76 114M96 92.7l76 114M112 87.9l76 114M128 88.9l76 114
+               M144 93.5l76 114M160 93.7l76 114M176 79.2l76 114M192 54.1l76 114M208 27.3l76 114
+               M224 9.3l76 114M240 4.7l76 114M256 16.7l76 114M272 42.2l76 114M288 65.7l76 114"
+            stroke="#b3b1ff" stroke-width="1.1" opacity=".4" fill="none"/>
+      <g fill="#e7deff">
+        <circle cx="123" cy="88" r="3.5"/><circle cx="196" cy="47" r="3.5"/>
+        <circle cx="244" cy="119" r="3.5"/><circle cx="289" cy="68" r="3.5"/>
+      </g>
+    </g>
+    <g fill="#91ffef">
+      <use xlink:href="#spark" x="251" y="78"/>
+      <use xlink:href="#spark" x="27" y="37"/>
+      <circle cx="220" cy="147" r="2.8"/><circle cx="315" cy="41" r="2.5"/>
+      <circle cx="70" cy="28" r="2"/><circle cx="925" cy="69" r="2"/>
+    </g>
+    <g fill="#dec8ff">
+      <use xlink:href="#spark" x="974" y="60"/>
+      <use xlink:href="#spark" x="1048" y="176"/>
+      <circle cx="1182" cy="22" r="3"/><circle cx="1060" cy="46" r="2.2"/>
+    </g>
+    <g opacity=".75">
+      <use xlink:href="#cross" x="321" y="163"/><use xlink:href="#cross" x="384" y="33"/>
+      <use xlink:href="#cross" x="897" y="161"/><use xlink:href="#cross" x="801" y="33"/>
+    </g>
+    <text x="600" y="135" text-anchor="middle" textLength="642" lengthAdjust="spacingAndGlyphs"
+          font-family="Helvetica Neue,Helvetica,Arial,Liberation Sans,sans-serif"
+          font-weight="bold" font-size="94" letter-spacing="-4" fill="#f5f9ff">awesome<tspan fill="url(#accent)">-skills</tspan></text>
+  </g>
+</svg>

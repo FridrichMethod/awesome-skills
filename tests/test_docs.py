@@ -20,6 +20,8 @@ BOOTSTRAP = "curl -fsSL https://raw.githubusercontent.com/FridrichMethod/awesome
 def test_first_command_opens_the_menu():
     lead, fence, body = README.partition("```bash\n")
     assert fence and body.partition("\n```")[0] == BOOTSTRAP
+    # The wordmark may replace the title. Keep badges and sections below the command.
+    lead = re.sub(r"^# !\[awesome-skills\]\(docs/assets/[\w.-]+\.svg\)$", "", lead, count=1, flags=re.M)
     assert "```" not in lead and "## " not in lead and "![" not in lead
     assert BOOTSTRAP in (DOCS / "install.md").read_text(encoding="utf-8")
 
