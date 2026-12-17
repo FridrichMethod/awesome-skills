@@ -1,0 +1,54 @@
+name: Report a broken or problematic skill
+description: A bundled or optional skill fails to install or work as expected.
+title: "[skill] <skill-name>: <one-line description>"
+labels: ["broken-skill"]
+body:
+  - type: markdown
+    attributes:
+      value: For vulnerabilities, follow the [security policy](https://github.com/FridrichMethod/awesome-skills/blob/main/SECURITY.md). Remove private data before sharing examples.
+  - type: input
+    id: skill_path
+    attributes:
+      label: Skill ID or path
+      placeholder: skills/pymol
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's broken
+      description: Be specific. "SKILL.md references a Python package that no longer exists" beats "doesn't work".
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: How can a maintainer reproduce or verify the issue?
+      placeholder: |
+        1. Choose a profile or list the exact flags.
+        2. Identify the client and version.
+        3. Give the prompt or command and error.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - "Blocks install (push fails / curl pipe errors)"
+        - "Skill broken at runtime (Claude/Codex can't use it)"
+        - "Cosmetic (wrong description, typo, etc.)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: e.g. "Add a filter to scripts/sync_skills.py" or "File upstream at <link>".
+    validations:
+      required: false

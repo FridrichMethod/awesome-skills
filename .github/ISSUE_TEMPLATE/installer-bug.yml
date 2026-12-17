@@ -1,0 +1,54 @@
+name: Installer or workflow bug
+description: The installer, search helper or weekly sync misbehaves.
+title: "[installer] <one-line description>"
+labels: ["installer"]
+body:
+  - type: markdown
+    attributes:
+      value: For vulnerabilities, follow the [security policy](https://github.com/FridrichMethod/awesome-skills/blob/main/SECURITY.md). Redact credentials and private data from all output.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - install.sh
+        - install.ps1
+        - scripts/install_skills.py
+        - scripts/search_skills.py
+        - scripts/sync_skills.py
+        - .github/workflows/sync-skills.yml
+        - other / unsure
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      render: bash
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Output / error
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: OS / shell
+      placeholder: macOS 15.4 / zsh 5.9
+    validations:
+      required: true
+
+  - type: input
+    id: tools
+    attributes:
+      label: Tool versions
+      placeholder: Python, Git, Bash or PowerShell, curl
+    validations:
+      required: false

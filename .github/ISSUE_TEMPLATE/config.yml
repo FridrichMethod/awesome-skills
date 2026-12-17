@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions
+    url: https://github.com/FridrichMethod/awesome-skills/discussions
+    about: Ask a question or discuss curation.
+  - name: Report a vulnerability privately
+    url: https://github.com/FridrichMethod/awesome-skills/security/advisories/new
+    about: Disclose a security issue in this project to the maintainers.
+  - name: Upstream skill bug
+    url: https://github.com/FridrichMethod/awesome-skills/blob/main/docs/sources.md
+    about: Find the original repository to report a bug in a skill.

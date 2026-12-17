@@ -1,0 +1,230 @@
+{
+  "catalog": {
+    "bio": [
+      "kdense-sci",
+      "adaptyv-protein",
+      "gdm-science"
+    ],
+    "research": [
+      "kdense-writer",
+      "lishix-paper",
+      "imbad-academic",
+      "academic-humanizer",
+      "nature-skills",
+      "journalism",
+      "anthropic-research",
+      "paper-writing",
+      "scipilot",
+      "deeppapernote"
+    ],
+    "ml": [
+      "orchestra"
+    ],
+    "general": [
+      "wshobson-agents",
+      "anthropics-plugins",
+      "anthropics-skills",
+      "karpathy-skills",
+      "obra-superpowers",
+      "ecc",
+      "humanizer",
+      "humanizer-zh",
+      "drawio",
+      "frontend-slides"
+    ]
+  },
+  "topics": {
+    "starter": [
+      "adaptyv-protein/skills/pdb",
+      "adaptyv-protein/skills/uniprot",
+      "gdm-science/skills/pymol",
+      "gdm-science/skills/uv",
+      "kdense-sci/skills/biopython",
+      "kdense-sci/skills/matplotlib",
+      "kdense-sci/skills/polars",
+      "kdense-sci/skills/scikit-learn"
+    ],
+    "bio/structure": [
+      "adaptyv-protein/skills/foldseek",
+      "adaptyv-protein/skills/pdb",
+      "gdm-science/skills/alphafold_database_fetch_and_analyze",
+      "gdm-science/skills/pymol",
+      "gdm-science/skills/uv",
+      "kdense-sci/skills/biopython"
+    ],
+    "bio/sequence": [
+      "adaptyv-protein/skills/uniprot",
+      "gdm-science/skills/credentials",
+      "gdm-science/skills/interpro_database",
+      "gdm-science/skills/protein_sequence_msa",
+      "gdm-science/skills/protein_sequence_similarity_search",
+      "gdm-science/skills/uv",
+      "kdense-sci/skills/biopython",
+      "kdense-sci/skills/scikit-bio"
+    ],
+    "bio/dynamics": [
+      "kdense-sci/skills/biopython",
+      "kdense-sci/skills/molecular-dynamics"
+    ],
+    "bio/models": [
+      "adaptyv-protein/skills/alphafold",
+      "adaptyv-protein/skills/boltz",
+      "adaptyv-protein/skills/esm",
+      "adaptyv-protein/skills/ipsae",
+      "adaptyv-protein/skills/protein-qc"
+    ],
+    "bio/chemistry": [
+      "kdense-sci/skills/datamol",
+      "kdense-sci/skills/molfeat",
+      "kdense-sci/skills/rdkit"
+    ],
+    "bio/assays": [
+      "kdense-sci/skills/experimental-design",
+      "kdense-sci/skills/flowio",
+      "kdense-sci/skills/flowkit",
+      "kdense-sci/skills/statistical-analysis"
+    ],
+    "bio/omics": [
+      "gdm-science/skills/ensembl_database",
+      "gdm-science/skills/uv",
+      "kdense-sci/skills/anndata",
+      "kdense-sci/skills/bulk-rnaseq",
+      "kdense-sci/skills/pydeseq2",
+      "kdense-sci/skills/scanpy"
+    ],
+    "ml/training": [
+      "kdense-sci/skills/get-available-resources",
+      "kdense-sci/skills/optimize-for-gpu",
+      "kdense-sci/skills/pytorch-lightning",
+      "orchestra/03-fine-tuning/peft",
+      "orchestra/08-distributed-training/pytorch-fsdp2",
+      "orchestra/13-mlops/tensorboard"
+    ],
+    "ml/modeling": [
+      "kdense-sci/skills/pymoo",
+      "kdense-sci/skills/scikit-learn",
+      "kdense-sci/skills/torch-geometric",
+      "kdense-sci/skills/transformers"
+    ],
+    "ml/evaluation": [
+      "kdense-sci/skills/scikit-learn",
+      "kdense-sci/skills/shap",
+      "kdense-sci/skills/umap-learn"
+    ],
+    "research/ideation": [
+      "anthropic-research/bio-research/skills/scientific-problem-selection",
+      "kdense-sci/skills/hypothesis-generation",
+      "kdense-sci/skills/scientific-brainstorming"
+    ],
+    "research/statistics": [
+      "kdense-sci/skills/experimental-design",
+      "kdense-sci/skills/pymc",
+      "kdense-sci/skills/statistical-analysis",
+      "kdense-sci/skills/statistical-power",
+      "kdense-sci/skills/statsmodels",
+      "kdense-sci/skills/uncertainty-and-units"
+    ],
+    "research/math": [
+      "anthropics-plugins/plugins/math-olympiad/skills/math-olympiad",
+      "kdense-sci/skills/networkx",
+      "kdense-sci/skills/sympy"
+    ],
+    "research/literature": [
+      "gdm-science/skills/credentials",
+      "gdm-science/skills/literature_search_arxiv",
+      "gdm-science/skills/literature_search_biorxiv",
+      "gdm-science/skills/literature_search_europepmc",
+      "gdm-science/skills/pubmed_database",
+      "gdm-science/skills/uv",
+      "kdense-sci/skills/citation-management",
+      "kdense-sci/skills/literature-review",
+      "kdense-sci/skills/pyzotero"
+    ],
+    "research/reading": [
+      "anthropics-skills/skills/pdf",
+      "deeppapernote/skills/deeppapernote"
+    ],
+    "research/writing": [
+      "academic-humanizer/.",
+      "kdense-sci/skills/peer-review",
+      "kdense-sci/skills/research-grants",
+      "kdense-sci/skills/scientific-critical-thinking",
+      "kdense-sci/skills/scientific-writing",
+      "kdense-sci/skills/venue-templates",
+      "paper-writing/research-paper-writing"
+    ],
+    "research/editing": [
+      "academic-humanizer/.",
+      "kdense-sci/skills/scientific-writing"
+    ],
+    "research/review": [
+      "kdense-sci/skills/peer-review",
+      "kdense-sci/skills/scientific-critical-thinking"
+    ],
+    "research/figures": [
+      "kdense-sci/skills/latex-posters",
+      "kdense-sci/skills/matplotlib",
+      "kdense-sci/skills/scientific-visualization",
+      "kdense-sci/skills/seaborn",
+      "scipilot/."
+    ],
+    "research/schematics": [
+      "drawio/skills/drawio-skill",
+      "kdense-sci/skills/scientific-schematics"
+    ],
+    "research/presentations": [
+      "anthropics-skills/skills/pptx",
+      "kdense-sci/skills/scientific-slides",
+      "wshobson-agents/plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis"
+    ],
+    "research/posters": [
+      "kdense-sci/skills/latex-posters",
+      "kdense-sci/skills/pptx-posters"
+    ],
+    "general/data": [
+      "ecc/skills/data-throughput-accelerator",
+      "kdense-sci/skills/dask",
+      "kdense-sci/skills/exploratory-data-analysis",
+      "kdense-sci/skills/polars",
+      "kdense-sci/skills/zarr-python"
+    ],
+    "general/python": [
+      "wshobson-agents/plugins/python-development/skills/python-packaging",
+      "wshobson-agents/plugins/python-development/skills/python-performance-optimization",
+      "wshobson-agents/plugins/python-development/skills/python-resilience",
+      "wshobson-agents/plugins/python-development/skills/python-resource-management",
+      "wshobson-agents/plugins/python-development/skills/python-testing-patterns",
+      "wshobson-agents/plugins/python-development/skills/python-type-safety",
+      "wshobson-agents/plugins/python-development/skills/uv-package-manager"
+    ],
+    "general/engineering": [
+      "obra-superpowers/skills/systematic-debugging",
+      "obra-superpowers/skills/test-driven-development",
+      "obra-superpowers/skills/verification-before-completion",
+      "wshobson-agents/plugins/developer-essentials/skills/code-review-excellence"
+    ],
+    "general/editing": [
+      "humanizer/skills/humanizer",
+      "humanizer-zh/."
+    ],
+    "general/documents": [
+      "anthropics-skills/skills/docx",
+      "anthropics-skills/skills/pdf",
+      "anthropics-skills/skills/pptx",
+      "anthropics-skills/skills/xlsx"
+    ],
+    "general/presentations": [
+      "anthropics-skills/skills/pptx",
+      "frontend-slides/plugins/frontend-slides/skills/frontend-slides",
+      "wshobson-agents/plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis"
+    ],
+    "general/diagrams": [
+      "drawio/skills/drawio-skill",
+      "kdense-sci/skills/markdown-mermaid-writing"
+    ],
+    "general/workflows": [
+      "kdense-sci/skills/nextflow",
+      "wshobson-agents/plugins/developer-essentials/skills/git-advanced-workflows"
+    ]
+  }
+}

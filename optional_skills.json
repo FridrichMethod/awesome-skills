@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "skills": {
+    "academic-research-suite": {
+      "clients": ["codex"],
+      "repository": "https://github.com/Imbad0202/academic-research-skills-codex.git",
+      "revision": "75340519f3679592a1a1033726448616ab5322f0",
+      "path": "skills/academic-research-suite",
+      "tree": "990c109869954e6ae011761be1b2d2bf6726b4a0",
+      "name": "academic-research-suite",
+      "description": "Use ARS-Codex workflows for literature reviews, evidence screening, manuscripts, peer review, and citation checks.",
+      "license": "CC-BY-NC-4.0",
+      "requires": "Codex, Python 3, and web access for source verification. Noncommercial use only."
+    },
+    "archify": {
+      "repository": "https://github.com/tt-a1i/archify.git",
+      "revision": "694919b8b402137380e97b4f65f0f9ae244cf622",
+      "path": "archify",
+      "tree": "daf4c4b8f234956f3fe267b5063780040e1e1c00",
+      "name": "archify",
+      "description": "Create interactive HTML diagrams and export SVGs for architectures, research pipelines, and data flows.",
+      "license": "Apache-2.0",
+      "requires": "Node.js 18 or newer. Set ARCHIFY_UPDATE_CHECK_DISABLED=1 to disable update checks."
+    },
+    "officecli-pptx": {
+      "repository": "https://github.com/iOfficeAI/OfficeCLI.git",
+      "revision": "b7f745c47e596795ca699e083dc23a43eed23c88",
+      "path": "skills/officecli-pptx",
+      "tree": "d3be17be1676dadd81494085fe530eeccf867e79",
+      "name": "officecli-pptx",
+      "description": "Use OfficeCLI to inspect, create, and edit PowerPoint slides, templates, charts, and speaker notes.",
+      "license": "Apache-2.0",
+      "requires": "The separate officecli executable on PATH. Review upstream installation commands before use.",
+      "notices": {
+        "LICENSE": "1155f8a49ca1b8b474b1abd55c259bc7b0411cc4",
+        "NOTICE": "5df81e65d88052382bbf797c444e7d6eb9902e51"
+      }
+    },
+    "ppt-master": {
+      "repository": "https://github.com/hugohe3/ppt-master.git",
+      "revision": "5d146fca59fa812de134feaf4e3d8c60a4b9c0f1",
+      "path": "skills/ppt-master",
+      "tree": "bb5a6b71d40e478be2a1319d3cb2cd2289ecb919",
+      "name": "ppt-master",
+      "description": "Build editable PowerPoint presentations, fill native templates, and add speaker notes and optional native tables and charts.",
+      "license": "MIT",
+      "requires": "Python 3.10 to 3.14 and the relevant packages in requirements.txt. Pandoc is optional for document conversion."
+    }
+  }
+}

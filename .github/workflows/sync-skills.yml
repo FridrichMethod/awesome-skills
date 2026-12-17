@@ -1,0 +1,61 @@
+name: sync-skills
+
+on:
+  schedule:
+    # Sunday 03:00 UTC
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-skills
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Validate all upstreams
+        run: |
+          python -m pip install PyYAML pytest
+          python scripts/sync_skills.py
+
+      - name: Verify and publish a changed library
+        shell: bash
+        run: |
+          git add -- skills/ docs/catalog.md library_sources.json library_index.json
+          if git diff --cached --quiet; then
+            echo "No library changes."
+            exit 0
+          fi
+
+          # Test what Git will actually ship. Empty directories and ignored
+          # files in a packaged tree would invalidate the recorded digest.
+          candidate=$(mktemp -d "$RUNNER_TEMP/skills.XXXXXXXX")
+          git checkout-index --all --prefix="$candidate/"
+          (
+            cd "$candidate"
+            export GIT_CEILING_DIRECTORIES="$RUNNER_TEMP"
+            python -I -m pytest --confcutdir=tests tests/test_library_index.py tests/test_research_topics.py \
+              tests/test_catalog.py tests/test_docs.py
+          )
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh upstream skills ($(date -u +%F))"
+          git push
