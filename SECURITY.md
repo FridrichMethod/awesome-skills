@@ -32,7 +32,9 @@ Include the skill ID and the upstream path from
   the upstream project. Check the affected component and report dependency
   fixes upstream so the next sync can bring them into this library.
 - **Updates.** The [weekly sync](docs/sources.md#weekly-sync) checks
-  package structure and provenance. Optional downloads also have Git pins.
+  package structure, provenance and selected license terms. It publishes
+  upstream content changes, including scripts, without a manual review.
+  Optional downloads have Git pins.
   These checks do not establish that instructions or code are safe.
   The installer uses ownership records and file fingerprints to protect
   local work. See [recovery](docs/reference.md#recovery) for interrupted

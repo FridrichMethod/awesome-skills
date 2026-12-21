@@ -21,7 +21,9 @@ scripts or install their dependencies as part of curation. See [Security](SECURI
 - **Sources.** Configure `UPSTREAMS` in `scripts/sync_skills.py`, assign each
   source to one catalog group and update [sources](docs/sources.md). Favor
   maintained packages with clear licenses, useful research tasks and little
-  overlap. Review files, dependencies and notices before changing a pin.
+  overlap. Review files, dependencies and notices before adding a source.
+  Imported content then updates weekly without a pin. Review new license
+  terms before changing `LICENSE_TERMS`.
 - **Add-ons.** Pin the commit, tree and required notices in
   `optional_skills.json`. Document client and license limits. Keep downloads
   explicit and invocation manual.

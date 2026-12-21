@@ -7,6 +7,7 @@
 - Keep automatic discovery separate from installation. Respect client-specific restrictions in the original skill and report the effective selection.
 - Give curated variants short IDs. Use readable source suffixes for other variants and keep specialized downloads opt-in.
 - Limit the catalog to verified sources. Keep the recorded revision for unchanged packages, reject incomplete refreshes, and check the staged catalog before publishing.
+- Update standalone skills in the weekly sync without content pins. Changed license terms still need a review.
 - Use a partial Git clone for updates. Preserve local edits, protect unrelated skills, and recover interrupted installs.
 
 ## Earlier milestones

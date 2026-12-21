@@ -70,13 +70,14 @@ what it requires at runtime and where its redistribution terms appear.
    [the source list](docs/sources.md).
 2. Choose the import scope. Default discovery uses skill directories and
    skips nested roots. `EXCLUDE` omits exact paths. For a few Markdown-only
-   directories under a repository MIT notice, use `INCLUDE` and record
-   the notice's SHA-256 in `NOTICE_SHA256`.
-3. For a reviewed standalone package, set its exact path, ID and packaged
-   SHA-256 in `REVIEWED_SKILLS`. For a repository-root skill, list allowed
-   files and directories in `ROOT_MEMBERS`. Review the output of
-   `prepare_reviewed`, including attribution, executable files and notices,
-   before changing a pin.
+   directories under a repository MIT notice, use `INCLUDE`.
+3. For a standalone package, set its exact path and ID in
+   `STANDALONE_SKILLS`. For a repository-root skill, list allowed files and
+   directories in `ROOT_MEMBERS`. Review the output of `prepare_standalone`,
+   including attribution, executable files and notices, before adding it.
+   Later content changes arrive with the weekly sync. `LICENSE_TERMS` holds
+   the approved terms for these sources and the `INCLUDE` ones. Review new
+   terms before changing it.
 4. Run a full sync in a clean, isolated checkout. It downloads every source
    and can change the files shown below.
 
@@ -87,8 +88,7 @@ git diff --stat
 ```
 
 Check new files as well as the diff. If a required path disappears, inspect
-the upstream rename or removal before updating its references. A changed
-digest calls for a review of the actual package diff.
+the upstream rename or removal before updating its references.
 
 For offline frontmatter work, `python scripts/sync_skills.py --sanitize-only`
 rewrites the local library and refreshes the recorded digests, index and catalog.

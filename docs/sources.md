@@ -107,11 +107,13 @@ Each run checks all configured repositories before applying updates. It
 filters out files over 40 MiB, Git LFS content and selected datasets, normalizes
 frontmatter, and checks that both clients can install and hide the skills.
 
-The Orchestra and ECC imports accept only approved Markdown paths and
-check the license digest. For Humanizer, Humanizer-zh, Research Paper
-Writing, SciPilot, draw.io, DeepPaperNote, Frontend Slides and Scientific
-Problem Selection, the sync checks a SHA-256 digest of the complete
-packaged directory, including scripts and notices.
+Skill content, including scripts, follows upstream without a manual review.
+The Orchestra and ECC imports accept only approved Markdown paths. Humanizer,
+Humanizer-zh, Research Paper Writing, SciPilot, draw.io, DeepPaperNote,
+Frontend Slides and Scientific Problem Selection each come from one exact
+path. For all of these, the sync checks that the license terms match the
+approved text. A new copyright year or holder passes. New terms, or a moved
+draw.io attribution or paper excerpt, need a maintainer's review.
 
 A failed clone, missing required path, empty selection, rejected package or
 digest mismatch blocks publication. Unchanged packages keep their recorded

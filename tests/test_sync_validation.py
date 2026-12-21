@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import shutil
@@ -76,9 +75,9 @@ def test_exact_exclusions_do_not_hide_unrelated_skills(pipeline, monkeypatch):
 @pytest.mark.parametrize("fault", ["missing", "changed-license", "script", None])
 def test_selective_sync_checks_paths_license_and_layout(pipeline, monkeypatch, fault):
     library, _, builders = pipeline
-    notice = b"fixture notice"
+    notice = b"Copyright (c) 2027 Fixture\nfixture terms\n"
     monkeypatch.setitem(ss.INCLUDE, "one", {"topics/keep"})
-    monkeypatch.setitem(ss.NOTICE_SHA256, "one", hashlib.sha256(notice).hexdigest())
+    monkeypatch.setitem(ss.LICENSE_TERMS, "one", ss.license_terms_digest("Copyright (c) 2026 Fixture\nfixture terms"))
 
     def upstream(dest):
         write_skill(dest / "other/keep")

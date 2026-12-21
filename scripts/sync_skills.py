@@ -110,7 +110,7 @@ UPSTREAMS = [
     ("https://github.com/obra/superpowers.git", "obra-superpowers", "Superpowers methodology framework"),
     ("https://github.com/Orchestra-Research/AI-Research-SKILLs.git", "orchestra", "ML training and diagnostics"),
     ("https://github.com/affaan-m/ECC.git", "ecc", "Data pipeline performance and reconciliation"),
-    # Selected standalone skills, pinned by the packaged tree below.
+    # Standalone skills, each imported from the exact path below.
     ("https://github.com/blader/humanizer.git", "humanizer", "English prose editing"),
     ("https://github.com/op7418/Humanizer-zh.git", "humanizer-zh", "Chinese prose editing"),
     ("https://github.com/Master-cai/Research-Paper-Writing-Skills.git", "paper-writing", "Research paper writing"),
@@ -134,62 +134,35 @@ INCLUDE = {
     "orchestra": {"03-fine-tuning/peft", "08-distributed-training/pytorch-fsdp2", "13-mlops/tensorboard"},
     "ecc": {"skills/data-throughput-accelerator"},
 }
-NOTICE_SHA256 = {
-    "orchestra": "80b5899a9ab121a2d4aae63724f0c11defba7f23da487086932bb9abfb0f2a00",
-    "ecc": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+
+# Exact skill path and local ID. Content follows upstream every week, like any
+# other source. License terms, layout and attribution are still checked.
+STANDALONE_SKILLS = {
+    "humanizer": ("skills/humanizer", "humanizer"),
+    "humanizer-zh": (".", "humanizer-zh"),
+    "paper-writing": ("research-paper-writing", "research-paper-writing"),
+    "scipilot": (".", "scipilot-figure-skill"),
+    "drawio": ("skills/drawio-skill", "drawio-skill"),
+    "deeppapernote": ("skills/deeppapernote", "deeppapernote"),
+    "frontend-slides": ("plugins/frontend-slides/skills/frontend-slides", "frontend-slides"),
+    "anthropic-research": ("bio-research/skills/scientific-problem-selection", "scientific-problem-selection"),
 }
 
-# Exact skill path, local ID, and skill_tree_digest after filtering, sanitization
-# and attribution. A changed digest requires review before a weekly sync can
-# replace anything, including supporting scripts. Revisions outside these
-# packages may advance without changing the pin.
-REVIEWED_SKILLS = {
-    "humanizer": (
-        "skills/humanizer",
-        "humanizer",
-        "b340ce5ee8d24926818d0e1ce707527dcc69f4b6f5deb125b85ea4f57df0c993",
-    ),
-    "humanizer-zh": (
-        ".",
-        "humanizer-zh",
-        "28d5ab8e19e75f19dcddd77e4d260f9b3eef26646e569c1326d8b1f3b49c0cac",
-    ),
-    "paper-writing": (
-        "research-paper-writing",
-        "research-paper-writing",
-        "f2405cf70900d34cb3ddaad8f3bb791719e700dd360b6ff4f32e07600a79d2cc",
-    ),
-    "scipilot": (
-        ".",
-        "scipilot-figure-skill",
-        "36c1b6176b4ea0732f3781851c6de14756fe3e18f27d73970178bad42b2287ee",
-    ),
-    "drawio": (
-        "skills/drawio-skill",
-        "drawio-skill",
-        "bc0c6d01ff55221c777737c6e3f93c3d7c73a3e6ee92a5885560b9bc0668cf0a",
-    ),
-    "deeppapernote": (
-        "skills/deeppapernote",
-        "deeppapernote",
-        "f70ab5be3016529c420b8ec20df0026daf16f32f29981eaae88d587f5ff17d23",
-    ),
-    "frontend-slides": (
-        "plugins/frontend-slides/skills/frontend-slides",
-        "frontend-slides",
-        "985a1d1b95ce402e79594e668c7656a559af230f940ff4ac4e667d2d2238beac",
-    ),
-    "anthropic-research": (
-        "bio-research/skills/scientific-problem-selection",
-        "scientific-problem-selection",
-        "ffecaba861676678a2af9c3ddef8d893c1b964436bc578902bbb1621171324ed",
-    ),
+# Approved terms per source, as license_terms_digest reads them. New terms stop
+# the sync until someone reviews them. A new copyright year or holder does not.
+MIT_TERMS = "7c9b48b52decb9837c70f608678129e1ac79e056829c8d1e82e8cdd8aed562f8"
+APACHE_TERMS = "0649bc87ac07c40d996369e9e058b11734e3eedb25ae8be9e6293f1efb340353"
+LICENSE_TERMS = {
+    **dict.fromkeys((*INCLUDE, *STANDALONE_SKILLS), MIT_TERMS),
+    "anthropic-research": APACHE_TERMS,
 }
+COPYRIGHT_LINE = re.compile(r"\s*copyright\s+(?:\(c\)|\u00a9|\d{4}|\[yyyy\])", re.IGNORECASE)
 ROOT_MEMBERS = {
     "humanizer-zh": {"SKILL.md", "LICENSE"},
     "scipilot": {"SKILL.md", "LICENSE", "references", "scripts", "requirements.txt"},
 }
 APACHE_NOTICE = Path(__file__).with_name("licenses") / "Apache-2.0.txt"
+SHAPE_INDEX_NOTICE = "data/SHAPE-INDEX-NOTICE.md"
 PAPER_EXCERPT = "references/does-my-writing-flow-source.md"
 PAPER_ATTRIBUTION = """# Does My Writing Flow?
 
@@ -1414,12 +1387,34 @@ def sync_sources(staging: Path, stats: dict, library: LibrarySources) -> bool:
     return True
 
 
-def prepare_reviewed(repo: Path, name: str, prepared: Path, lfs_paths: set[Path]) -> tuple[int, int, int]:
-    """Package exactly the reviewed subtree, even under another SKILL.md."""
-    path, _, expected = REVIEWED_SKILLS[name]
+def license_terms_digest(text: str) -> str:
+    """Hash license terms, ignoring line wrapping and the lines that name a year or holder."""
+    terms = " ".join(line for line in text.splitlines() if not COPYRIGHT_LINE.match(line))
+    return hashlib.sha256(" ".join(terms.split()).encode()).hexdigest()
+
+
+def has_approved_license(notice: Path, source: str) -> bool:
+    if notice.is_symlink() or not notice.is_file() or notice.stat().st_size > 65536:
+        return False
+    return license_terms_digest(notice.read_text(encoding="utf-8", errors="replace")) == LICENSE_TERMS[source]
+
+
+def prepare_standalone(repo: Path, name: str, prepared: Path, lfs_paths: set[Path]) -> tuple[int, int, int]:
+    """Package exactly the selected subtree, even under another SKILL.md."""
+    path, _ = STANDALONE_SKILLS[name]
     root = repo / path
     if root.resolve() != repo.resolve() / path or not (root / "SKILL.md").is_file():
         raise ValueError("selected upstream skill is missing or linked")
+    # Scientific Problem Selection ships its own LICENSE.txt. Other selected
+    # roots either carry a copy of the repository notice or need one added.
+    notice = root / "LICENSE.txt" if name == "anthropic-research" else repo / "LICENSE"
+    if not has_approved_license(notice, name):
+        raise ValueError(f"{notice.name} is missing or its terms changed, review before updating LICENSE_TERMS")
+    # Upstream may move these files. Stop instead of shipping the excerpt under
+    # another name or the shape index without its attribution.
+    required = {"drawio": SHAPE_INDEX_NOTICE, "paper-writing": PAPER_EXCERPT}.get(name)
+    if required and not (root / required).is_file():
+        raise ValueError(f"{required} moved, review third-party material and attribution")
     stats = copy_skill(
         root,
         prepared,
@@ -1429,27 +1424,19 @@ def prepare_reviewed(repo: Path, name: str, prepared: Path, lfs_paths: set[Path]
     )
     # Never write through an upstream link, even while preparing a candidate.
     if any(p.is_symlink() for p in prepared.rglob("*")):
-        raise ValueError("symbolic link in reviewed package")
-    # Scientific Problem Selection ships its own LICENSE.txt. Other selected
-    # roots either carry a copy of the repository notice or need one added.
+        raise ValueError("symbolic link in standalone package")
     if name != "anthropic-research":
-        notice = repo / "LICENSE"
-        if notice.is_symlink() or not notice.is_file() or notice.stat().st_size > 65536:
-            raise ValueError("missing or invalid upstream LICENSE")
         target = prepared / "LICENSE"
         if not target.exists():
             shutil.copyfile(notice, target)
-        elif target.read_bytes() != notice.read_bytes():
-            raise ValueError("skill LICENSE differs from repository notice")
+        elif not has_approved_license(target, name):
+            raise ValueError("skill LICENSE terms differ from the approved terms")
     if name == "drawio":
         # The bundled shape index has a separate notice and Apache license.
         with (prepared / "data/LICENSE-APACHE-2.0.txt").open("xb") as output:
             output.write(APACHE_NOTICE.read_bytes())
     if name == "paper-writing":
         (prepared / PAPER_EXCERPT).write_bytes(PAPER_ATTRIBUTION.encode("ascii"))
-    digest = skill_tree_digest(prepared)
-    if digest != expected:
-        raise ValueError(f"packaged content changed, review before updating the SHA-256 pin (observed {digest})")
     return stats
 
 
@@ -1460,8 +1447,8 @@ def prepare_skills(
     lfs_paths = find_lfs_pointer_files(repo_dir)
     if lfs_paths:
         print(f"  flagged {len(lfs_paths)} LFS pointer files to skip")
-    if name in REVIEWED_SKILLS:
-        selected, local_id, _ = REVIEWED_SKILLS[name]
+    if name in STANDALONE_SKILLS:
+        selected, local_id = STANDALONE_SKILLS[name]
         roots = {selected: repo_dir / selected}
     else:
         roots = {root.relative_to(repo_dir).as_posix(): root for root in find_skill_roots(repo_dir)}
@@ -1475,15 +1462,15 @@ def prepare_skills(
     for path, root in roots.items():
         if path in EXCLUDE.get(name, ()):
             continue
-        skill_name = local_id if name in REVIEWED_SKILLS else root.name
+        skill_name = local_id if name in STANDALONE_SKILLS else root.name
         if skill_name.startswith(".") or skill_name in SKIP_TOPLEVEL_NAMES:
             continue
         missing.discard(path)
         # Compare the final filtered/sanitized content, not the raw upstream.
-        if name in REVIEWED_SKILLS:
+        if name in STANDALONE_SKILLS:
             prepared = staging / "prepared" / name / skill_name
             try:
-                _, normalized_count, missing_count = prepare_reviewed(repo_dir, name, prepared, lfs_paths)
+                _, normalized_count, missing_count = prepare_standalone(repo_dir, name, prepared, lfs_paths)
             except (OSError, ValueError, yaml.YAMLError) as error:
                 print(f"  REJECTED {path}: {error}", file=sys.stderr)
                 rejected += 1
@@ -1495,12 +1482,8 @@ def prepare_skills(
             # Both selected sources license at repository level. Keep the notice
             # in each standalone copy and stop if the license or packaging changes.
             notice = repo_dir / "LICENSE"
-            if (
-                notice.is_symlink()
-                or not notice.is_file()
-                or notice.stat().st_size > 65536
-                or hashlib.sha256(notice.read_bytes()).hexdigest() != NOTICE_SHA256[name]
-                or any(p.is_symlink() or (p.is_file() and p.suffix != ".md") for p in prepared.rglob("*"))
+            if not has_approved_license(notice, name) or any(
+                p.is_symlink() or (p.is_file() and p.suffix != ".md") for p in prepared.rglob("*")
             ):
                 print(f"  REJECTED {path}: check upstream MIT license and Markdown-only layout", file=sys.stderr)
                 rejected += 1
