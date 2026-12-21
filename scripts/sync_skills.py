@@ -147,7 +147,7 @@ REVIEWED_SKILLS = {
     "humanizer": (
         "skills/humanizer",
         "humanizer",
-        "81c3f1c938502a4a3cc08bfbec5ba2da12673a3abf25ab89ff24827d4df1f1d6",
+        "b340ce5ee8d24926818d0e1ce707527dcc69f4b6f5deb125b85ea4f57df0c993",
     ),
     "humanizer-zh": (
         ".",
@@ -167,12 +167,12 @@ REVIEWED_SKILLS = {
     "drawio": (
         "skills/drawio-skill",
         "drawio-skill",
-        "aa261ee54ce41b9eb0060d757762dd10f6f80549a8e8cf3e28b98455da74acff",
+        "bc0c6d01ff55221c777737c6e3f93c3d7c73a3e6ee92a5885560b9bc0668cf0a",
     ),
     "deeppapernote": (
         "skills/deeppapernote",
         "deeppapernote",
-        "aa658ff8adea032ee0418184cae01a87f8c8be6b7081c4fff21f059e3cb59961",
+        "f70ab5be3016529c420b8ec20df0026daf16f32f29981eaae88d587f5ff17d23",
     ),
     "frontend-slides": (
         "plugins/frontend-slides/skills/frontend-slides",
