@@ -24,14 +24,14 @@
     ]
   },
   "academic-paper": {
-    "digest": "598e1af8290c54c3744ce2a79628570fe25cd9d96ef9f54433aa9665ebb8f164",
+    "digest": "291948f68ca4c9c3b05a0f2e3dbb0861f224b89f8855d6d958b2c1013dbd55e5",
     "name": "academic-paper",
     "origins": [
       {
         "current": true,
         "path": "academic-paper",
         "repository": "https://github.com/Imbad0202/academic-research-skills.git",
-        "revision": "961215c6ae858de58c294f36929b7c97fc95ac96"
+        "revision": "03fec682c90232eb16699b994a6571434ac79e75"
       }
     ]
   },
@@ -239,14 +239,14 @@
     ]
   },
   "airflow-dag-patterns": {
-    "digest": "45e4d921309517ac8fe6563fb5c6f295db7b7a7479f7488ce7927716084bc5ae",
+    "digest": "3425a29c7d8e72dc79441022c922dbc4acfb9e528d045610f2174abd261818df",
     "name": "airflow-dag-patterns",
     "origins": [
       {
         "current": true,
         "path": "plugins/data-engineering/skills/airflow-dag-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
+        "revision": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97"
       }
     ]
   },
@@ -847,14 +847,14 @@
     ]
   },
   "build-mcp-app": {
-    "digest": "912af2e9565fbe19907723145851a8f98b0a69ce6368abfe665985434e0b405a",
+    "digest": "b69698f93f02d22acafbf427f700bf414b3afe97eb22f02a427acf43a49bb7e7",
     "name": "build-mcp-app",
     "origins": [
       {
         "current": true,
         "path": "plugins/mcp-server-dev/skills/build-mcp-app",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
+        "revision": "c9308d8f85c0dd11919e9c9620743e5246980241"
       }
     ]
   },
@@ -1534,26 +1534,26 @@
     ]
   },
   "customer-inquiry-intake": {
-    "digest": "ad50970d674e1c0e3b7bee69d47d7a9a710eafaeb6ca6a76aa17230d8b64c6a0",
+    "digest": "a1df4b8aacf1f7638f0e8a482faf593eaae66abe9559dc198afd875782e5a62e",
     "name": "customer-inquiry-intake",
     "origins": [
       {
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/customer-inquiry-intake",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
+        "revision": "c9308d8f85c0dd11919e9c9620743e5246980241"
       }
     ]
   },
   "daily-production-report": {
-    "digest": "07f770c5d1134a525afb7548c20f5c22d8f7d5327dc6584415b34e5169d99518",
+    "digest": "2c3e23a1e70bf6e1f3f50eaa297e34ac8fbbdee7c412a0f16d022647bc80161a",
     "name": "daily-production-report",
     "origins": [
       {
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/daily-production-report",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
+        "revision": "c9308d8f85c0dd11919e9c9620743e5246980241"
       }
     ]
   },
@@ -1594,14 +1594,14 @@
     ]
   },
   "data-quality-frameworks": {
-    "digest": "02f1618175f0141057134f0d33199f87e6ff751ea0a07e0dca9f55ea40bf77e9",
+    "digest": "e678d3432de07bac8f73376b53b73db49ee21967c0845e950454d1f69e4c3bfe",
     "name": "data-quality-frameworks",
     "origins": [
       {
         "current": true,
         "path": "plugins/data-engineering/skills/data-quality-frameworks",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
+        "revision": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97"
       }
     ]
   },
@@ -1702,14 +1702,14 @@
     ]
   },
   "dbt-transformation-patterns": {
-    "digest": "07a2204b10b2830d8067c47370b94d00ab05118b1933fcff34baebdee174529f",
+    "digest": "13c901c80a6f4a0dbefc6e49af07c3fce8f5b6fa70ce5fba8337e7a81a40ec8d",
     "name": "dbt-transformation-patterns",
     "origins": [
       {
         "current": true,
         "path": "plugins/data-engineering/skills/dbt-transformation-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
+        "revision": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97"
       }
     ]
   },
@@ -1738,14 +1738,14 @@
     ]
   },
   "deep-research-imbad-academic": {
-    "digest": "cf0dff90decedad8aeff5cfed5beb6d5d0337b88ff87cc24b3730a440d466bab",
+    "digest": "2a29def441e72b4f84abf9e0ea190817252b91ddbdcc6be1e2660341fc329e53",
     "name": "deep-research",
     "origins": [
       {
         "current": true,
         "path": "deep-research",
         "repository": "https://github.com/Imbad0202/academic-research-skills.git",
-        "revision": "961215c6ae858de58c294f36929b7c97fc95ac96"
+        "revision": "03fec682c90232eb16699b994a6571434ac79e75"
       }
     ]
   },
@@ -1822,14 +1822,14 @@
     ]
   },
   "deployment-pipeline-design": {
-    "digest": "2b900b4462c4ce5864c5ea6648df5983e3bceb830b55ea1ce1bed9f02d022b26",
+    "digest": "800485aef932e348ccd133ba050ce43e8582887584d9adf6893d8bc46409882b",
     "name": "deployment-pipeline-design",
     "origins": [
       {
         "current": true,
         "path": "plugins/cicd-automation/skills/deployment-pipeline-design",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
+        "revision": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97"
       }
     ]
   },
@@ -2278,14 +2278,14 @@
     ]
   },
   "evaluation-methodology": {
-    "digest": "59f5a3fb72243a0ebcf2e1dd0d9d4de4df95a313b065739cc3f80636238ad682",
+    "digest": "a04753af8ea21942078b3ec461878e059111d22a1389ba6c1804971b5cba6e01",
     "name": "evaluation-methodology",
     "origins": [
       {
         "current": true,
         "path": "plugins/plugin-eval/skills/evaluation-methodology",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
+        "revision": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97"
       }
     ]
   },
@@ -4072,14 +4072,14 @@
     ]
   },
   "morning-plant-pulse": {
-    "digest": "b0b74753e6b7253a35c5f8093724e3614942ba2adec6612f4c716a9bd314e45e",
+    "digest": "b3269d256f7dc10db14b6d39ce10c2a8e9fc046f8fb4c4b84136628c19487328",
     "name": "morning-plant-pulse",
     "origins": [
       {
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/morning-plant-pulse",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
+        "revision": "c9308d8f85c0dd11919e9c9620743e5246980241"
       }
     ]
   },
@@ -4144,26 +4144,26 @@
     ]
   },
   "nature-academic-search": {
-    "digest": "b19bc08f2f6d78490d952b8fdb32cdf1aa94b37cd671fdb57fe3083cbc17e340",
+    "digest": "4a0127a48e611450f7f3308bb3f95f85c4bc226a34d6821bb08dcb50dd228b32",
     "name": "nature-academic-search",
     "origins": [
       {
         "current": true,
         "path": "skills/nature-academic-search",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "0f3ef4c81e813a12114347567689365f09b8bd7a"
+        "revision": "4924448ea5bead6c0727f2bd28adf98a16cc32b1"
       }
     ]
   },
   "nature-citation": {
-    "digest": "ec646ab6b6ec8999ff459b6220adfa81bb7cce2f207a92e94025f8396cb78cba",
+    "digest": "5b47348f3f592ab195b0f5b7f334db492ce44ec7e72b29d6ef94fb3191401958",
     "name": "nature-citation",
     "origins": [
       {
         "current": true,
         "path": "skills/nature-citation",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "0f3ef4c81e813a12114347567689365f09b8bd7a"
+        "revision": "4924448ea5bead6c0727f2bd28adf98a16cc32b1"
       }
     ]
   },
@@ -6140,14 +6140,14 @@
     ]
   },
   "quote-build": {
-    "digest": "28a3e85eb9ce6ce320e0fd450dea651e7a7fcddd18a690c7f1df05342b0d7e40",
+    "digest": "aac66b4d4d1f3ef18eaefa39908b165c469622c760455fe08b10aea4250bb74a",
     "name": "quote-build",
     "origins": [
       {
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/quote-build",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
+        "revision": "c9308d8f85c0dd11919e9c9620743e5246980241"
       }
     ]
   },
@@ -6508,14 +6508,14 @@
     ]
   },
   "rfq-to-quote": {
-    "digest": "c2a6ac6f5ea56ca9548bf1cc9600332d33a01305463a24dc6ed1a072fd0ede82",
+    "digest": "c561dd27b974cdfb9881e4050b97e33e369c997d5d67499fca197073580f255b",
     "name": "rfq-to-quote",
     "origins": [
       {
         "current": true,
         "path": "plugins/claude-for-manufacturing/skills/rfq-to-quote",
         "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
+        "revision": "c9308d8f85c0dd11919e9c9620743e5246980241"
       }
     ]
   },
@@ -6580,14 +6580,14 @@
     ]
   },
   "saga-orchestration": {
-    "digest": "7ff330326faf67425d2b62c31a19a80ce40ad808f75b0f74fc522c290ad76dac",
+    "digest": "99a0d85f6e3ad7d08e079feb1c35311401c230dfafb26632489d2d684741f608",
     "name": "saga-orchestration",
     "origins": [
       {
         "current": true,
         "path": "plugins/backend-development/skills/saga-orchestration",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
+        "revision": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97"
       }
     ]
   },
@@ -6944,14 +6944,14 @@
     ]
   },
   "screen-reader-testing": {
-    "digest": "5ea59c980ef20c8982771ddea5b753bdbddd54b611aa4786b42e310e3b4da824",
+    "digest": "d65577cbb8c348ff0291de04b012af7ea37514534bcd47e00268ffd09ff39130",
     "name": "screen-reader-testing",
     "origins": [
       {
         "current": true,
         "path": "plugins/accessibility-compliance/skills/screen-reader-testing",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
+        "revision": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97"
       }
     ]
   },
@@ -7348,14 +7348,14 @@
     ]
   },
   "spark-optimization": {
-    "digest": "5e4b651cc264e3c01777a9a67b4fe68c67d9330ceb231705e647ea11038cb3f7",
+    "digest": "9c503f4746d65b91420b21874fcecea7a37d2cb7c369090ec9f72d4393c48637",
     "name": "spark-optimization",
     "origins": [
       {
         "current": true,
         "path": "plugins/data-engineering/skills/spark-optimization",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
+        "revision": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97"
       }
     ]
   },
@@ -7384,14 +7384,14 @@
     ]
   },
   "sr-screener": {
-    "digest": "ddc9cf495791bda0ef2072658530aa1acdad95bd596f0ed7638d654c7fe0aca6",
+    "digest": "e5d687156c9151dcd5669f1ba076ebc3fa78dcb616fac999d07b788fd8627fca",
     "name": "sr-screener",
     "origins": [
       {
         "current": true,
         "path": "sr-screener",
         "repository": "https://github.com/Imbad0202/academic-research-skills.git",
-        "revision": "961215c6ae858de58c294f36929b7c97fc95ac96"
+        "revision": "03fec682c90232eb16699b994a6571434ac79e75"
       }
     ]
   },
@@ -7760,14 +7760,14 @@
     ]
   },
   "temporal-python-testing": {
-    "digest": "59e17fc9ab40a0c29efba902290a8f7889cca1a40edbd7cad92a51c50fe8b2fb",
+    "digest": "44cf10f6ebb2f410f4cb719ba1e128a369969020bb053bb0b1cb1d2943bd45ef",
     "name": "temporal-python-testing",
     "origins": [
       {
         "current": true,
         "path": "plugins/backend-development/skills/temporal-python-testing",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
+        "revision": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97"
       }
     ]
   },
@@ -8008,14 +8008,14 @@
     ]
   },
   "typescript-advanced-types": {
-    "digest": "bfa60a23c7c9af94d31081284e2f1eba8d37fe65cc574728ed61d738f08e33b5",
+    "digest": "865ceadd8566ff60bedccfef959c398ca6b22eeeb9b27da1c907456f2ef548ab",
     "name": "typescript-advanced-types",
     "origins": [
       {
         "current": true,
         "path": "plugins/javascript-typescript/skills/typescript-advanced-types",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
+        "revision": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97"
       }
     ]
   },
@@ -8548,14 +8548,14 @@
     ]
   },
   "workflow-orchestration-patterns": {
-    "digest": "328450b612bf3ac1fd31a2761b0b81728fd6a789f530719790c9e4ab86d70914",
+    "digest": "4423153ef2259bbfb8a58f32ca925f80ab8ca9b1e9a5002d325b7a7ac9089339",
     "name": "workflow-orchestration-patterns",
     "origins": [
       {
         "current": true,
         "path": "plugins/backend-development/skills/workflow-orchestration-patterns",
         "repository": "https://github.com/wshobson/agents.git",
-        "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
+        "revision": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97"
       }
     ]
   },
