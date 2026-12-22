@@ -410,6 +410,27 @@ def test_a_second_root_linked_into_codexs_first_names_the_fix_that_works(sandbox
     assert "SKILLS_CODEX_DEST2" not in err
 
 
+@pytest.mark.parametrize("recorded", [False, True])
+def test_a_second_root_linked_into_claudes_names_the_fix_that_works(sandbox, tmp_path, monkeypatch, capsys, recorded):
+    """Without Claude copies there Codex is not held, but no root of its may lie in Claude's folder,
+    the default one or a recorded one."""
+    home, source = sandbox
+    if not can_symlink(tmp_path):
+        pytest.skip("symlinks unavailable")
+    claude = home / ("claude-skills" if recorded else ".claude/skills")
+    if recorded:
+        monkeypatch.setenv("SKILLS_CLAUDE_DEST", str(claude))
+        assert run(source, "--claude-only", "--selection", "", "--manual", "") == 0
+        monkeypatch.delenv("SKILLS_CLAUDE_DEST")
+    claude.mkdir(parents=True, exist_ok=True)
+    (home / ".agents").mkdir()
+    (home / ".agents/skills").symlink_to(claude, target_is_directory=True)
+    capsys.readouterr()
+    assert run(source, "--codex-only") == 0
+    err = capsys.readouterr().err
+    assert "replace the link with a folder of its own" in err and "SKILLS_CODEX_DEST2" not in err, err
+
+
 def test_a_link_to_itself_blocks_no_update(sandbox, tmp_path):
     """Path.resolve() raises on such a loop before Python 3.13."""
     home, source = sandbox

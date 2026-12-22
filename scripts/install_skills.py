@@ -3228,9 +3228,10 @@ def resolve_clients(args, home: Path, storage: list[Path], source: Path | None) 
                 if not i or os.environ.get("SKILLS_CODEX_DEST2"):
                     raise
                 there = native(configured(client, i).resolve())
+                taken = [roots[0], configured("claude", 0), configured("claude", 0, False)]  # refused as a root below
                 fix = (
                     f"replace the link with a folder of its own: Codex finds only the copies in {display(roots[0])}"
-                    if overlap(there, native(roots[0].resolve()))
+                    if any(overlap(there, native(root.expanduser().resolve())) for root in taken)
                     else f"set SKILLS_CODEX_DEST2={display(there)} to write them there"
                 )
                 if not hold:
