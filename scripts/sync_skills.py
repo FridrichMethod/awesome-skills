@@ -255,7 +255,7 @@ def find_skill_roots(repo: Path) -> list[Path]:
 def should_skip_path(path: Path, lfs_paths: set[Path]) -> bool:
     if path.resolve() in lfs_paths:
         return True
-    if path.name in IGNORE_FILE_NAMES:
+    if path.name in IGNORE_FILE_NAMES or path.suffix == ".pyc":
         return True
     parts = path.parts
     if any(p in IGNORE_DIR_NAMES for p in parts):
@@ -1547,6 +1547,11 @@ def prepare_skills(
             shutil.copyfile(notice, prepared / "LICENSE")
         frontmatter_normalized += normalized_count
         missing_frontmatter += missing_count
+        # Git ships no empty folder, so one that the filters emptied would never match its digest.
+        # One that is empty upstream is an unfetched submodule: keep it for the digest check to stop.
+        for folder, _, _ in os.walk(prepared, topdown=False):
+            if not os.listdir(folder) and os.listdir(root / Path(folder).relative_to(prepared)):
+                os.rmdir(folder)
         origin = {
             "repository": url,
             "revision": revision,

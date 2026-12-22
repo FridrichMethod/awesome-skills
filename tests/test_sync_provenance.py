@@ -375,8 +375,10 @@ def test_sync_pipeline_filters_and_sanitizes_before_comparing(tmp_path: Path, mo
         (root / "SKILL.md").write_text("---\nname: shared\ndescription: words: need quoting\n---\nbody\n")
         (root / ".gitattributes").write_text("*.bin filter=lfs")
         (root / "vector.bin").write_text("LFS pointer fixture")
+        (root / "helper.pyc").write_text("do not copy")
         (root / "repo" / "dataset").mkdir(parents=True)
         (root / "repo" / "dataset" / "blob.txt").write_text("do not copy")
+        (root / "submodule").mkdir()
         return True
 
     monkeypatch.setattr(ss, "shallow_clone", clone)
@@ -385,9 +387,9 @@ def test_sync_pipeline_filters_and_sanitizes_before_comparing(tmp_path: Path, mo
     monkeypatch.setattr(ss, "UPSTREAMS", [("https://example.test/one.git", "one", "fixture")])
     assert ss.sync_sources(staging, stats, index)
     destination = index.skills_dest / "example"
-    assert not (destination / ".gitattributes").exists()
-    assert not (destination / "vector.bin").exists()
-    assert not (destination / "repo" / "dataset").exists()
+    # Git cannot ship the folder that the filters emptied. One that upstream left empty stays, so
+    # the digest check stops a skill that lacks its submodule.
+    assert {p.name for p in destination.iterdir()} == {"SKILL.md", "submodule"}
     assert 'description: "words: need quoting"' in (destination / "SKILL.md").read_text()
     assert index.entries["example"]["origins"][0]["revision"] == "fixture-revision"
     assert stats["one"]["frontmatter_normalized"] == 1

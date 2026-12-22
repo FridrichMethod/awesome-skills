@@ -38,14 +38,16 @@ jobs:
       - name: Verify and publish a changed library
         shell: bash
         run: |
-          git add -- skills/ docs/catalog.md library_sources.json library_index.json
+          # The sync has already filtered skills/. Without --force, .gitignore would
+          # drop files that the recorded digest includes.
+          git add --force -- skills/ docs/catalog.md library_sources.json library_index.json
           if git diff --cached --quiet; then
             echo "No library changes."
             exit 0
           fi
 
-          # Test what Git will actually ship. Empty directories and ignored
-          # files in a packaged tree would invalidate the recorded digest.
+          # Test what Git will actually ship. An empty directory in a packaged
+          # tree would invalidate the recorded digest.
           candidate=$(mktemp -d "$RUNNER_TEMP/skills.XXXXXXXX")
           git checkout-index --all --prefix="$candidate/"
           (
