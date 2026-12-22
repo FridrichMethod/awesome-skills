@@ -153,7 +153,7 @@ can already remove many copies without that flag.
 | `0` | Success, including no changes, a preview, or cancellation at the menu. |
 | `1` | Installation error. A failed skill can leave its previous copy in place while others update. |
 | `2` | Invalid arguments or no foreground terminal for an explicit menu. |
-| `3` | A decision is needed. Check the named client and diagnostic. An unattended run can update the other client. |
+| `3` | A decision is needed, for example about a name conflict. Check the named client and diagnostic. An unattended run can update the other client. |
 | `75` | Another installer holds the lock. Retry later. |
 | `130` | The installer received a keyboard interrupt. |
 

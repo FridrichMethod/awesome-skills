@@ -2502,7 +2502,9 @@ def plan_client(client, roots, old, visible, manual, library, router, agents, op
                     conflicts[name] = sorted(set(conflicts.get(name, [])) | {entry, f"external:{display(path)}"})
                 continue
             if not identical and entry in named:
-                raise InstallError(f"Frontmatter name conflict with preserved {display(path)}: {name} ({entry})")
+                raise PersonNeeded(
+                    f"Frontmatter name conflict with preserved {display(path)}: {name} ({client}:{entry})"
+                )
             unclaim(plan, entry, info, managed, f"name {name!r} is taken by {display(path)}; not claimed")
             break
     if frozen:
@@ -3282,14 +3284,17 @@ def make_plans(args, clients: list, library: Library, data: Path) -> tuple[list,
     """(plans, client -> why it is held unplanned)."""
     plans, held = [], {}
     for client, roots, old, agents, hold in clients:
-        visible, manual = selection(args, client, old, library), manual_set(args, client, old, library)
-        optional = optional_set(args, client, old, library)
-        if hold and (optional or manual or (client == "codex" and visible)):  # never an uninstall
-            held[client] = hold + (kept_link_remedy(old) if client == "claude" else "")
-            held[client] += "".join(f" --remove-optional {key}" for key in sorted(old.get("optional", {})))
-            continue
-        router = router_info(client, data)
-        plans.append(plan_client(client, roots, old, visible, manual, library, router, agents, optional, args))
+        try:
+            visible, manual = selection(args, client, old, library), manual_set(args, client, old, library)
+            optional = optional_set(args, client, old, library)
+            if hold and (optional or manual or (client == "codex" and visible)):  # never an uninstall
+                held[client] = hold + (kept_link_remedy(old) if client == "claude" else "")
+                held[client] += "".join(f" --remove-optional {key}" for key in sorted(old.get("optional", {})))
+                continue
+            router = router_info(client, data)
+            plans.append(plan_client(client, roots, old, visible, manual, library, router, agents, optional, args))
+        except PersonNeeded as exc:  # a decision about one client must not stop the other's update
+            held[client] = str(exc)
     every = [root for p in plans for root in roots_of(p)]
     for i, a in enumerate(every):
         for b in every[i + 1 :]:

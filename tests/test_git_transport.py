@@ -227,7 +227,8 @@ def test_remote_install_needs_only_the_standard_library(remote, tmp_path):
     # A user's own skill is matched by its frontmatter name without PyYAML, too.
     put(home / ".agents/skills/mine/SKILL.md", "---\nname: 'gamma'\ndescription: mine\n---\n")
     conflict = subprocess.run([*helper, "--codex-only", "--enable", "gamma"], capture_output=True, text=True, env=env)
-    assert conflict.returncode == 1 and "Frontmatter name conflict" in conflict.stderr, conflict.stderr
+    assert conflict.returncode == installer.NEEDS_PERSON, conflict.stderr
+    assert "Frontmatter name conflict" in conflict.stderr, conflict.stderr
     router = [sys.executable, "-B", str(clone(home) / "scripts/install_skills.py"), "--list", "--search", "gamma"]
     listed = subprocess.run(router, capture_output=True, text=True, env=env)
     assert listed.returncode == 0, listed.stderr

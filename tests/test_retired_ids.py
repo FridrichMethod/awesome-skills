@@ -6,7 +6,7 @@ import pytest
 
 from scripts import install_skills as installer
 from tests import test_visibility as visibility
-from tests.test_install import skill
+from tests.test_install import codex_copy, skill
 from tests.test_visibility import name_of, run, state
 
 sandbox = visibility.sandbox
@@ -59,6 +59,22 @@ def test_a_reused_id_needs_an_explicit_choice(sandbox, client, flag):
     assert installer.fingerprint(home) == before
     assert run(source, only, "--selection", "alpha-other", "--manual", "") == 0
     assert state(home, client)["selection"] == ["alpha-other"]
+
+
+@pytest.mark.parametrize("client", ["claude", "codex"])
+def test_a_reused_id_holds_back_only_the_client_that_saved_it(sandbox, client):
+    home, source = sandbox
+    catalog(source, alpha=ORIGIN)
+    run(source)
+    run(source, f"--{client}-only", "--manual", "alpha")
+    skill(source, "alpha", body="different source")
+    catalog(source, alpha=OTHER)
+    held = state(home, client)
+    with pytest.raises(installer.PersonNeeded, match=f"Saved {client} IDs have a different source"):
+        run(source)
+    assert state(home, client) == held
+    other = home / ".claude/skills/alpha" if client == "codex" else codex_copy(home, "alpha")
+    assert "different source" in (other / "SKILL.md").read_text(), "the other client still updates"
 
 
 def test_a_claude_alias_cannot_shadow_another_skill_after_narrowing(sandbox):

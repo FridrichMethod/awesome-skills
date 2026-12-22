@@ -768,6 +768,19 @@ def test_a_mass_removal_holds_back_only_its_client(sandbox):
     assert "changed upstream" in (codex_copy(home, "alpha") / "SKILL.md").read_text(), "Codex still updates"
 
 
+def test_a_name_conflict_holds_back_codex_alone(sandbox):
+    home, source = sandbox
+    run(source)
+    run(source, "--codex-only", "--enable", "alpha")
+    skill(home / ".agents/skills", "mine", name="alpha", body="another tool's")
+    skill(source, "beta", body="changed upstream")
+    before = [installer.fingerprint(home / folder) for folder in (".codex", ".agents")]
+    with pytest.raises(installer.PersonNeeded, match=r"name conflict with preserved .*mine: alpha \(codex:alpha\)"):
+        run(source)
+    assert [installer.fingerprint(home / folder) for folder in (".codex", ".agents")] == before
+    assert "changed upstream" in (home / ".claude/skills/beta/SKILL.md").read_text(), "Claude still updates"
+
+
 def test_the_shared_second_codex_root_is_capped_too(sandbox, monkeypatch):
     """Codex walks ~/.agents/skills breadth first: the folder itself, its folders (other tools' skills
     and this installer's), then theirs, where the copies are. Every folder it reaches first counts."""
