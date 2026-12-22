@@ -156,7 +156,16 @@ LICENSE_TERMS = {
     **dict.fromkeys((*INCLUDE, *STANDALONE_SKILLS), MIT_TERMS),
     "anthropic-research": APACHE_TERMS,
 }
-COPYRIGHT_LINE = re.compile(r"\s*copyright\s+(?:\(c\)|\u00a9|\d{4}|\[yyyy\])", re.IGNORECASE)
+# The whole line must be years and a short holder name. A second sentence or a
+# word that could state a condition leaves the line in the digest.
+COPYRIGHT_LINE = re.compile(
+    r"\s*copyright\s+(?:(?:\(c\)|\u00a9)\s*)?"
+    r"(?:\d{4}(?:\s*[-,\u2013]\s*(?:\d{4}|present))*|\[yyyy\])\s+"
+    r"(?!.*[.;:]\s+\S)"
+    r"(?!.*\b(?:(?:use|only|not?|without)\b|licen[cs]|permi|prohibit|requir|agree|(?:non-?)?commerc|restrict))"
+    r"\S.{0,79}",
+    re.IGNORECASE,
+)
 ROOT_MEMBERS = {
     "humanizer-zh": {"SKILL.md", "LICENSE"},
     "scipilot": {"SKILL.md", "LICENSE", "references", "scripts", "requirements.txt"},
@@ -1389,7 +1398,7 @@ def sync_sources(staging: Path, stats: dict, library: LibrarySources) -> bool:
 
 def license_terms_digest(text: str) -> str:
     """Hash license terms, ignoring line wrapping and the lines that name a year or holder."""
-    terms = " ".join(line for line in text.splitlines() if not COPYRIGHT_LINE.match(line))
+    terms = " ".join(line for line in text.splitlines() if not COPYRIGHT_LINE.fullmatch(line))
     return hashlib.sha256(" ".join(terms.split()).encode()).hexdigest()
 
 

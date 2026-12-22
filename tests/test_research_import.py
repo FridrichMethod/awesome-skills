@@ -173,6 +173,27 @@ def test_license_digest_ignores_only_copyright_notices_and_wrapping():
     )
 
 
+@pytest.mark.parametrize(
+    ("holder", "approved"),
+    [
+        ("2027 Upstream Author", True),
+        ("2025-2027 Example Labs, Inc.", True),
+        ("2025, 2027 Ana \u6b78\u85cf <ana@example.org>", True),
+        ("2025-present The Example Contributors", True),
+        ("2026 Author. Commercial use prohibited.", False),
+        ("2026 Author; redistribution needs approval", False),
+        ("2026 Author, noncommercial use only", False),
+        ("2026 Author requires a separate agreement", False),
+        ("2026 Author under the Example License", False),
+        ("2026 " + "Author " * 20, False),
+    ],
+)
+def test_a_copyright_line_cannot_carry_new_terms(holder, approved):
+    text = license_text("humanizer", holder=holder).decode()
+    assert f"Copyright (c) {holder}" in text
+    assert (sync.license_terms_digest(text) == sync.MIT_TERMS) is approved
+
+
 @pytest.mark.parametrize("source", sorted(sync.STANDALONE_SKILLS))
 def test_shipped_licenses_carry_the_approved_terms(source):
     name = "LICENSE.txt" if source == "anthropic-research" else "LICENSE"
