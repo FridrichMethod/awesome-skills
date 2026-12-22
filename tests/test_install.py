@@ -441,6 +441,31 @@ def test_restore_refuses_later_user_modification(sandbox):
     assert installer.fingerprint(home) == before
 
 
+def test_restore_takes_the_lock(sandbox):
+    home, source = sandbox
+    run(source, "--claude-only")
+    with installer.state_lock(state_dir(home)), pytest.raises(installer.LockBusy):
+        run(source, "--restore", str(backups(home)[-1]))
+    assert (home / ".claude/skills/alpha").exists()
+
+
+@pytest.mark.parametrize("damage", ["missing", "edited"])
+def test_restore_never_removes_a_live_copy_for_a_damaged_saved_one(sandbox, damage):
+    home, source = sandbox
+    run(source, "--claude-only")
+    revise(source)
+    run(source, "--claude-only")
+    backup = backups(home)[-1]
+    if damage == "missing":
+        shutil.rmtree(backup / "claude/alpha")
+    else:
+        (backup / "claude/alpha/helper.txt").write_text("edited\n")
+    before = installer.fingerprint(home)
+    with pytest.raises(installer.InstallError, match="Missing or changed recovery copy"):
+        run(source, "--restore", str(backup))
+    assert installer.fingerprint(home) == before
+
+
 def test_local_router_points_at_running_helper_and_source(sandbox):
     home, source = sandbox
     run(source, "--codex-only")
@@ -639,6 +664,15 @@ def test_one_failing_skill_does_not_block_the_others(sandbox, monkeypatch, capsy
     monkeypatch.setattr(installer.DirLibrary, "materialize", original)
     assert run(source) == 0
     assert sorted(os.listdir(claude)) == ["alpha", installer.ROUTER, "beta"]
+    before, record = installer.fingerprint(claude / "alpha"), state(home, "claude")["managed"]["alpha"]
+    revise(source)
+    monkeypatch.setattr(installer.DirLibrary, "materialize", fail_alpha)
+    assert run(source) == 1
+    assert installer.fingerprint(claude / "alpha") == before, "a failed update keeps the copy and its record"
+    assert state(home, "claude")["managed"]["alpha"] == record
+    monkeypatch.setattr(installer.DirLibrary, "materialize", original)
+    assert run(source) == 0
+    assert (claude / "alpha/helper.txt").read_text() == "alpha revised\n"
 
 
 @STORAGE
@@ -960,6 +994,46 @@ def test_exception_mid_apply_rolls_back_at_once(sandbox, monkeypatch):
     monkeypatch.setattr(installer, "move", original)
     assert run(source) == 0
     assert (claude / "beta/helper.txt").read_text() == "beta revised\n"
+
+
+@pytest.mark.parametrize("step", ["planned", "prepare_copies"])
+def test_an_edit_made_while_an_update_runs_is_never_replaced(sandbox, monkeypatch, step):
+    home, source = sandbox
+    run(source, "--claude-only")
+    revise(source)
+    alpha, beta = (home / ".claude/skills" / s / "helper.txt" for s in ("alpha", "beta"))
+    original = getattr(installer, step)
+
+    def edited_after(*args):
+        result = original(*args)
+        beta.write_text("edited meanwhile\n")
+        return result
+
+    monkeypatch.setattr(installer, step, edited_after)
+    with pytest.raises(installer.InstallError, match="Destination changed since planning"):
+        run(source, "--claude-only")
+    assert (alpha.read_text(), beta.read_text()) == ("support file\n", "edited meanwhile\n")
+    assert len(backups(home)) == (1 if step == "planned" else 2), "an edit seen in time starts no transaction"
+    monkeypatch.setattr(installer, step, original)
+    assert run(source, "--claude-only") == 0
+    assert (alpha.read_text(), beta.read_text()) == ("alpha revised\n", "edited meanwhile\n")
+
+
+def test_a_selection_another_run_saved_meanwhile_is_not_overwritten(sandbox, monkeypatch):
+    home, source = sandbox  # a local run plans before it takes the lock
+    run(source, "--claude-only")
+    original = installer.planned
+
+    def other_run_after(*args):
+        result = original(*args)
+        monkeypatch.setattr(installer, "planned", original)
+        run(source, "--claude-only", "--manual", "alpha")
+        return result
+
+    monkeypatch.setattr(installer, "planned", other_run_after)
+    with pytest.raises(installer.InstallError, match="Selection changed since planning"):
+        run(source, "--claude-only", "--enable", "beta")
+    assert state(home, "claude")["manual"] == ["alpha"] and state(home, "claude")["selection"] == ["@library"]
 
 
 def test_old_backups_are_pruned_to_the_newest_few(sandbox, monkeypatch):
