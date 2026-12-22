@@ -1254,18 +1254,6 @@
       }
     ]
   },
-  "command-development": {
-    "digest": "de399b686686df3727a48a8e8333071dc23a2c2bfc04f85a795b8fbcf878d1e3",
-    "name": "command-development",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/plugin-dev/skills/command-development",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
-      }
-    ]
-  },
   "competitive-landscape": {
     "digest": "e0019a6fa5d38ec019f6aa32864c4fcdc35f617b6bdcb683a9c8a0101d420837",
     "name": "competitive-landscape",

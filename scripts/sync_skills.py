@@ -152,6 +152,8 @@ EXCLUDE = {
         "plugins/claude-security/skills/ci-review",
         "plugins/claude-security/skills/claude-security",
         "plugins/claude-security/skills/install-cli",
+        # Claude Code runs the !`command` examples in this guide when the skill loads.
+        "plugins/plugin-dev/skills/command-development",
     },
     "kdense-writer": {"skill-overrides/pdf", "skill-overrides/xlsx"},
 }
