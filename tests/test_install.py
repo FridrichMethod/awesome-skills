@@ -378,6 +378,18 @@ def test_codex_installs_identical_aliases_each_under_its_own_name(sandbox, capsy
     assert index["skills"]["alias"]["tree"] == index["skills"]["alpha"]["tree"]
 
 
+def test_search_reads_the_listed_text_not_its_json(sandbox, capsys):
+    home, source = sandbox
+    text = "---\nname: gamma\ndescription: Use \u4e2d\u6587 tools\n---\nbody\n"
+    (source / "gamma").mkdir()
+    (source / "gamma/SKILL.md").write_bytes(text.encode())
+    origin = {"repository": "https://example.test/one.git", "path": "packs/first", "current": True}
+    (source.parent / installer.PROVENANCE).write_text(json.dumps({"beta": {"origins": [origin]}}))
+    found = {"ALPHA": ["alpha"], "\u4e2d\u6587": ["gamma"], "example.test/ONE": ["beta"], "packs/": ["beta"]}
+    for words, ids in {**found, "": ["alpha", "beta", "gamma"], "tree": [], "origins": [], "true": []}.items():
+        assert list(listed(capsys, source, "--search", words)["skills"]) == ids, words
+
+
 def test_codex_names_same_name_variants_after_their_ids(sandbox, capsys):
     home, source = sandbox
     skill(source, "variant", name="alpha", body="different content")

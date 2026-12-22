@@ -3740,11 +3740,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.list:
         library = listed_library(git, source, data)
         include = set().union(*(library.subset(path) for path in subsets)) if subsets else library.skills
-        matches = {
-            i: s
-            for i, s in library.skills.items()
-            if i in include and args.search.lower() in json.dumps([i, s]).lower()
-        }
+
+        def text(i: str, s: dict) -> str:  # the values alone: JSON adds key names, tree IDs and escapes
+            where = [str(o.get(key, "")) for o in s["origins"] for key in ("repository", "path")]
+            return "\n".join([i, s["name"], str(s["description"]), *where]).lower()
+
+        matches = {i: s for i, s in library.skills.items() if i in include and args.search.lower() in text(i, s)}
         emit({"revision": library.revision, "skills": matches, "conflicts": conflict_groups(matches)})
         return 0
     reviewed = None
