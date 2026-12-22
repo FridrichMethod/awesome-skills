@@ -228,6 +228,66 @@ def test_modified_managed_copy_survives_updates_and_deselection(sandbox):
     assert "alpha" not in state(home)["selection"]
 
 
+def test_caches_in_a_copy_are_not_user_edits(sandbox):
+    """Running a skill's own script leaves __pycache__ in the copy, and Finder a .DS_Store."""
+    home, source = sandbox
+    run(source)
+    alpha, beta = home / ".claude/skills/alpha", home / ".claude/skills/beta"
+
+    def use(copy):
+        (copy / "scripts/__pycache__").mkdir(parents=True, exist_ok=True)
+        (copy / "scripts/__pycache__/helper.cpython-314.pyc").write_bytes(b"bytecode")
+        (copy / ".DS_Store").write_bytes(b"view")
+
+    for skill_id in ("alpha", "beta"):
+        (source / skill_id / "scripts").mkdir()
+        (source / skill_id / "scripts/helper.py").write_text("X = 1\n")
+    run(source)
+    for copy in (alpha, beta, codex_copy(home, "alpha")):
+        use(copy)
+    (beta / "scripts/helper.py").write_text("X = 'user edit'\n")
+    revise(source)
+    assert run(source) == 0
+    for copy in (alpha, codex_copy(home, "alpha")):
+        assert (copy / "helper.txt").read_text() == "alpha revised\n"
+    assert (beta / "scripts/helper.py").read_text() == "X = 'user edit'\n", "a real edit beside a cache still counts"
+    use(alpha)
+    run(source, "--claude-only", "--manual", "")
+    assert not alpha.exists() and beta.exists()
+
+
+@pytest.mark.parametrize("args", [(), ("--claude-only", "--manual", "")])
+def test_a_copy_recorded_with_its_sources_caches_is_still_owned(sandbox, args):
+    """Earlier installers also hashed the caches that a local source tree held."""
+    home, source = sandbox
+    (source / "alpha/__pycache__").mkdir()
+    (source / "alpha/__pycache__/helper.cpython-314.pyc").write_bytes(b"bytecode")
+    run(source)
+    alpha, path = home / ".claude/skills/alpha", state_dir(home) / "claude.json"
+    record = state(home, "claude")
+    record["managed"]["alpha"]["sha256"] = installer.digest(installer.tree(alpha, skip=()))
+    assert record != state(home, "claude")
+    path.write_text(json.dumps(record))
+    revise(source)
+    assert run(source, *args) == 0
+    assert not alpha.exists() if args else (alpha / "helper.txt").read_text() == "alpha revised\n"
+
+
+def test_a_backup_recorded_with_its_sources_caches_is_restored(sandbox, monkeypatch):
+    home, source = sandbox
+    (source / "alpha/__pycache__").mkdir()
+    (source / "alpha/__pycache__/helper.cpython-314.pyc").write_bytes(b"bytecode")
+    copies = (home / ".claude/skills/alpha", codex_copy(home, "alpha"))
+    with monkeypatch.context() as earlier:
+        earlier.setattr(installer.tree, "__defaults__", ((),))
+        run(source)
+        before = [installer.fingerprint(copy) for copy in copies]
+        revise(source)
+        run(source)
+    assert run(source, "--restore", str(backups(home)[-1])) == 0
+    assert [installer.digest(installer.tree(copy, skip=())) for copy in copies] == before
+
+
 def test_claude_existing_user_edit_does_not_block_codex_fix(sandbox):
     home, source = sandbox
     target = home / ".claude/skills/alpha"

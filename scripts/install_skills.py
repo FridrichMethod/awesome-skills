@@ -71,6 +71,7 @@ WINDOWS = os.name == "nt"
 LINK_TAGS = {0xA000000C, 0xA0000003}  # IO_REPARSE_TAG_SYMLINK, IO_REPARSE_TAG_MOUNT_POINT (junction)
 FILE_MODES = {"100644": 0o644, "100755": 0o755}
 DIR_MODE = 0o755
+LITTER = {"__pycache__", ".DS_Store"}  # Python and Finder write these into a copy in use
 GIT_CONFIG = (
     "core.autocrlf=false",
     "core.eol=lf",
@@ -276,7 +277,7 @@ def digest(entries: dict) -> str:
     return h.hexdigest()
 
 
-def tree(path: Path) -> dict:
+def tree(path: Path, skip=LITTER) -> dict:
     entries = {}
 
     def visit(p: Path, rel: str):
@@ -285,7 +286,7 @@ def tree(path: Path) -> dict:
             entries[rel] = ("link", mode, os.readlink(p).encode())
         elif p.is_dir():
             entries[rel] = ("dir", mode, b"")
-            for child in sorted(p.iterdir()):
+            for child in sorted(c for c in p.iterdir() if c.name not in skip):
                 visit(child, f"{rel}/{child.name}" if rel else child.name)
         elif p.is_file():
             entries[rel] = ("file", mode, p.read_bytes())
@@ -2252,6 +2253,12 @@ def slot(client: str, action: dict) -> str:
     return client + ("2" if action.get("root") else "")
 
 
+def holds(path: Path, sha256: str | None) -> bool:
+    """Whether path is the recorded copy. Earlier installers also hashed the LITTER a local source held."""
+    current = fingerprint(path)
+    return current == sha256 or None not in (current, sha256) and digest(tree(path, skip=())) == sha256
+
+
 def plan_entries(client, roots, managed, desired, library, router, named) -> tuple[list, list, dict]:
     actions, kept, new_managed = [], [], {}
     for index, dest in enumerate(roots):
@@ -2279,7 +2286,7 @@ def plan_entries(client, roots, managed, desired, library, router, named) -> tup
             if current is not None and not protected(target):
                 raw = not index and entry in named  # @all names nothing: other tools' copies stay theirs
                 owned = (
-                    current == rec["sha256"]
+                    holds(target, rec["sha256"])
                     if rec
                     else bool(want) and adoptable(client, want, library, router, target, raw)
                 )
@@ -2342,7 +2349,7 @@ def unclaim(plan: dict, entry: str, info: dict, managed: dict, reason: str):
     current = fingerprint(target)
     plan["actions"] = [a for a in plan["actions"] if a["entry"] != entry]
     plan["state"]["managed"].pop(entry, None)
-    if current is not None and rec and current == rec["sha256"] and not protected(target):
+    if current is not None and rec and holds(target, rec["sha256"]) and not protected(target):
         plan["actions"].append({"entry": entry, "before": current, "after": None, **where})
     elif current is not None and rec:
         plan["state"]["managed"][entry] = rec  # a modified copy found through the shortcut stays preserved
@@ -3047,11 +3054,11 @@ def restore_operations(backup: Path, state: Path, clients: list) -> list:
             if target.exists() and (not target.is_dir() or not (target / "SKILL.md").is_file()):
                 raise InstallError(f"Recovery target is not a skill directory: {display(target)}")
             current = fingerprint(target)
-            if current == action["before"] and not saved.exists():
+            if holds(target, action["before"]) and not saved.exists():
                 continue
-            if current not in [action["after"], None] or is_link(target):
+            if current is not None and not holds(target, action["after"]) or is_link(target):
                 raise InstallError(f"Refusing to overwrite changes during restore: {display(target)}")
-            if action["before"] is not None and fingerprint(saved) != action["before"]:
+            if action["before"] is not None and not holds(saved, action["before"]):
                 raise InstallError(f"Missing or changed recovery copy: {display(saved)}")
             operations.append((target, saved, current))
     return operations
