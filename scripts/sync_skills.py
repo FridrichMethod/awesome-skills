@@ -1174,9 +1174,10 @@ def candidate_problems(prepared: Path, skill_id: str) -> list[str]:
         if plain != name:
             problems.append(f"frontmatter name {name!r} reads as {plain!r} without PyYAML")
     # Only what makes Codex skip the skill: it accepts a number, a null `metadata` and any other repeated key.
+    # It also reads a mapping such as `{a: b}` as text, but the index would hold an object.
     description, unread = metadata.get("description"), []
-    if description is None or isinstance(description, list) or not str(description).strip():
-        unread.append("description is missing, blank or a list")
+    if description is None or isinstance(description, dict | list) or not str(description).strip():
+        unread.append("description is missing, blank, a list or a mapping")
     if not isinstance(metadata.get("metadata"), dict | None):
         unread.append("metadata is not a mapping")
     keys = [key.value for key, _ in yaml.compose(installer.frontmatter(data, skill_id)).value]
