@@ -41,7 +41,7 @@ REPOSITORY_URL = REPOSITORY + ".git"
 SCHEMA = 1
 INDEX_SCHEMA = 2
 SELECTION_VERSION = 2
-FORM = 2  # of copy_edits: raise it with any change there, so copies are derived again
+FORM = 3  # of copy_edits: raise it with any change there, so copies are derived again
 SHORTCUT = ("tree", "invocation", "name", "root", "form", "optional")  # an unchanged copy is not rehashed
 ROOT_CAP = 1990  # Codex walks at most 2,000 directories per root, top level first
 # Codex walks ~/.agents/skills six levels deep; Gemini CLI reads only ~/.agents/skills/*/SKILL.md and lists
@@ -897,11 +897,12 @@ def hidden_skill_md(data: bytes, label: str) -> bytes:
 
 def hidden_policy(data: bytes | None, label: str) -> bytes:
     """agents/openai.yaml with policy.allow_implicit_invocation false: the file or a `policy:` block
-    is added if missing, else the key set in that block mapping, BOM and line endings kept; any other
-    shape raises InstallError."""
+    is added if missing, else the key set in that block mapping, line endings kept; any other shape
+    raises InstallError. A BOM is dropped: with one, Codex ignores a file with two top-level keys."""
     if data is None:
         return b"policy:\n  allow_implicit_invocation: false\n"
     bom, lines, cr = split_text(data, label)
+    data = data[len(bom) :]
     text = [line.rstrip("\r") for line in lines]
     no_odd_break("\n".join(text), f"Cannot hide {label}: {POLICY_FILE}")
 
@@ -920,7 +921,7 @@ def hidden_policy(data: bytes | None, label: str) -> bytes:
     if not found:
         tail = f"{cr}\n" if lines[-1] else ""
         block = f"{tail}policy:{cr}\n  allow_implicit_invocation: false{cr}\n"
-        return bom + ("\n".join(lines) + block).encode("utf-8")
+        return ("\n".join(lines) + block).encode("utf-8")
     p = found[0]
     if not POLICY_BLOCK_LINE.fullmatch(text[p]):
         raise refuse("has a policy that is not a block-style mapping")
@@ -936,7 +937,7 @@ def hidden_policy(data: bytes | None, label: str) -> bytes:
     line = " " * indent + f"allow_implicit_invocation: false{cr}"
     if not keys:
         lines.insert(p + 1, line)
-        return bom + "\n".join(lines).encode("utf-8")
+        return "\n".join(lines).encode("utf-8")
     k = keys[0]
     following = next((j for j in children if j > k), end)
     if not IMPLICIT_ONE_LINE.fullmatch(text[k], indent) or any(j in entries for j in range(k + 1, following)):
@@ -944,7 +945,7 @@ def hidden_policy(data: bytes | None, label: str) -> bytes:
     if IMPLICIT_FALSE_LINE.fullmatch(text[k], indent):
         return data
     lines[k] = line
-    return bom + "\n".join(lines).encode("utf-8")
+    return "\n".join(lines).encode("utf-8")
 
 
 # --- Client copies

@@ -124,6 +124,15 @@ def test_an_existing_false_is_left_byte_for_byte():
 
 
 @pytest.mark.parametrize(
+    "key", ["", "products: []", "allow_implicit_invocation: true", "allow_implicit_invocation: false"]
+)
+def test_a_bom_is_dropped(key):
+    """After a BOM, Codex ignores a file with two top-level keys as a whole, the policy included."""
+    data = b"interface:\n  display_name: Alpha\n" + (f"policy:\n  {key}\n".encode() if key else b"")
+    assert installer.hidden_policy(b"\xef\xbb\xbf" + data, "alpha") == installer.hidden_policy(data, "alpha")
+
+
+@pytest.mark.parametrize(
     "data, reason",
     [
         (b"policy:\n  products: []\npolicy:\n  products: []\n", "more than one top-level policy key"),
