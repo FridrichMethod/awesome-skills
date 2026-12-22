@@ -238,6 +238,21 @@ def test_incomplete_source_leaves_other_updates_and_manifests_untouched(tmp_path
         assert "REJECTED two/skills/two" in err and "repo2" in err
 
 
+@pytest.mark.skipif(os.name == "nt", reason="the sync runs on Linux; creating links needs privileges on Windows")
+def test_the_sync_accepts_a_temporary_directory_behind_a_link(tmp_path, monkeypatch):
+    """The default on macOS, where /var leads to /private/var."""
+    skills = library_paths(monkeypatch, tmp_path)
+    (tmp_path / "private").mkdir()
+    (tmp_path / "var").symlink_to("private")
+    monkeypatch.setattr(ss.tempfile, "tempdir", str(tmp_path / "var"))
+    monkeypatch.setattr(ss, "UPSTREAMS", [("https://example.test/one.git", "one", "fixture")])
+    monkeypatch.setattr(ss, "shallow_clone", lambda _url, dest: bool(write_skill(dest / "skills/good")))
+    monkeypatch.setattr(ss, "run", lambda *_a, **_k: SimpleNamespace(stdout="a"))
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    assert ss.main([]) == 0
+    assert (skills / "good/SKILL.md").is_file()
+
+
 def test_an_empty_new_source_is_not_a_successful_sync(pipeline, capsys):
     assert sync(pipeline)["rejected"] == 1
     assert "no skills selected" in capsys.readouterr().err

@@ -1933,7 +1933,7 @@ def main(argv: list[str] | None = None) -> int:
     stats: dict = {}
     try:
         with tempfile.TemporaryDirectory(prefix="awesome-skills-staging-") as tmpdir:
-            if not sync_sources(Path(tmpdir), stats, library):
+            if not sync_sources(Path(tmpdir).resolve(), stats, library):
                 print(write_summary(stats, before, before))
                 print("::error::Incomplete upstream sync. No changes applied.", file=sys.stderr)
                 return 1
