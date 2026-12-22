@@ -15,11 +15,13 @@ def put(path: Path, data: bytes):
     path.write_bytes(data)
 
 
-def license_text(source: str, holder: str = "2026 Upstream Author") -> bytes:
-    """The real approved terms, under a fixture copyright line."""
-    if source == "anthropic-research":
-        return sync.APACHE_NOTICE.read_bytes()
-    lines = (ROOT / "skills/humanizer/LICENSE").read_text(encoding="utf-8").splitlines(keepends=True)
+def license_text(source: str, holder: str | None = None) -> bytes:
+    """The packaged notice, whose terms are approved, with its own copyright lines or a fixture one."""
+    name = "LICENSE.txt" if source == "anthropic-research" else "LICENSE"
+    data = (ROOT / "skills" / sync.STANDALONE_SKILLS[source][1] / name).read_bytes()
+    if holder is None:
+        return data
+    lines = data.decode("utf-8").splitlines(keepends=True)
     return "".join(f"Copyright (c) {holder}\n" if x.startswith("Copyright") else x for x in lines).encode()
 
 
