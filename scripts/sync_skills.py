@@ -164,7 +164,7 @@ LICENSE_TERMS = {
 # word that could state a condition leaves the line in the digest.
 COPYRIGHT_LINE = re.compile(
     r"\s*copyright\s+(?:(?:\(c\)|\u00a9)\s*)?"
-    r"(?:\d{4}(?:\s*[-,\u2013]\s*(?:\d{4}|present))*|\[yyyy\])\s+"
+    r"(?:\d{4}(?:\s*[-,\u2013]\s*(?:\d{4}|present))*|\[yyyy\]),?\s+"
     r"(?!.*[.;:]\s+\S)"
     r"(?!.*\b(?:(?:use|only|not?|without)\b|licen[cs]|permi|prohibit|requir|agree|(?:non-?)?commerc|restrict))"
     r"\S.{0,79}",
