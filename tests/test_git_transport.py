@@ -1161,6 +1161,29 @@ def test_ssh_never_prompts_or_waits_forever_unless_configured(remote, monkeypatc
     assert installer.Git().env["GIT_SSH_COMMAND"] == "ssh -i fixture-key"
 
 
+@pytest.mark.parametrize(
+    "stderr,cause",
+    [
+        (
+            "Warning: Permanently added 'host' (ED25519) to the list of known hosts.\n"
+            "git@host: Permission denied (publickey).\nfatal: Could not read from remote repository.\n\n"
+            "Please make sure you have the correct access rights\nand the repository exists.\n",
+            "git@host: Permission denied (publickey).",
+        ),
+        ("remote: Repository not found.\nfatal: repository 'x' not found\n", "fatal: repository 'x' not found"),
+        ("warning: only this\n", "warning: only this"),
+        ("", "exit status 128"),
+    ],
+    ids=["ssh", "github", "warning-only", "silent"],
+)
+def test_a_git_failure_names_its_cause_not_the_advice_after_it(remote, monkeypatch, stderr, cause):
+    failing, result = installer.Git(), SimpleNamespace(returncode=128, stdout=b"", stderr=stderr.encode())
+    monkeypatch.setattr(installer.subprocess, "run", lambda *args, **kwargs: result)
+    with pytest.raises(installer.GitError) as failure:
+        failing.run(None, "clone")
+    assert str(failure.value) == f"git clone failed: {cause}"
+
+
 def test_only_transfers_run_without_lazy_fetching(remote, monkeypatch):
     """Checked by the environment alone: with a shallow remote, git would fork without limit."""
     original, seen = subprocess.run, {}

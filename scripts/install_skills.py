@@ -1207,7 +1207,9 @@ class Git:
         )
         if check and result.returncode:
             lines = [line for line in result.stderr.decode("utf-8", "replace").splitlines() if line.strip()]
-            detail = lines[-1].strip() if lines else f"exit status {result.returncode}"
+            # Git names the cause first and advises last.
+            causes = [line for line in lines if not line.lower().startswith(("warning:", "hint:", "remote:"))] or lines
+            detail = causes[0].strip() if causes else f"exit status {result.returncode}"
             raise GitError(f"git {args[0]} failed: {detail}", "\n".join(lines))
         return result.stdout
 
