@@ -1963,7 +1963,9 @@ def ps_quote(value: str) -> str:
 def launcher_call(data: Path) -> str:
     """How a router runs the launcher (a PowerShell literal on Windows)."""
     if WINDOWS:
-        return "& " + ps_quote(display(launcher_path(data, ".ps1")))
+        path = display(launcher_path(data, ".ps1"))
+        # Bare if it can be: with `&`, Claude Code matches no wildcard rule for a path (allowed-tools below).
+        return path if re.fullmatch(r"[\w:/\\.~-]+", path) else "& " + ps_quote(path)
     return shlex.quote(display(launcher_path(data)))
 
 
@@ -2008,7 +2010,7 @@ def router_info(client: str, data: Path) -> dict:
     """The router skill for one client: search the library through the launcher, then use a skill."""
     call, claude = launcher_call(data), client == "claude"
     forms = [("powershell" if WINDOWS else "bash", call)]
-    if WINDOWS and claude:  # Claude's Bash tool is Git Bash, which runs the sh launcher; else PowerShell
+    if WINDOWS and claude:  # Claude's Bash tool is Git Bash, which runs the sh launcher; it may use PowerShell
         forms.insert(0, ("bash", shlex.quote(display(launcher_path(data)).replace("\\", "/"))))
     runs = "\n\n   or\n\n".join(f"   ```{f}\n   {c} search --client {client} WORDS\n   ```" for f, c in forms)
     tools = " ".join(("Bash" if f == "bash" else "PowerShell") + f"({c} search *)" for f, c in forms)

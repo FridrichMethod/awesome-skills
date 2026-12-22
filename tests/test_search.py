@@ -351,6 +351,9 @@ def test_routers_differ_per_client_and_quote_for_powershell_on_windows(monkeypat
         f"```bash\n   {sh} search --client claude WORDS\n   ```\n\n   or\n\n   ```powershell\n   {ps} search" in claude
     )
     assert f"\nallowed-tools: Bash({sh} search *) PowerShell({ps} search *)\n" in claude
+    # Claude Code applies the PowerShell rule only to a path that needs no call operator.
+    bare = installer.launcher_call(Path("C:/Users/me/AppData/Local/awesome-skills"))
+    assert bare.endswith("awesome-skills.ps1") and not set(bare) & set("&' ")
 
 
 class FakeLibrary:
