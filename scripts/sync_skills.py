@@ -1161,6 +1161,15 @@ def candidate_problems(prepared: Path, skill_id: str) -> list[str]:
     else:
         if plain != name:
             problems.append(f"frontmatter name {name!r} reads as {plain!r} without PyYAML")
+    # Only what makes Codex skip the skill: it accepts a number, a null `metadata` and any other repeated key.
+    description, unread = metadata.get("description"), []
+    if description is None or isinstance(description, list) or not str(description).strip():
+        unread.append("description is missing, blank or a list")
+    if not isinstance(metadata.get("metadata"), dict | None):
+        unread.append("metadata is not a mapping")
+    keys = [key.value for key, _ in yaml.compose(installer.frontmatter(data, skill_id)).value]
+    unread += [f"{key} is set twice" for key in ("description", "metadata") if keys.count(key) > 1]
+    problems += [f"Codex does not load the skill: {reason}" for reason in unread]
     return problems + copy_problems(prepared, skill_id, data, metadata)
 
 

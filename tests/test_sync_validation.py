@@ -151,6 +151,27 @@ def test_a_skill_whose_name_remote_installs_cannot_verify_is_rejected(pipeline, 
     assert "anchor, tag or alias" in err
 
 
+@pytest.mark.parametrize(
+    ("fields", "reason"),
+    [
+        ("", "description is missing, blank or a list"),
+        ("description:\n", "description is missing, blank or a list"),
+        ('description: " "\n', "description is missing, blank or a list"),
+        ("description: [a, b]\n", "description is missing, blank or a list"),
+        ("description: a\ndescription: a\n", "description is set twice"),
+        ("description: a\nmetadata: text\n", "metadata is not a mapping"),
+        ("description: a\nmetadata: {a: 1}\nmetadata: {a: 1}\n", "metadata is set twice"),
+        ("description: 12\nmetadata:\nlicense: a\nlicense: b\n", None),
+    ],
+)
+def test_a_skill_codex_does_not_load_is_rejected(tmp_path, fields, reason):
+    """Probed with Codex 0.179 (app-server skills/list), which does load the last shape."""
+    root = tmp_path / "alpha"
+    root.mkdir()
+    (root / "SKILL.md").write_text(f"---\nname: alpha\n{fields}---\nbody\n")
+    assert ss.candidate_problems(root, "alpha") == ([f"Codex does not load the skill: {reason}"] if reason else [])
+
+
 def test_library_problems_report_a_name_read_differently_without_pyyaml(tmp_path, monkeypatch):
     skills = tmp_path / "skills"
     write_skill(skills / "good")
