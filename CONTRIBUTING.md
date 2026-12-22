@@ -87,8 +87,15 @@ git status --short -- skills/ library_sources.json library_index.json docs/catal
 git diff --stat
 ```
 
-Check new files as well as the diff. If a required path disappears, inspect
-the upstream rename or removal before updating its references.
+Check new files as well as the diff. Stage `skills/` with `git add --force`,
+as the weekly workflow does, since `.gitignore` hides some packaged files.
+
+The sync never drops a recorded skill on its own. If one disappears
+upstream, or you exclude it or drop its source, the sync stops until you
+update [library_sources.json](library_sources.json) by hand. For a
+rename, correct `path` in the ID's entry. For a removal, delete the
+entry and `skills/ID` together. Update any topic or `INCLUDE` path that
+names the skill, then run a full sync.
 
 For offline frontmatter work, `python scripts/sync_skills.py --sanitize-only`
 rewrites the local library and refreshes the recorded digests, index and catalog.
