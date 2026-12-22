@@ -64,6 +64,7 @@ if ($local -and (Test-Path -LiteralPath $local -PathType Leaf)) {
         $checkout = $LASTEXITCODE -eq 0
     }
     if ($checkout) {
+        $ErrorActionPreference = 'Continue'  # before 7.2, 'Stop' ends the script at redirected native stderr
         & $exe @prefix -P -B $local @args
         exit $LASTEXITCODE
     }
@@ -83,6 +84,7 @@ try {
     } catch {
         Stop-Install "could not download the installer from $url"
     }
+    $ErrorActionPreference = 'Continue'  # as above
     & $exe @prefix -I -B $temp --remote @args
     $code = $LASTEXITCODE
 } finally {

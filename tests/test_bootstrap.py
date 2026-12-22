@@ -180,6 +180,25 @@ def test_install_ps1_from_a_checkout_uses_the_adjacent_installer(remote, tmp_pat
     assert not (data_dir(home) / installer.CLONE).exists(), "a checkout install needs no library clone"
 
 
+@pytest.mark.skipif(not shutil.which("powershell"), reason="Windows PowerShell 5.1 unavailable")
+@pytest.mark.parametrize("adjacent", [True, False], ids=["checkout", "download"])
+def test_install_ps1_survives_a_redirected_error_stream(remote, tmp_path, served_installer, adjacent):
+    """Before PowerShell 7.2, under 'Stop', the first error line of a native command ends the script when
+    its caller redirects errors in the same session: the installer's exit status is lost."""
+    _, env, _ = remote
+    script = ROOT / "install.ps1"
+    if not adjacent:
+        script = tmp_path / "download/install.ps1"
+        script.parent.mkdir()
+        shutil.copyfile(ROOT / "install.ps1", script)
+    env = {k: v for k, v in env.items() if k.upper() != "PSMODULEPATH"}  # a calling pwsh sets its own modules
+    env["SKILLS_INSTALLER_URL"] = served_installer
+    call = f"& '{script}' --no-such-flag 2> '{tmp_path / 'errors'}'; $LASTEXITCODE"
+    command = ["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", call]
+    result = subprocess.run(command, env=env, capture_output=True, text=True)
+    assert result.stdout.strip() == "2", result.stderr
+
+
 @pytest.mark.skipif(WINDOWS or not shutil.which("bash"), reason="install.sh is the POSIX bootstrap")
 def test_install_sh_from_a_checkout_keeps_the_script_folder_off_sys_path(remote, tmp_path):
     home, env, _ = remote
