@@ -98,6 +98,8 @@ GIT_ENV_KEEP = frozenset(
 CORRUPTION = (
     *("not a git repository", "bad object", "invalid object", "unable to read", "corrupt", "could not parse"),
     *("needed a single revision", "bad revision", "unknown revision", "bad index"),
+    *("index file smaller than expected", "reference broken", "unterminated line", "bad config line"),
+    "does not match index",
 )
 WINDOWS_INVALID = re.compile(r'[<>:"|?*\x00-\x1f\\]|[. ]$|^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?$', re.IGNORECASE)
 GIT_METADATA_FILES = {".gitattributes", ".gitmodules"}

@@ -1324,6 +1324,12 @@ def test_corruption_signatures():
         "fatal: not a git repository: '/x/.git'",
         "error: unable to read sha1 file of a",
         "fatal: bad object HEAD",
+        "fatal: /x/.git/index: index file smaller than expected",
+        "error: cannot lock ref 'refs/remotes/origin/main': unable to resolve reference 'refs/remotes/origin/main': "
+        "reference broken",
+        "fatal: unterminated line in /x/.git/packed-refs: ...",
+        "fatal: bad config line 1 in file /x/.git/config",
+        "error: packfile /x/.git/objects/pack/pack-1.pack does not match index",
     ):
         assert installer.corrupted(installer.GitError("git x failed", stderr))
     for stderr in ("fatal: early EOF", "Operation too slow.", "No space left on device", "error: invalid path 'a:b'"):
