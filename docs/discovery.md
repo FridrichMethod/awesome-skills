@@ -58,6 +58,12 @@ stay out of its initial model catalog. The instructions still use context
 when loaded. Long lists can crowd out other skills, so limit automatic
 discovery to the tools you use most.
 
+The model may see a skill's name without its description. Codex lists only
+names by default. To add descriptions, set `omit_skill_descriptions = false`
+under `[features]` in its `config.toml`. Claude Code drops descriptions when
+the list exceeds its budget, which `skillListingBudgetFraction` raises. If
+the model misses a skill, call it or the router by name.
+
 - `--selection` sets the automatic candidates. Include `@library` to keep the router.
 - `--manual` sets the additional skills to keep installed. A skill in both
   sets is an automatic candidate unless the upstream policy restricts it.
