@@ -1,7 +1,6 @@
 name: Suggest a new upstream skill source
 description: Propose adding a new repo of Claude Code / Codex skills to the weekly sync.
 title: "[source] Add <repo-name>"
-labels: ["source-suggestion"]
 body:
   - type: input
     id: repo

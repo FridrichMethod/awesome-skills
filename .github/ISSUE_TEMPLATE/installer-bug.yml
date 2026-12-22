@@ -1,7 +1,6 @@
 name: Installer or workflow bug
 description: The installer, search helper or weekly sync misbehaves.
 title: "[installer] <one-line description>"
-labels: ["installer"]
 body:
   - type: markdown
     attributes:

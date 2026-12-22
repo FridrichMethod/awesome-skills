@@ -1,7 +1,6 @@
 name: Report a broken or problematic skill
 description: A bundled or optional skill fails to install or work as expected.
 title: "[skill] <skill-name>: <one-line description>"
-labels: ["broken-skill"]
 body:
   - type: markdown
     attributes:
