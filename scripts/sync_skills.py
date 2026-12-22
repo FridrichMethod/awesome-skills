@@ -641,8 +641,8 @@ def sanitize_skill_frontmatter(skill_file: Path) -> str:
       - "missing_frontmatter" no parseable `---`-delimited block at top
 
     Fixes applied:
-      1. Move any preamble (e.g. copyright header) below the frontmatter so
-         the file starts with `---`.
+      1. Drop a byte order mark and move any preamble (e.g. copyright header)
+         below the frontmatter so the file starts with `---`.
       2. Cap `description` at 1024 characters with a sentence-aware trim.
       3. Double-quote any top-level value that contains a bare mid-value `: `
          (which YAML otherwise treats as a nested mapping) or other
@@ -656,7 +656,7 @@ def sanitize_skill_frontmatter(skill_file: Path) -> str:
     except UnicodeDecodeError:
         text = skill_file.read_text(errors="ignore")
 
-    lines = text.splitlines(keepends=True)
+    lines = text.removeprefix("\ufeff").splitlines(keepends=True)
     reordered = _reorder_preamble(lines)
     if reordered is None:
         # No recoverable frontmatter at all — synthesize minimal one so the

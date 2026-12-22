@@ -297,6 +297,12 @@ class TestSanitizeSkillFrontmatter:
         # Preamble preserved somewhere below.
         assert "<!-- upstream copyright header -->" in out
 
+    def test_a_byte_order_mark_is_dropped_and_hides_no_frontmatter(self, tmp_path: Path) -> None:
+        body = "---\nname: foo\ndescription: A description.\n---\nbody\n"
+        f = _write(tmp_path, "\ufeff" + body)
+        assert ss.sanitize_skill_frontmatter(f) == "sanitized"
+        assert f.read_text(encoding="utf-8") == body
+
     def test_synthesizes_frontmatter_when_pure_markdown(self, tmp_path: Path) -> None:
         skill_dir = tmp_path / "scholar-evaluation"
         skill_dir.mkdir()
