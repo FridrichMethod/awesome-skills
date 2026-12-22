@@ -62,10 +62,9 @@ _YAML_PROBLEM_PREFIXES = ("{", "[", "!", "&", "*", ">", "|", "%", "@", "`")
 # but the quotes turn the marker into the literal value and the body lines
 # below become a nested mapping. We collapse those into one quoted scalar.
 # Valid unquoted block scalars with these headers are collapsed the same way,
-# and that output must stay byte-for-byte what it has been: library_sources.json
-# pins every sanitized tree's digest, and a shared copy is never
-# replaced in place, so any change to the sanitized form of an upstream skill
-# adds a duplicate variant at the next sync. A multi-line result keeps its raw
+# and that output should stay byte-for-byte what it has been: library_sources.json
+# pins every sanitized tree's digest, so any change to the sanitized form of an
+# upstream skill replaces its copies at the next sync. A multi-line result keeps its raw
 # line breaks; `_indent_flow_lines` then indents its continuation lines, which
 # Claude Code requires and YAML folding ignores.
 _FOLDED_SCALAR_MARKERS = {">", ">-", ">+", "|", "|-", "|+"}
@@ -890,8 +889,9 @@ def _qualified_id(base: str, source: str, taken: Callable[[str], bool]) -> str:
 class LibrarySources:
     """Protect unproven content and track each observation without guessing.
 
-    A matching repository/path can update its sole, unmodified recorded copy.
-    Shared or modified copies are preserved and get a new variant.
+    A matching repository/path can update its unmodified recorded copy in place if it is the sole
+    owner or every other owner delivers the same new tree in this pass. A modified copy, or one
+    whose owners diverge, is preserved and the new tree gets a variant.
     A completed upstream pass retires superseded copies after checking both trees.
     """
 
@@ -901,6 +901,7 @@ class LibrarySources:
         self.entries: dict = {}
         self.actual: dict[str, tuple[str | None, str]] = {}
         self.observed: dict[tuple[str, str], str] = {}
+        self.incoming: dict[tuple[str, str], str] = {}  # the digest each path delivers this pass
         if metadata_path.exists():
             self.entries = json.loads(metadata_path.read_text(encoding="utf-8"))
             if not isinstance(self.entries, dict):
@@ -1079,7 +1080,10 @@ class LibrarySources:
             if skill_id in self.actual
             and not self.entries[skill_id].get("locally_modified")
             and self.entries[skill_id].get("digest") == self.actual[skill_id][1]
-            and all(_origin_key(o) == key for o in self.entries[skill_id]["origins"])
+            and all(
+                _origin_key(o) == key or self.incoming.get(_origin_key(o)) == tree_digest
+                for o in self.entries[skill_id]["origins"]
+            )
             and not (self.skills_dest / skill_id).is_symlink()
         ]
         if len(replaceable) == 1:
@@ -1092,8 +1096,9 @@ class LibrarySources:
                 skill_id = _qualified_id(skill_id, source_name, self._taken)
             action = "new"
 
-        # Overwrite is reachable only with a sole recorded repository/path and
-        # an unchanged full-tree digest. Unproven roots always get a variant.
+        # Overwrite is reachable only if every recorded repository/path delivers
+        # this tree and the full-tree digest is unchanged. Unproven roots always
+        # get a variant.
         copy_skill(candidate, self.skills_dest / skill_id, set())
         self.actual[skill_id] = name, tree_digest
         self.entries[skill_id] = {"name": name, "digest": tree_digest, "origins": []}
@@ -1421,6 +1426,11 @@ def sync_sources(staging: Path, stats: dict, library: LibrarySources) -> bool:
 
     for old, new in library.release_reserved():
         print(f"Moved skills/{old} to skills/{new}: {old} is {_reserved(old)}")
+    library.incoming = {
+        _origin_key(origin): skill_tree_digest(prepared)
+        for candidates in pending.values()
+        for prepared, origin in candidates
+    }
     for name, candidates in pending.items():
         for prepared, origin in candidates:
             _, action = library.install(prepared, name, origin)

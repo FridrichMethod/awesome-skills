@@ -197,17 +197,52 @@ def test_shared_sources_can_split_and_converge_across_syncs(tmp_path: Path) -> N
     assert index.retire_superseded() == []
 
 
-def test_all_paths_of_a_shared_tree_advance_in_one_sync(tmp_path: Path) -> None:
+def test_all_paths_of_a_shared_tree_diverge_in_one_sync(tmp_path: Path) -> None:
     index = library(tmp_path)
     old = skill(tmp_path / "old", "example")
-    new = skill(tmp_path / "new", "example", body="new version")
+    new = {path: skill(tmp_path / path, "example", body=f"new version of {path}") for path in ("b", "a")}
     shared, _ = index.install(old, "one", origin(path="a/example"))
     index.install(old, "one", origin(path="b/example"))
     index = reload(index)
-    arrivals = [index.install(new, "one", origin(path=f"{path}/example", revision="b"))[0] for path in ("b", "a")]
+    arrivals = [index.install(new[path], "one", origin(path=f"{path}/example", revision="b"))[0] for path in new]
     assert index.retire_superseded() == [shared]
-    assert set(index.actual) == {arrivals[0]} == set(arrivals)
+    assert set(index.actual) == set(arrivals) and len(set(arrivals)) == 2
     assert index.retire_superseded() == []
+
+
+def test_a_shared_tree_keeps_its_id_while_all_its_paths_deliver_the_same_update(tmp_path, monkeypatch):
+    bodies = {}
+
+    def clone(_url, destination):
+        for path, body in bodies.items():
+            skill(destination / path, "example", body=body)
+        return True
+
+    monkeypatch.setattr(ss, "shallow_clone", clone)
+    monkeypatch.setattr(ss, "UPSTREAMS", [(origin()["repository"], "one", "fixture")])
+
+    def sync(revision, **update):
+        bodies.update(update)
+        monkeypatch.setattr(ss, "run", lambda *_a, **_kw: SimpleNamespace(stdout=revision))
+        index = library(tmp_path)
+        staging = tmp_path / revision
+        staging.mkdir()
+        assert ss.sync_sources(staging, {}, index)
+        index.retire_superseded()
+        return reload(index).entries
+
+    def origins(paths, revision):
+        return [origin(path=f"{path}/example", revision=revision) for path in paths]
+
+    for body in ("first", "second", "third"):
+        entries = sync(body, a=body, b=body, c=body)
+        assert {k: v["origins"] for k, v in entries.items()} == {"example": origins("abc", body)}
+    # One path moves ahead: the others still own the old tree, so the new one gets a variant.
+    entries = sync("fourth", b="fourth")
+    assert {k: v["origins"] for k, v in entries.items()} == {
+        "example": origins("ac", "third"),
+        "example-one": origins("b", "fourth"),
+    }
 
 
 def test_weekly_sync_publishes_only_current_ids_after_deduplication(tmp_path, monkeypatch):
