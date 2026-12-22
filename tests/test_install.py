@@ -1085,6 +1085,22 @@ def test_atomic_json_leaves_no_temporary_file_on_failure(tmp_path, monkeypatch):
     assert list(tmp_path.iterdir()) == []
 
 
+def test_a_state_file_held_open_is_replaced_once_released(tmp_path, monkeypatch):
+    original, tries = os.replace, []
+
+    def held_once(source, target):
+        tries.append(target)
+        if len(tries) == 1:
+            raise PermissionError(errno.EACCES, "Access is denied")
+        original(source, target)
+
+    monkeypatch.setattr(installer.os, "replace", held_once)
+    monkeypatch.setattr(installer.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(installer, "WINDOWS", True)
+    installer.atomic_json(tmp_path / "state.json", {"a": 1})
+    assert len(tries) == 2 and [p.name for p in tmp_path.iterdir()] == ["state.json"]
+
+
 def test_update_that_would_remove_most_managed_skills_is_refused(sandbox):
     home, source = sandbox
     for i in range(23):

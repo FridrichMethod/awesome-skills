@@ -186,16 +186,20 @@ def rmtree(path: Path):
         shutil.rmtree(path, onerror=writable)
 
 
-def move(source: Path, target: Path):
+def unheld(rename, source: Path, target: Path):
     """Rename, retrying on Windows, where scanners hold fresh files open."""
     for attempt in range(6):
         try:
-            source.rename(target)
+            rename(source, target)
             return
         except PermissionError:
             if not WINDOWS or attempt == 5:
                 raise
             time.sleep(0.2 * (attempt + 1))
+
+
+def move(source: Path, target: Path):
+    unheld(os.rename, source, target)
 
 
 def no_symlink_ancestors(path: Path):
@@ -1096,7 +1100,7 @@ def atomic_write(path: Path, data: bytes, mode: int | None = None):
         temp.write_bytes(data)
         if mode is not None and not WINDOWS:
             temp.chmod(mode)
-        os.replace(temp, path)
+        unheld(os.replace, temp, path)
     except BaseException:
         try:
             temp.unlink(missing_ok=True)
