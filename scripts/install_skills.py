@@ -2319,7 +2319,7 @@ def plan_entries(client, roots, managed, desired, library, router, named) -> tup
         existing = {p.name for p in dest.iterdir()} if dest.exists() else set()
         for entry in sorted(existing | set(wanted) | set(records)):
             target, want, rec = dest / entry, wanted.get(entry), records.get(entry)
-            present = entry in existing
+            present = entry in existing or os.path.lexists(target)  # listed in another case: macOS, Windows
             if want and rec and present and plain_dir(target) and all(rec.get(k) == want.get(k) for k in SHORTCUT):
                 # Unchanged since recorded: an existence check, no hashing.
                 new_managed[entry] = dict(want, sha256=rec["sha256"])

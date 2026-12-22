@@ -299,6 +299,21 @@ def test_claude_existing_user_edit_does_not_block_codex_fix(sandbox):
     assert (home / ".codex/skills" / installer.ROUTER / "SKILL.md").exists()
 
 
+def test_a_user_folder_in_another_case_blocks_no_update(sandbox, monkeypatch):
+    """Where the file system ignores case, the user's `Alpha` is listed as such but is `alpha`, too."""
+    home, source = sandbox
+    theirs = skill(home / ".claude/skills", "alpha", body="the user's own")
+    before, listing = installer.fingerprint(theirs), Path.iterdir
+
+    def spelled(self):
+        return (p.with_name("Alpha") if p.name == "alpha" and ".claude" in p.parts else p for p in listing(self))
+
+    monkeypatch.setattr(Path, "iterdir", spelled)
+    assert run(source) == 0
+    assert installer.fingerprint(theirs) == before and "alpha" not in state(home, "claude")["managed"]
+    assert hidden_from_claude(home / ".claude/skills/beta") and hidden_from_codex(codex_copy(home, "alpha"))
+
+
 def test_client_selections_are_independent(sandbox):
     home, source = sandbox
     run(source)
