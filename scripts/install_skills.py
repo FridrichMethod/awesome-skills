@@ -2460,7 +2460,7 @@ def plan_client(client, roots, old, visible, manual, library, router, agents, op
         named.add(key)
     # Like @all, a group does not grant ownership of another tool's raw trees.
     subset_ids = group_members(args, old, visible, manual)
-    named -= subset_ids
+    asked, named = named, named - subset_ids
     for entry, want in list(desired.items()):  # a managed copy keeps its root; a new Codex copy goes by its ID
         rec = managed.get(entry)
         if entry in frozen:
@@ -2468,7 +2468,7 @@ def plan_client(client, roots, old, visible, manual, library, router, agents, op
         elif rec.get("root") if rec else client == "codex" and entry != ROUTER and placement(entry):
             if len(roots) > 1:
                 want["root"] = 1
-            elif entry not in named:
+            elif entry not in asked:
                 del desired[entry]  # no usable second root (see resolve_clients)
     actions, kept, new_managed = plan_entries(client, roots, managed, desired, library, router, named)
     for key in args.optional:

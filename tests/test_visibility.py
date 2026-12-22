@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from scripts import install_skills as installer
+from scripts.sync_skills import build_index
 from tests.gitfixtures import snapshot
 from tests.test_install import can_symlink, codex_copy, hidden_from_claude, hidden_from_codex, skill, state_dir
 
@@ -381,6 +382,9 @@ def test_a_linked_second_codex_root_is_never_written_and_blocks_no_update(sandbo
     assert "destination2" not in state(home, "codex")
     assert run(source, "--codex-only", "--enable", second[0]) == 0, "a skill asked for by name goes to the first root"
     assert name_of(first / second[0]) == second[0] and not hidden_from_codex(first / second[0])
+    (source.parent / installer.INDEX).write_text(json.dumps(dict(build_index(source), subsets={"bio": ids})))
+    assert run(source, "--codex-only", "--subset", "bio") == 0
+    assert sorted(os.listdir(first)) == sorted([ROUTER, *ids]), "so does every skill of a topic asked for"
     assert installer.fingerprint(shared) == outside
     monkeypatch.setenv("SKILLS_CODEX_DEST2", str(home / ".agents/skills"))
     with pytest.raises(installer.InstallError, match="symlink"):
