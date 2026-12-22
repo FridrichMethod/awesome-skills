@@ -181,28 +181,29 @@ def test_unselected_copies_are_never_adopted_or_removed(sandbox, capsys):
 
 def test_user_edit_extra_file_mode_and_unknown_are_preserved(sandbox):
     home, source = sandbox
-    codex = home / ".codex/skills"
-    shutil.copytree(source, codex)
-    (codex / "alpha/helper.txt").write_text("user modified support file")
-    (codex / "beta/extra.txt").write_text("user added file")
-    unknown = skill(codex, "unowned")
-    old = {p.name: installer.fingerprint(p) for p in codex.iterdir()}
-    run(source, "--codex-only")
-    assert all(installer.fingerprint(codex / k) == h for k, h in old.items())
-    assert installer.fingerprint(unknown) == old["unowned"]
+    claude = home / ".claude/skills"
+    shutil.copytree(source, claude)
+    (claude / "alpha/helper.txt").write_text("user modified support file")
+    (claude / "beta/extra.txt").write_text("user added file")
+    skill(claude, "unowned")
+    skill(claude, installer.ROUTER, body="the user's own")
+    old = {p.name: installer.fingerprint(p) for p in claude.iterdir()}
+    run(source, "--claude-only", "--manual", "alpha,beta")  # by name: @all would claim no raw copy, edited or not
+    assert {p.name: installer.fingerprint(p) for p in claude.iterdir()} == old
+    assert state(home, "claude")["managed"] == {}
 
 
 @POSIX_MODES
 def test_permission_change_prevents_adoption(sandbox):
     home, source = sandbox
-    target = home / ".codex/skills/alpha"
+    target = home / ".claude/skills/alpha"
     target.parent.mkdir(parents=True)
     shutil.copytree(source / "alpha", target)
     mode = (target / "helper.txt").stat().st_mode & 0o777
     (target / "helper.txt").chmod(0o640 if mode == 0o600 else 0o600)  # differs from the source under any umask
     before = installer.fingerprint(target)
-    run(source, "--codex-only")
-    assert installer.fingerprint(target) == before
+    run(source, "--claude-only", "--manual", "alpha")
+    assert installer.fingerprint(target) == before and "alpha" not in state(home, "claude")["managed"]
 
 
 def test_symlinks_hidden_renamed_copies_and_agents_protected(sandbox, tmp_path):
