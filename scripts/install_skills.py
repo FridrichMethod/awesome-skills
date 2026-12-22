@@ -176,8 +176,11 @@ def plain_dir(path: Path) -> bool:
 
 
 def rmtree(path: Path):
+    if not WINDOWS:  # an entry's own mode never stops its deletion there, and a new one could lock a folder
+        return shutil.rmtree(path)
+
     def writable(function, name, *_):
-        os.chmod(name, stat.S_IWRITE)  # git marks pack files read-only on Windows
+        os.chmod(name, stat.S_IWRITE)  # git marks pack files read-only
         function(name)
 
     if sys.version_info >= (3, 12):

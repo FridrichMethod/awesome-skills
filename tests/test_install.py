@@ -1059,10 +1059,18 @@ def test_an_old_backup_that_cannot_be_deleted_fails_nothing(sandbox, monkeypatch
     run(source)
     revise(source)
     capsys.readouterr()
+    held, rmdir = backups(home)[0].name, os.rmdir
+
+    def refuse(path, **kwargs):
+        if Path(path).name == held:
+            raise PermissionError(13, "in use", path)
+        rmdir(path, **kwargs)
+
     with monkeypatch.context() as patched:
-        patched.setattr(installer, "rmtree", lambda path: (_ for _ in ()).throw(PermissionError(13, "in use", path)))
+        patched.setattr(os, "rmdir", refuse)
         assert run(source) == 0
     assert "for a later run" in capsys.readouterr().err and len(backups(home)) == 2
+    assert installer.WINDOWS or backups(home)[0].stat().st_mode & 0o700 == 0o700, "a later run can read the folder"
     (source / "alpha/helper.txt").write_text("alpha revised again\n")
     assert run(source) == 0 and len(backups(home)) == 1
 
