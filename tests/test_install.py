@@ -917,6 +917,28 @@ def test_interrupted_update_with_a_later_user_edit_needs_a_person(sandbox):
     assert result.returncode == installer.NEEDS_PERSON, result.stderr
 
 
+@pytest.mark.parametrize("change", ["edited", "deleted"])
+def test_entries_an_interrupted_update_never_moved_do_not_block_its_rollback(sandbox, change):
+    home, source = sandbox
+    skill(source, "gamma")
+    run(source)
+    revise(source)
+    shutil.rmtree(source / "gamma")
+    killed_inside_apply(source, 1)  # alpha moved out; beta not replaced and gamma not removed yet
+    claude = home / ".claude/skills"
+    for copy in (claude / "beta", claude / "gamma"):
+        if change == "edited":
+            (copy / "helper.txt").write_text("edited after the crash\n")
+        else:
+            shutil.rmtree(copy)
+    assert run(source) == 0
+    assert (claude / "alpha/helper.txt").read_text() == "alpha revised\n"
+    if change == "edited":
+        assert all((claude / s / "helper.txt").read_text() == "edited after the crash\n" for s in ("beta", "gamma"))
+    else:
+        assert (claude / "beta/helper.txt").read_text() == "beta revised\n" and not (claude / "gamma").exists()
+
+
 def test_exception_mid_apply_rolls_back_at_once(sandbox, monkeypatch):
     home, source = sandbox
     run(source)

@@ -2962,7 +2962,8 @@ def restore(backup: Path, state: Path, dry_run: bool, quiet: bool = False, only:
             "git history holds them. Undo it with the selection flags, which install from the library again: "
             + selection_undo(chosen)
         )
-    operations = [] if journal["status"] == "preparing" else restore_operations(backup, state, chosen)
+    applying = journal["status"] == "applying"
+    operations = [] if journal["status"] == "preparing" else restore_operations(backup, state, chosen, applying)
     if not quiet:
         print(json.dumps({"restore": display(backup), "targets": [display(t) for t, _, _ in operations]}, indent=2))
     if dry_run:
@@ -3010,7 +3011,7 @@ def later_part(backup: Path, client: str) -> str | None:
     return None
 
 
-def restore_operations(backup: Path, state: Path, clients: list) -> list:
+def restore_operations(backup: Path, state: Path, clients: list, applying: bool) -> list:
     operations = []
     seen_clients = set()
     for client in clients:
@@ -3051,6 +3052,10 @@ def restore_operations(backup: Path, state: Path, clients: list) -> list:
                 raise InstallError("Invalid recovery action")
             target, saved = target_of(client, action), backup / slot(name, action) / action["entry"]
             no_symlink_ancestors(saved)
+            if applying and not os.path.lexists(saved):
+                prepared = backup / "prepared" / slot(name, action) / action["entry"]
+                if action["after"] is None or os.path.lexists(prepared):
+                    continue  # the update never moved this entry: what is there now is the user's
             if target.exists() and (not target.is_dir() or not (target / "SKILL.md").is_file()):
                 raise InstallError(f"Recovery target is not a skill directory: {display(target)}")
             current = fingerprint(target)
