@@ -79,3 +79,5 @@ def test_claude_plugin_validate_accepts_every_library_skill(tmp_path, hidden):
     result = claude(binary, ["plugin", "validate", str(skills)], env, work, 900)
     assert result.returncode == 0, (result.stdout[-6000:], result.stderr[-2000:])
     assert "Validation passed" in result.stdout
+    # A file without a recognized frontmatter block is only a warning, but it loses every field too.
+    assert "passed with warnings" not in result.stdout, result.stdout[-6000:]
