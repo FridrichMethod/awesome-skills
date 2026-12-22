@@ -205,6 +205,28 @@ class TestSanitizeSkillFrontmatter:
         doc = _parse_frontmatter(f.read_text())
         assert doc["metadata"] == {"x": 1, "y": 2}
 
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "tools: [Bash, Write]  # read only",
+            "tools: [\n  Bash,\n  Write,\n  ]",
+            "tools: {a: 1}  # note",
+            'tools: "text: x"  # note',
+            "tools: >  # folded\n  one\n  two",
+            "tools: |2\n  one\n  two",
+            "description: >  # folded\n  one: two",
+        ],
+    )
+    def test_a_value_yaml_already_reads_is_not_quoted(self, tmp_path: Path, field: str) -> None:
+        """Quoting its first line would turn a list into text or cut the value off from its other lines."""
+        f = _write(tmp_path, f"---\nname: foo\n{field}\n---\n")
+        assert ss.sanitize_skill_frontmatter(f) == "valid"
+
+    def test_a_bracketed_label_in_unreadable_frontmatter_is_still_quoted(self, tmp_path: Path) -> None:
+        f = _write(tmp_path, "---\nname: foo\ndescription: [Beta] Use when x: y\n---\n")
+        assert ss.sanitize_skill_frontmatter(f) == "sanitized"
+        assert _parse_frontmatter(f.read_text())["description"] == "[Beta] Use when x: y"
+
     def test_broken_folded_scalar_collapsed(self, tmp_path: Path) -> None:
         body = (
             "---\n"
@@ -446,6 +468,12 @@ class TestCanonicalizationB:
         out = f.read_text()
         assert out == '---\nname: foo\ndescription: "First line. Second line.\n\n  Paragraph two."\nlicense: MIT\n---\n'
         assert _parse_frontmatter(out)["description"] == _parse_frontmatter(body)["description"].rstrip("\n")
+
+    def test_a_plain_value_is_not_cut_at_a_number_sign(self, tmp_path: Path) -> None:
+        """YAML reads it as a value and a comment; the author meant one text."""
+        f = _write(tmp_path, "---\nname: foo\ndescription: d\nsummary: Fix issue #12: x\n---\n")
+        ss.sanitize_skill_frontmatter(f)
+        assert _parse_frontmatter(f.read_text())["summary"] == "Fix issue #12: x"
 
 
 class TestPostSanitizeInvariants:

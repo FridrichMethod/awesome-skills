@@ -673,6 +673,11 @@ def sanitize_skill_frontmatter(skill_file: Path) -> str:
     if end_idx is None:
         return "missing_frontmatter"
 
+    try:
+        readable = yaml.compose("".join(lines[1:end_idx])) is not None
+    except yaml.YAMLError:
+        readable = False
+
     i = 1
     while i < end_idx:
         line = lines[i]
@@ -708,6 +713,13 @@ def sanitize_skill_frontmatter(skill_file: Path) -> str:
                 end_idx -= next_i - i - 1
                 i += 1
                 continue
+
+        # A quoted, flow or block value of readable frontmatter may end in a comment or go on below:
+        # quoting this line would change its type or cut it off. Only an overlong description is.
+        too_long = key == "description" and len(unquoted) > DESCRIPTION_MAX
+        if readable and not too_long and value.lstrip().startswith(('"', "'", "[", "{", ">", "|")):
+            i += 1
+            continue
 
         new_value = _sanitize_field_value(key, value)
         if new_value != value:
