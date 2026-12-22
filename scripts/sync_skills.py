@@ -1184,8 +1184,10 @@ def _copy_problems(prepared: Path, skill_id: str, data: bytes, metadata: dict | 
             "frontmatter has a multi-line quoted scalar or flow collection with a line not indented past "
             "its key, which Claude Code cannot parse"
         )
-    # Claude Code 2.1.316 takes the frontmatter as /^---\s*\n([\s\S]*?)---\s*\n?/: it ends at the
-    # first `---` anywhere, even inside a value, and what is left rarely parses.
+    # Claude Code 2.1.316 takes the frontmatter as /^---\s*\n([\s\S]*?)---\s*\n?/: it starts at the
+    # first byte and ends at the first `---` anywhere, even inside a value, and what is left rarely parses.
+    if not data.startswith(b"---"):
+        problems.append("frontmatter does not open with `---` at column 0, where Claude Code then finds none")
     if "---" in text:
         problems.append(
             "frontmatter holds `---` before its closing line, where Claude Code ends it and then drops "

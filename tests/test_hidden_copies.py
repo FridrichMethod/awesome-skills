@@ -312,6 +312,17 @@ def test_skills_the_installer_could_not_hide_are_rejected(tmp_path, lines, files
     assert not any(problem.startswith("Invalid frontmatter") for problem in problems)
 
 
+@pytest.mark.parametrize("blank", [" ", "\t", "\u00a0"])
+def test_an_indented_opening_line_is_rejected(tmp_path, blank):
+    """The installer reads this frontmatter, but Claude Code finds none and would list the hidden copy."""
+    root = skill(tmp_path / "alpha")
+    text = (root / "SKILL.md").read_text(encoding="utf-8")
+    (root / "SKILL.md").write_text(blank + text, encoding="utf-8")
+    assert ss.candidate_problems(root, "alpha") == [
+        "frontmatter does not open with `---` at column 0, where Claude Code then finds none"
+    ]
+
+
 @pytest.mark.parametrize("text", CODEX_IGNORES, ids=list(CODEX_IGNORES.values()))
 def test_a_policy_file_codex_would_ignore_as_a_whole_is_rejected(tmp_path, text):
     root = skill(tmp_path / "alpha", files={"agents/openai.yaml": text})
