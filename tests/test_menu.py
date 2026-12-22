@@ -300,3 +300,16 @@ def test_a_confirmed_review_rebuilds_a_damaged_clone_at_the_reviewed_tip(tmp_pat
     assert installer.main(["--remote", "-i"]) == 0
     assert head.read_text().strip() == upstream.rev("main")
     assert ("surprise" in state(home, "codex")["managed"]) == moves
+
+
+@pytest.mark.skipif(not shutil.which("git"), reason="needs git")
+def test_a_confirmed_review_repairs_the_launchers_checkout(tmp_path, monkeypatch):
+    home = isolate(monkeypatch, tmp_path)
+    monkeypatch.setenv("SKILLS_REPOSITORY_URL", Upstream(tmp_path).url)
+    assert installer.main(["--remote", "--codex-only"]) == 0
+    helper = data_dir(home) / installer.CLONE / "scripts/install_skills.py"
+    whole = helper.read_bytes()
+    helper.write_bytes(whole[:1000])
+    respond(monkeypatch, "2\n5\ny\n")
+    assert installer.main(["--remote", "-i"]) == 0
+    assert helper.read_bytes() == whole

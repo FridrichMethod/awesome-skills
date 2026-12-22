@@ -1826,6 +1826,13 @@ def heal_clone(git: Git, data: Path, url: str, branch: str, error: GitError, *, 
     return True
 
 
+def incomplete_checkout(git: Git, repo: Path) -> bool:
+    """git moves HEAD even when it could not write a file. Checked without a lock, as an unchanged run
+    writes nothing (diff-files touches a pack on git 2.39)."""
+    status = ("status", "--porcelain", "--untracked-files=no", "--no-renames")
+    return bool(git.text(repo, "--no-optional-locks", *status))
+
+
 def refresh_clone(git: Git, data: Path, url: str, branch: str, checkout: bool) -> tuple[GitLibrary, bool]:
     repo = data / CLONE
     if git.text(repo, "config", "--get", "remote.origin.url", check=False) != url:
@@ -1844,13 +1851,13 @@ def refresh_clone(git: Git, data: Path, url: str, branch: str, checkout: bool) -
     moved = git.text(repo, "rev-parse", "--verify", "--quiet", "HEAD", check=False) != tip
     # A refused index must not replace the router's installed search helper and updater.
     library = GitLibrary(git, repo, tip, worktree=checkout)
-    if moved and checkout:
+    if checkout and (moved or incomplete_checkout(git, repo)):
         git.run(repo, "checkout", "--quiet", "--force", "--detach", tip)
     return library, moved
 
 
 def update_clone(git: Git, data: Path, url: str, branch: str) -> tuple[GitLibrary, bool]:
-    """Fetch new commits and trees, check out the tip if it moved. Lock held."""
+    """Fetch new commits and trees, check out the tip if it moved or a file is missing. Lock held."""
     repo = data / CLONE
     sweep_clone_leftovers(data)
     if not os.path.lexists(repo):
@@ -3796,7 +3803,8 @@ def run_update(args, git, home, state, data, source, url, branch, keep, reviewed
                 warn(reason)
             return 0
         if reviewed is not None and mode == "dry-run":
-            if git.text(library.repo, "rev-parse", "--verify", "HEAD") != library.revision:
+            head = git.text(library.repo, "rev-parse", "--verify", "HEAD")
+            if head != library.revision or incomplete_checkout(git, library.repo):
                 git.run(library.repo, "checkout", "--quiet", "--force", "--detach", library.revision)
             library.worktree = True
         # An unattended run can update the other client when one needs a decision.

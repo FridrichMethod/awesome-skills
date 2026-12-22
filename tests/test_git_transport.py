@@ -1338,6 +1338,19 @@ def test_a_full_disk_is_not_mistaken_for_a_broken_clone(remote, monkeypatch):
     assert is_library(clone(home)) and not list(data_dir(home).glob(f"{installer.CLONE}.broken-*"))
 
 
+def test_a_script_the_checkout_could_not_write_is_repaired_by_the_next_run(remote, capsys):
+    """git moves HEAD even when it could not write a file, so HEAD alone does not prove the checkout."""
+    home, _ = remote
+    run()
+    helper = clone(home) / "scripts/install_skills.py"
+    whole = helper.read_bytes()
+    helper.write_bytes(whole[:1000])
+    capsys.readouterr()
+    assert run() == 0
+    assert capsys.readouterr().out == "Already current; selection preserved.\n"
+    assert helper.read_bytes() == whole
+
+
 def is_library(path):
     return installer.is_library_clone(installer.native(path))
 
