@@ -191,6 +191,8 @@ IGNORE_DIR_NAMES = {".git", "__pycache__", "node_modules"}
 IGNORE_PATH_PARTS = (
     ("repo", "src", "db"),
     ("repo", "dataset"),
+    # nature-figure's notice for these third-party files grants no right to redistribute them.
+    ("assets", "figures4papers"),
 )
 SKIP_TOPLEVEL_NAMES = {"agents", "scripts", "docs", "examples", "tests", "node_modules"}
 

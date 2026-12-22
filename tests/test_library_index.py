@@ -150,6 +150,16 @@ def test_committed_library_passes_the_sync_rules():
     assert sync_skills.library_problems(ROOT / "skills") == []
 
 
+def test_committed_library_holds_nothing_the_sync_leaves_out():
+    """A recorded path that is excluded stops the next sync, and a filtered file would change its digest."""
+    names = {url: name for url, name, _ in sync_skills.UPSTREAMS}
+    records = installer.read_json(ROOT / installer.PROVENANCE, {})
+    origins = [(names[o["repository"]], o["path"]) for entry in records.values() for o in entry["origins"]]
+    assert [o for o in origins if o[1] in sync_skills.EXCLUDE.get(o[0], ())] == []
+    files = [p.relative_to(ROOT) for p in (ROOT / "skills").rglob("*") if p.is_file()]
+    assert [p.as_posix() for p in files if sync_skills.should_skip_path(p, set())] == []
+
+
 def test_committed_provenance_digests_match_the_skill_tree():
     """A recorded digest that drifted from its tree would mark the copy locally modified, and the
     next sync would add a duplicate variant instead of updating or deduplicating it."""

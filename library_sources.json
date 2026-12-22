@@ -4204,14 +4204,14 @@
     ]
   },
   "nature-figure": {
-    "digest": "1fb008c70cdc6370cb086f08478ab8bb06f9573285bea55074e7b75cf4ae4197",
+    "digest": "735c06f095f8fbe538664846901336d3654930bb8b562b6fe80e59c30cfbc447",
     "name": "nature-figure",
     "origins": [
       {
         "current": true,
         "path": "skills/nature-figure",
         "repository": "https://github.com/Yuan1z0825/nature-skills.git",
-        "revision": "0f3ef4c81e813a12114347567689365f09b8bd7a"
+        "revision": "bbfb140bf5ce6172eac39a92f705cd187d0402bf"
       }
     ]
   },

@@ -99,6 +99,10 @@ upstream repository at the revision recorded for that skill.
   and [Apache license](../skills/drawio-skill/data/LICENSE-APACHE-2.0.txt).
 - The paper writing package [links to the source](../skills/research-paper-writing/references/does-my-writing-flow-source.md)
   in place of a third-party PDF excerpt.
+- The [Nature figure skill](../skills/nature-figure/SKILL.md) omits its
+  [figures4papers](https://github.com/ChenLiu-1996/figures4papers) examples,
+  whose bundled notice grants no right to redistribute them. Some links in the
+  skill still name these local files.
 - Anthropic provides separate license files for
   [DOCX](../skills/docx/LICENSE.txt), [PDF](../skills/pdf/LICENSE.txt),
   [PPTX](../skills/pptx/LICENSE.txt), [XLSX](../skills/xlsx/LICENSE.txt) and
