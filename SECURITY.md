@@ -28,6 +28,11 @@ Include the skill ID and the upstream path from
   It does not run the bundled scripts or install their dependencies.
   Review commands, credentials, external requests and publication steps
   before invoking a skill. Manual skills can still run by explicit request.
+- **Permissions.** In Claude Code, `allowed-tools` in a skill's frontmatter
+  [approves those tools](https://code.claude.com/docs/en/skills) until your
+  next message. Many bundled skills list all of `Bash`, and the skill prompt
+  does not name the tools. Check this field and any `hooks` in `SKILL.md`
+  before you type `/ID` or allow a skill permanently.
 - **Dependencies.** A manifest or lockfile under `skills/` belongs to
   the upstream project. Check the affected component and report dependency
   fixes upstream so the next sync can bring them into this library.
