@@ -26,7 +26,8 @@ skills="${XDG_DATA_HOME:-$HOME/.local/share}/awesome-skills/bin/awesome-skills"
 Use PowerShell 7, Python 3.11 or newer and Git for Windows 2.37 or newer.
 The [PowerShell installer](../install.ps1) checks `SKILLS_PYTHON`, then
 `py -3`, then `python`. For Windows PowerShell 5.1, replace `pwsh` with
-`powershell`.
+`powershell`. Its default policy blocks local scripts, including the launcher.
+Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` there once to allow them.
 
 ```powershell
 $url = 'https://raw.githubusercontent.com/FridrichMethod/awesome-skills/main/install.ps1'
