@@ -786,18 +786,6 @@
       }
     ]
   },
-  "brand-landingpage": {
-    "digest": "2fb3c71499e8761cc10725174855ba144fd94bb3cfa320c7b5cfaa1264b1064c",
-    "name": "brand-landingpage",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/brand-landingpage/skills/brand-landingpage",
-        "repository": "https://github.com/wshobson/agents.git",
-        "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
-      }
-    ]
-  },
   "brazil-records-requests": {
     "digest": "cebda68279a1b1ffbf2b3695f1e1369f973c1ddc007cd6ce77ad2ad056c20909",
     "name": "brazil-records-requests",

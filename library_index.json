@@ -302,10 +302,6 @@
       "description": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",
       "name": "brand-guidelines"
     },
-    "brand-landingpage": {
-      "description": "Brand-first landing page designer — runs a brand-identity interview (colors, typography, shape language), then generates and iterates on a polished landing page via Stitch with deployment-ready HTML. Use when the user asks to create, design, or build a landing page, homepage, or marketing page and has no established visual direction. Skip when they have a design mockup, need a dashboard or app UI, are working at component level, building a multi-page app, or restyling with known design tokens — use frontend-design instead.",
-      "name": "brand-landingpage"
-    },
     "brazil-records-requests": {
       "description": "Public records requests under Brazil's Access to Information Law (LAI). Use for Fala.BR filings, e-SIC, and CGU/CMRI appeals.",
       "name": "brazil-records-requests"
@@ -3078,7 +3074,6 @@
       "billing-automation",
       "binary-analysis-patterns",
       "block-no-verify-hook",
-      "brand-landingpage",
       "changelog-automation",
       "checkpoint-promotion",
       "code-review-excellence",
