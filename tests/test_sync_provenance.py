@@ -380,6 +380,10 @@ def test_sync_pipeline_filters_and_sanitizes_before_comparing(tmp_path: Path, mo
         (root / ".gitattributes").write_text("*.bin filter=lfs")
         (root / "vector.bin").write_text("LFS pointer fixture")
         (root / "helper.pyc").write_text("do not copy")
+        (root / "large.txt").write_text("x" * 201)
+        for folder in ("node_modules", "__pycache__"):
+            (root / folder).mkdir()
+            (root / folder / "cached.js").write_text("do not copy")
         (root / "repo" / "dataset").mkdir(parents=True)
         (root / "repo" / "dataset" / "blob.txt").write_text("do not copy")
         (root / "submodule").mkdir()
@@ -389,6 +393,7 @@ def test_sync_pipeline_filters_and_sanitizes_before_comparing(tmp_path: Path, mo
     monkeypatch.setattr(ss, "run", lambda *_args, **_kwargs: SimpleNamespace(stdout="fixture-revision\n"))
     stats: dict = {}
     monkeypatch.setattr(ss, "UPSTREAMS", [("https://example.test/one.git", "one", "fixture")])
+    monkeypatch.setattr(ss, "MAX_FILE_BYTES", 200)
     assert ss.sync_sources(staging, stats, index)
     destination = index.skills_dest / "example"
     # Git cannot ship the folder that the filters emptied. One that upstream left empty stays, so

@@ -160,6 +160,17 @@ def test_rejected_changes_never_replace_a_previous_copy(standalone, capsys, sour
     assert sync.skill_tree_digest(library.skills_dest / skill_id) == before
 
 
+def test_the_packaged_notice_is_never_written_through_an_upstream_link(standalone, tmp_path):
+    library, _, folder, run = standalone("humanizer")
+    outside = tmp_path / "outside"
+    try:
+        (folder / "LICENSE").symlink_to(outside)
+    except OSError:
+        pytest.skip("symlinks unavailable")
+    assert run("first")["rejected"] == 1
+    assert not outside.exists() and not library.entries
+
+
 def test_license_digest_ignores_only_copyright_notices_and_wrapping():
     text = sync.APACHE_NOTICE.read_text(encoding="utf-8")
     digest = sync.license_terms_digest(text)
