@@ -112,6 +112,16 @@ def test_optional_results_are_distinct_from_visible_and_respect_client_support(l
     assert search(library, "sample", "--client", "claude").returncode == 1
 
 
+def test_a_client_finds_only_the_skills_it_can_get(library):
+    path = library / installer.INDEX
+    index = json.loads(path.read_text())
+    index["skills"]["alpha"]["clients"] = ["codex"]
+    path.write_text(json.dumps(index))
+    for args in ((), ("--client", "codex")):
+        assert "alpha - Alpha skill." in search(library, "alpha", *args).stdout
+    assert search(library, "alpha", "--client", "claude").returncode == 1
+
+
 def test_no_match_and_a_missing_index(library):
     result = search(library, "zzz")
     assert result.returncode == 1 and result.stdout == "0 match(es) for 'zzz':\n"

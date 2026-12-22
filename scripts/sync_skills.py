@@ -175,6 +175,9 @@ STANDALONE_SKILLS = {
     "anthropic-research": ("bio-research/skills/scientific-problem-selection", "scientific-problem-selection"),
 }
 
+# Sources whose skills only some clients get. The draw.io license grants no rights to Anthropic's products.
+CLIENTS = {"drawio": ["codex"]}
+
 # Approved terms per source, as license_terms_digest reads them. New terms stop
 # the sync until someone reviews them. A new copyright year or holder does not.
 MIT_TERMS = "7c9b48b52decb9837c70f608678129e1ac79e056829c8d1e82e8cdd8aed562f8"
@@ -182,6 +185,7 @@ APACHE_TERMS = "0649bc87ac07c40d996369e9e058b11734e3eedb25ae8be9e6293f1efb340353
 LICENSE_TERMS = {
     **dict.fromkeys((*INCLUDE, *STANDALONE_SKILLS), MIT_TERMS),
     "anthropic-research": APACHE_TERMS,
+    "drawio": "bc8d0643b011cede4a1d27c413a438071597829b7492bf761d0a4c99ba44c8e9",  # MITNC-1.0
 }
 # The whole line must be years and a short holder name. A second sentence or a
 # word that could state a condition leaves the line in the digest.
@@ -1697,6 +1701,11 @@ def build_index(skills: Path) -> dict:
     if config:
         provenance = installer.read_json(skills.parent / installer.PROVENANCE, {})
         result["subsets"] = build_subsets(config, provenance, index)
+        sources = {url: name for url, name, _ in UPSTREAMS}
+        for skill_id, entry in index.items():
+            limits = [CLIENTS.get(sources[o["repository"]]) for o in provenance[skill_id]["origins"]]
+            if all(limits):  # the same package from an unlimited source is free of the limit
+                entry["clients"] = limits[0]
     optional = installer.read_json(skills.parent / "optional_skills.json", {})
     if optional:
         if optional.get("schema") != installer.SCHEMA or not optional.get("skills"):
@@ -1787,18 +1796,23 @@ def catalog_text(index: dict) -> str:
         [
             "## Client restrictions",
             "",
-            "Workstation installs every bundled skill and the router. The automatic counts include the router. "
-            "[Upstream restrictions](discovery.md#control-automatic-discovery) apply even to curated skills.",
+            "Workstation installs the router and every bundled skill available for the client. The automatic counts "
+            "include the router. [Upstream restrictions](discovery.md#control-automatic-discovery) apply even to "
+            "curated skills.",
             "",
-            "| Client | Automatic | Manual | Always manual on this client |",
-            "| --- | ---: | ---: | --- |",
+            "| Client | Automatic | Manual | Always manual on this client | Not available |",
+            "| --- | ---: | ---: | --- | --- |",
         ]
     )
     clients = {"codex": "Codex", "claude": "Claude Code"}
     for key, label in clients.items():
-        manual = {n for n, info in skills.items() if key in info.get("manual_only", [])}
-        automatic = len(curated - manual)
-        lines.append(f"| {label} | {automatic + 1} | {len(skills) - automatic} | {links(manual) or 'None'} |")
+        offered = {n for n, info in skills.items() if key in info.get("clients", clients)}
+        manual = {n for n in offered if key in skills[n].get("manual_only", [])}
+        automatic = len(curated & offered - manual)
+        lines.append(
+            f"| {label} | {automatic + 1} | {len(offered) - automatic} | {links(manual) or 'None'} "
+            f"| {links(skills.keys() - offered) or 'None'} |"
+        )
     lines.extend(
         [
             "",

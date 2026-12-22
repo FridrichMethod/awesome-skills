@@ -72,7 +72,8 @@ def test_claude_plugin_validate_accepts_every_library_skill(tmp_path, hidden):
     if not found or tuple(map(int, found.groups())) < MINIMUM:
         pytest.skip(f"claude {MINIMUM[0]}.{MINIMUM[1]}.{MINIMUM[2]} or newer is needed")
     skills = tmp_path / "skills"
-    for skill_id in installer.skill_ids(ROOT / "skills"):
+    index = installer.read_json(ROOT / installer.INDEX, {})["skills"]
+    for skill_id in (i for i in index if "claude" in index[i].get("clients", ["claude"])):
         data = (ROOT / "skills" / skill_id / "SKILL.md").read_bytes()
         (skills / skill_id).mkdir(parents=True)
         (skills / skill_id / "SKILL.md").write_bytes(installer.hidden_skill_md(data, skill_id) if hidden else data)

@@ -1946,14 +1946,14 @@
     ]
   },
   "drawio-skill": {
-    "digest": "bc0c6d01ff55221c777737c6e3f93c3d7c73a3e6ee92a5885560b9bc0668cf0a",
+    "digest": "aa4d98345f13e91ace2a46b7b421e9b4686ef80d93fbbe1d361c3a45fd7df550",
     "name": "drawio-skill",
     "origins": [
       {
         "current": true,
         "path": "skills/drawio-skill",
         "repository": "https://github.com/Agents365-ai/drawio-skill.git",
-        "revision": "bb6b351ea78e1ec8d97590050b3cd31cf2718df4"
+        "revision": "f774bf8a2d348cd16c924f43e25b8b638ec45c1d"
       }
     ]
   },

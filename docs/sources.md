@@ -58,7 +58,7 @@ the catalog can list both. The curated topics select one.
 | `ecc` | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Affaan Mustafa's data throughput guide |
 | `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | English prose editing |
 | `humanizer-zh` | [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) | Chinese prose editing |
-| `drawio` | [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | Editable draw.io diagrams |
+| `drawio` | [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | Editable draw.io diagrams, Codex only |
 | `frontend-slides` | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | HTML presentations and PDF export |
 
 Thanks to the contributors to each project and to Anthropic's Claude Code
@@ -95,8 +95,10 @@ repository at the revision recorded for that skill.
   [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), for
   noncommercial use only. Their packages omit the
   [upstream license](https://github.com/Imbad0202/academic-research-skills/blob/main/LICENSE).
-- The [draw.io skill](../skills/drawio-skill/LICENSE) includes a shape
-  index with its own [attribution](../skills/drawio-skill/data/SHAPE-INDEX-NOTICE.md)
+- The draw.io skill uses the source-available
+  [MITNC-1.0 license](../skills/drawio-skill/LICENSE), which grants no rights
+  to Anthropic or its products. The installer offers it in Codex only. Its
+  shape index has its own [attribution](../skills/drawio-skill/data/SHAPE-INDEX-NOTICE.md)
   and [Apache license](../skills/drawio-skill/data/LICENSE-APACHE-2.0.txt).
 - The paper writing package [links to the source](../skills/research-paper-writing/references/does-my-writing-flow-source.md)
   in place of a third-party PDF excerpt.

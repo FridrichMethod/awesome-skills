@@ -34,6 +34,13 @@ def test_catalog_covers_the_tree_and_starter_is_curated():
     assert len({index["skills"][i]["name"].casefold() for i in topics}) == len(topics)
 
 
+def test_the_index_limits_exactly_the_skills_of_a_limited_source():
+    index = installer.read_json(ROOT / installer.INDEX, {})["skills"]
+    limits = {sync_skills.STANDALONE_SKILLS[source][1]: only for source, only in sync_skills.CLIENTS.items()}
+    assert {i: info["clients"] for i, info in index.items() if "clients" in info} == limits
+    assert limits["drawio-skill"] == ["codex"], "its license grants no rights to Anthropic's products"
+
+
 def test_topics_follow_the_exact_current_source_and_reject_missing_or_ambiguous_origins(monkeypatch):
     monkeypatch.setattr(sync_skills, "UPSTREAMS", [("repo", "source", "")])
     config = {"topics": {"tools": ["source/path"]}, "catalog": {"general": ["source"]}}
@@ -93,7 +100,7 @@ def test_published_ids_use_readable_short_names_and_unique_client_commands():
     for client in ("codex", "claude"):
         desired, conflicts, _ = installer.desired_entries(client, sorted(selected), ["@all"], library, {})
         assert not conflicts
-        assert len(desired) == len(library.skills)
+        assert desired.keys() == {i for i in library.skills if library.offers(client, i)}
         assert len({v["name"].casefold() for v in desired.values()}) == len(desired)
         assert all(v["name"] == k or v["name"].casefold() not in desired for k, v in desired.items())
 

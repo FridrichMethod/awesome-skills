@@ -1264,6 +1264,7 @@ def valid_index_entry(info) -> bool:
         and bool(info["name"].strip())
         and isinstance(info.get("manual_only", []), list)
         and all(client in ("claude", "codex") for client in info.get("manual_only", []))
+        and info.get("clients", ["codex", "claude"]) in (["codex"], ["claude"], ["codex", "claude"])
     )
 
 
@@ -1399,7 +1400,7 @@ class Library:
         self._derived: dict = {}
         self.conflicting_aliases: set[str] = set()
         self.planning, self.wanted = False, set()  # see GitLibrary.read
-        self.dropped = set()  # (client, saved set) whose IDs that left the library were reported
+        self.dropped = set()  # reported: (client, saved set) with IDs that left the library, (client, ID) not offered
 
     def configure_aliases(self):
         """A Claude alias cannot shadow another /ID or another alias."""
@@ -1430,6 +1431,20 @@ class Library:
             else:
                 ids.add(token)
         return ids
+
+    def offers(self, client: str, skill_id: str) -> bool:
+        """Whether the client may get the skill: the index limits some to one client."""
+        return client in self.skills.get(skill_id, {}).get("clients", ("codex", "claude"))
+
+    def offered(self, client: str, ids: set[str], named: set[str]) -> list[str]:
+        """The IDs without those kept from this client. Only the named ones are reported, once: a group
+        may cover skills for the other client."""
+        kept = {i for i in ids if not self.offers(client, i)}
+        fresh = sorted(i for i in kept & named if (client, i) not in self.dropped)
+        if fresh:
+            self.dropped.update((client, i) for i in fresh)
+            warn(f"{client}: not available for this client: {', '.join(fresh)}")
+        return sorted(ids - kept)
 
     def screen(self, ids: list[str], kinds: dict, indexed: set | None = None, links: bool = False) -> list[str]:
         """The IDs installable everywhere; the others are skipped with a warning."""
@@ -1536,9 +1551,10 @@ class DirLibrary(Library):
             i: {rel: "link" if m == "120000" else "file" for rel, (m, _) in self._listings[i].items()} for i in ids
         }
         for skill_id in self.screen(ids, kinds, links=True):  # a local tree may link
-            listing = self._listings[skill_id]
+            listing, info = self._listings[skill_id], index.get("skills", {}).get(skill_id)
             self.skills[skill_id] = {
                 **index_entry(source / skill_id),
+                **({"clients": info["clients"]} if valid_index_entry(info) and "clients" in info else {}),
                 "tree": tree_id(listing),
                 "origins": origins(provenance, skill_id, self.revision),
             }
@@ -1635,7 +1651,7 @@ class GitLibrary(Library):
             self.skills[skill_id] = {
                 "name": info["name"],
                 "description": info.get("description", ""),
-                **({"manual_only": info["manual_only"]} if "manual_only" in info else {}),
+                **{key: info[key] for key in ("manual_only", "clients") if key in info},
                 "tree": trees[skill_id],
                 "origins": origins(provenance, skill_id, commit),
             }
@@ -2133,7 +2149,12 @@ def selection(args, client: str, old: dict, library: Library) -> list[str]:
     blocked = sorted(set(args.enable) & set(library.skipped))
     if blocked:
         raise InstallError(f"Cannot enable {blocked}: {'; '.join(library.skipped[i] for i in blocked)}")
-    ids = set(stored(old, "selection", client, library)) if args.selection is None else library.expand(args.selection)
+    if elsewhere := sorted(i for i in args.enable if not library.offers(client, i)):
+        raise InstallError(f"Not available for {client}: {', '.join(elsewhere)}")
+    if args.selection is None:
+        ids = named = set(stored(old, "selection", client, library))
+    else:
+        ids, named = library.expand(args.selection), set(args.selection.split(","))
     if "@all" in ids and args.disable:
         ids = set(library.skills) | ids - {"@all"}
     ids.update(args.enable)
@@ -2145,22 +2166,22 @@ def selection(args, client: str, old: dict, library: Library) -> list[str]:
     unknown = ids - known - {"@library", "@all"}
     if unknown:
         raise InstallError(f"Unknown source IDs: {sorted(unknown)} (use --list --search)")
-    return sorted(ids)
+    return library.offered(client, ids, named)
 
 
 def manual_set(args, client: str, old: dict, library: Library) -> list[str]:
     """The skills installed hidden unless shown: @all, IDs, or none."""
     known = set(library.skills) | set(library.skipped)
     if args.manual is not None:
-        ids = library.expand(args.manual)
+        ids, named = library.expand(args.manual), set(args.manual.split(","))
     elif not old and "starter" in library.subsets:
-        ids = library.subset("starter")
+        ids, named = library.subset("starter"), set()
     else:
-        ids = set(stored(old, "manual", client, library))
+        ids = named = set(stored(old, "manual", client, library))
     unknown = ids - known - {"@all"}
     if unknown:
         raise InstallError(f"Unknown source IDs: {sorted(unknown)} (use --list --search)")
-    return sorted(ids)
+    return library.offered(client, ids, named)
 
 
 def recorded_sources(info: dict) -> set[tuple[str, str]]:
@@ -2211,13 +2232,14 @@ def desired_entries(client: str, visible: list, manual: list, library: Library, 
     clashes = sorted(i for i in named if i.casefold() in reserved)
     if clashes:
         raise InstallError(f"Source ID collides with reserved library entry: {', '.join(clashes)}")
-    every = {i for i in library.skills if i.casefold() not in reserved}
+    every = {i for i in library.skills if i.casefold() not in reserved and library.offers(client, i)}
     installed = every if "@all" in visible or "@all" in manual else named & set(library.skills)
     shown = every if "@all" in visible else set(visible)
     desired = {}
     for skill_id in sorted(installed):
         info = dict(library.skills[skill_id], source_ids=[skill_id], form=FORM)
         restricted = info.pop("manual_only", ())
+        info.pop("clients", None)
         automatic = skill_id in shown and client not in restricted
         info["invocation"] = "auto" if automatic else "manual"
         if library.use_id(client, skill_id) and info["name"] != skill_id:

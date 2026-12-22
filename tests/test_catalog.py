@@ -41,11 +41,13 @@ def test_catalog_counts_distinct_topics_and_applies_client_restrictions(index):
     assert f"**{len(curated)} distinct skills**" in text
     assert f"**{len(index['skills'])} bundled skills**" in text
     for client, label in (("codex", "Codex"), ("claude", "Claude Code")):
-        restricted = {n for n, info in index["skills"].items() if client in info.get("manual_only", [])}
-        automatic = len(curated - restricted)
+        offered = {n for n, info in index["skills"].items() if client in info.get("clients", ["codex", "claude"])}
+        restricted = {n for n in offered if client in index["skills"][n].get("manual_only", [])}
+        automatic = len(curated & offered - restricted)
         [row] = re.findall(rf"^\| {label} \| .*$", text, re.M)
-        assert row.startswith(f"| {label} | {automatic + 1} | {len(index['skills']) - automatic} |")
-        assert set(re.findall(r"\[`([^`]+)`\]", row)) == restricted
+        assert row.startswith(f"| {label} | {automatic + 1} | {len(offered) - automatic} |")
+        manual, missing = (set(re.findall(r"\[`([^`]+)`\]", cell)) for cell in row.split("|")[4:6])
+        assert manual == restricted and missing == index["skills"].keys() - offered
     assert re.search(r"\| \[`academic-research-suite`\].*?\| Codex \|", text)
 
 

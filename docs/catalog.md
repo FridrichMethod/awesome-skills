@@ -90,12 +90,12 @@ Choose `general` for all 28 distinct skills.
 
 ## Client restrictions
 
-Workstation installs every bundled skill and the router. The automatic counts include the router. [Upstream restrictions](discovery.md#control-automatic-discovery) apply even to curated skills.
+Workstation installs the router and every bundled skill available for the client. The automatic counts include the router. [Upstream restrictions](discovery.md#control-automatic-discovery) apply even to curated skills.
 
-| Client | Automatic | Manual | Always manual on this client |
-| --- | ---: | ---: | --- |
-| Codex | 104 | 545 | [`nature-shared`](../skills/nature-shared/SKILL.md) |
-| Claude Code | 103 | 546 | [`director`](../skills/director/SKILL.md), [`drawio-skill`](../skills/drawio-skill/SKILL.md), [`siege`](../skills/siege/SKILL.md), [`solo`](../skills/solo/SKILL.md), [`threat-model`](../skills/threat-model/SKILL.md) |
+| Client | Automatic | Manual | Always manual on this client | Not available |
+| --- | ---: | ---: | --- | --- |
+| Codex | 104 | 545 | [`nature-shared`](../skills/nature-shared/SKILL.md) | None |
+| Claude Code | 103 | 545 | [`director`](../skills/director/SKILL.md), [`siege`](../skills/siege/SKILL.md), [`solo`](../skills/solo/SKILL.md), [`threat-model`](../skills/threat-model/SKILL.md) | [`drawio-skill`](../skills/drawio-skill/SKILL.md) |
 
 ## Optional downloads
 

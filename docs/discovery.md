@@ -38,7 +38,7 @@ For a direct search in a shell, use the launcher written by the installer.
 ```bash
 skills="${XDG_DATA_HOME:-$HOME/.local/share}/awesome-skills/bin/awesome-skills"
 "$skills" search --client codex --subset research/figures visualization
-"$skills" search --client claude drawio-skill
+"$skills" search --client codex drawio-skill
 ```
 
 ```powershell
@@ -83,8 +83,12 @@ The installer sets [Codex's invocation policy](https://learn.chatgpt.com/docs/bu
 to `allow_implicit_invocation: false` under `policy` in `agents/openai.yaml`
 for manual skills. [Claude Code](https://code.claude.com/docs/en/skills)
 uses `disable-model-invocation: true` in `SKILL.md`. The installer respects
-restrictions already present upstream. For example, `drawio-skill` still
-requires `/drawio-skill` in Claude Code with Workstation.
+restrictions already present upstream, even for a skill you enable.
+
+A few skills are available in one client only. For example, the license of
+`drawio-skill` limits it to [Codex](sources.md#licenses-and-notices). Profiles
+and topics leave such a skill out of the other client, and the
+[catalog](catalog.md#client-restrictions) lists them.
 
 ## Codex directories
 

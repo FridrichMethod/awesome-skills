@@ -18,8 +18,10 @@ sandbox, remote = visibility.sandbox, transport.remote
 SUBSETS = {"starter": ["alpha"], "bio/structure": ["alpha"], "bio/seq": ["beta"]}
 
 
-def catalog(source, subsets=SUBSETS):
+def catalog(source, subsets=SUBSETS, codex_only=()):
     index = dict(build_index(source), subsets=subsets)
+    for skill_id in codex_only:
+        index["skills"][skill_id]["clients"] = ["codex"]
     (source.parent / installer.INDEX).write_text(json.dumps(index), encoding="utf-8")
 
 
@@ -116,6 +118,79 @@ def test_remote_fetches_only_the_requested_skill_blobs(remote, capsys):
     assert upstream.blobs("alpha") <= missing
     assert upstream.blobs("beta").isdisjoint(missing)
     assert hidden_from_codex(codex_copy(home, "beta"))
+
+
+CODEX_ONLY = "claude: not available for this client: alpha"
+
+
+@pytest.mark.parametrize(
+    "args",
+    [(), ("--profile", "full-manual"), ("--subset", "bio"), ("--selection", "@library,@bio"), ("--selection", "@all")],
+    ids=lambda args: " ".join(args) or "first install",
+)
+def test_groups_leave_a_skill_out_of_a_client_it_is_not_for(sandbox, capsys, args):
+    home, source = sandbox
+    catalog(source, dict(SUBSETS, starter=["alpha", "beta"]), codex_only=["alpha"])
+    for client in ("--codex-only", "--claude-only"):
+        assert run(source, client, *args) == 0
+    assert codex_copy(home, "alpha").is_dir() and not (home / ".claude/skills/alpha").exists()
+    assert codex_copy(home, "beta").is_dir() and (home / ".claude/skills/beta").is_dir()
+    assert "clients" not in state(home, "codex")["managed"]["alpha"]
+    assert run(source) == 0
+    assert "alpha" not in state(home, "claude")["managed"]
+    assert "not available" not in capsys.readouterr().err, "nobody named it"
+
+
+def test_a_new_client_limit_removes_the_managed_copy_and_is_reported_once(sandbox, capsys):
+    home, source = sandbox
+    catalog(source)
+    assert run(source) == 0
+    assert (home / ".claude/skills/alpha").is_dir()
+    catalog(source, codex_only=["alpha"])
+    capsys.readouterr()
+    assert run(source) == 0
+    assert capsys.readouterr().err.count(CODEX_ONLY) == 1
+    assert codex_copy(home, "alpha").is_dir() and not (home / ".claude/skills/alpha").exists()
+    assert state(home, "claude")["manual"] == [] and state(home, "codex")["manual"] == ["alpha"]
+    assert run(source) == 0
+    assert "not available" not in capsys.readouterr().err
+
+
+def test_a_new_client_limit_keeps_an_edited_copy(sandbox):
+    home, source = sandbox
+    catalog(source)
+    assert run(source) == 0
+    edited = home / ".claude/skills/alpha/SKILL.md"
+    edited.write_text(edited.read_text() + "my notes\n")
+    catalog(source, codex_only=["alpha"])
+    assert run(source) == 0
+    assert edited.read_text().endswith("my notes\n")
+
+
+def test_naming_a_skill_for_the_wrong_client(sandbox, capsys):
+    home, source = sandbox
+    catalog(source, dict(SUBSETS, starter=["beta"]), codex_only=["alpha"])
+    assert run(source) == 0
+    before = snapshot(home)
+    with pytest.raises(installer.InstallError, match="Not available for claude: alpha"):
+        run(source, "--claude-only", "--enable", "alpha")
+    assert snapshot(home) == before
+    capsys.readouterr()
+    assert run(source, "--claude-only", "--manual", "alpha,beta") == 0
+    assert capsys.readouterr().err.count(CODEX_ONLY) == 1
+    assert state(home, "claude")["manual"] == ["beta"] and not (home / ".claude/skills/alpha").exists()
+    assert run(source, "--codex-only", "--enable", "alpha") == 0
+    assert state(home, "codex")["managed"]["alpha"]["invocation"] == "auto"
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="git unavailable")
+def test_a_remote_library_applies_the_client_limit(remote):
+    home, upstream = remote
+    catalog(upstream.work / "skills", codex_only=["alpha"])
+    upstream.commit("limit alpha", index=False)
+    assert transport.run("--profile", "full-manual") == 0
+    assert codex_copy(home, "alpha").is_dir() and not (home / ".claude/skills/alpha").exists()
+    assert (home / ".claude/skills/beta").is_dir()
 
 
 def test_subset_switch_preview_and_restore_leave_other_clients_alone(sandbox, capsys):

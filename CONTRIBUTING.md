@@ -71,7 +71,8 @@ what it requires at runtime and where its redistribution terms appear.
    license, add its notice to [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 2. Choose the import scope. Default discovery uses skill directories and
    skips nested roots. `EXCLUDE` omits exact paths. For a few Markdown-only
-   directories under a repository MIT notice, use `INCLUDE`.
+   directories under a repository MIT notice, use `INCLUDE`. `CLIENTS` limits
+   a source to one client, for example because of its license.
 3. For a standalone package, set its exact path and ID in
    `STANDALONE_SKILLS`. For a repository-root skill, list allowed files and
    directories in `ROOT_MEMBERS`. Review the output of `prepare_standalone`,

@@ -125,12 +125,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.subset and not selected:
         parser.error(f"unknown subset {args.subset!r}")
     state = read_state(args.state, args.client)
-    optional = {
-        i: spec
-        for i, spec in (index.get("optional", {}) | state.get("optional", {})).items()
-        if not args.client or args.client in spec.get("clients", ["codex", "claude"])
-    }
-    skills = skills | optional
+
+    def offered(entries: dict) -> dict:
+        """The skills this client can get."""
+        return {i: e for i, e in entries.items() if not args.client or args.client in e.get("clients", [args.client])}
+
+    optional = offered(index.get("optional", {}) | state.get("optional", {}))
+    skills = offered(skills) | optional
     managed = state.get("managed", {})
     ranked = []
     for skill_id, info in skills.items():
