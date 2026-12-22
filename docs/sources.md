@@ -90,6 +90,10 @@ upstream repository at the revision recorded for that skill.
 - The Orchestra and ECC selections include copies of the projects' MIT
   notices. See [PEFT](../skills/peft/LICENSE) and
   [Data Throughput Accelerator](../skills/data-throughput-accelerator/LICENSE).
+- The `imbad-academic` skills are Copyright (c) 2026 Cheng-I Wu under
+  [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), for
+  noncommercial use only. Their packages omit the
+  [upstream license](https://github.com/Imbad0202/academic-research-skills/blob/main/LICENSE).
 - The [draw.io skill](../skills/drawio-skill/LICENSE) includes a shape
   index with its own [attribution](../skills/drawio-skill/data/SHAPE-INDEX-NOTICE.md)
   and [Apache license](../skills/drawio-skill/data/LICENSE-APACHE-2.0.txt).
