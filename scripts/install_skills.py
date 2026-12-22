@@ -1198,8 +1198,10 @@ class Git:
         return [*command, *args]
 
     def run(self, repo: Path | None, *args: str, stdin: str = "", check: bool = True) -> bytes:
-        # A transfer never needs a lazy fetch, and from a shallow remote git 2.43 nests them without end.
-        env = self.env | {"GIT_NO_LAZY_FETCH": "1"} if {"clone", "fetch"} & set(args) else self.env
+        # From a shallow remote, which leaves .git/shallow, git 2.43 nests lazy fetches without end. A clone never
+        # needs one, but a later fetch may: a remote that cannot filter sends deltas against blobs the clone lacks.
+        nests = args[0] == "clone" or (repo and "fetch" in args and (repo / ".git/shallow").exists())
+        env = self.env | {"GIT_NO_LAZY_FETCH": "1"} if nests else self.env
         result = subprocess.run(
             self.command(repo, *args),
             input=stdin.encode(),

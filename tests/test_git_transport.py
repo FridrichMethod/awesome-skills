@@ -1207,8 +1207,9 @@ def test_a_git_failure_names_its_cause_not_the_advice_after_it(remote, monkeypat
     assert str(failure.value) == f"git clone failed: {cause}"
 
 
-def test_only_transfers_run_without_lazy_fetching(remote, monkeypatch):
+def test_only_a_clone_and_what_a_shallow_one_fetches_run_without_lazy_fetching(remote, monkeypatch):
     """Checked by the environment alone: with a shallow remote, git would fork without limit."""
+    home, upstream = remote
     original, seen = subprocess.run, {}
 
     def spy(command, **kwargs):
@@ -1219,7 +1220,28 @@ def test_only_transfers_run_without_lazy_fetching(remote, monkeypatch):
 
     monkeypatch.setattr(installer.subprocess, "run", spy)
     assert run() == 0 and run() == 0
-    assert seen == {"clone": {"1"}, "fetch": {"1"}, "sparse-checkout": {None}, "cat-file": {None}}
+    assert seen == {"clone": {"1"}, "fetch": {None}, "sparse-checkout": {None}, "cat-file": {None}}
+    seen.clear()
+    put(clone(home) / ".git/shallow", upstream.rev("main") + "\n")  # as a clone of a shallow remote has it
+    upstream.skill("alpha", body="revised")
+    upstream.commit("revise alpha")
+    assert run() == 0
+    assert seen == {"fetch": {"1"}, "sparse-checkout": {None}, "cat-file": {None}}
+
+
+def test_a_remote_that_stops_filtering_still_updates(remote):
+    """It sends deltas against blobs of skills that are not installed, which git fetch then has to get."""
+    home, upstream = remote
+    data = "".join(f"{installer.blob_id(b'%d' % line)}\n" for line in range(500))  # too large to send whole
+    upstream.skill("beta", files={"data.txt": data})
+    upstream.commit("a large file")
+    assert run("--claude-only", "--selection", "alpha", "--manual", "") == 0
+    git("-C", str(upstream.bare), "config", "uploadpack.allowFilter", "false")
+    upstream.skill("beta", files={"data.txt": data + "one more line\n"})
+    upstream.skill("alpha", body="alpha revised")
+    upstream.commit("revise both")
+    assert run("--claude-only") == 0
+    assert "alpha revised" in (home / ".claude/skills/alpha/SKILL.md").read_text()
 
 
 def test_a_failed_blob_download_is_reported_not_healed(remote, monkeypatch):
