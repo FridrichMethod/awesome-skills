@@ -54,9 +54,11 @@ Check the staged tree and verify that identical inputs produce no second diff.
   `--non-interactive --profile workstation` to install the full bundle and
   reapply the current curated selection to both clients without prompting.
 - Keep installation separate from automatic discovery. Honor upstream
-  restrictions on installed copies and check both Codex roots. Bump `FORM`
-  when changing `copy_edits`. Keep `scripts/search_skills.py` offline and
-  report actual installed paths and visibility. See [Discovery](docs/discovery.md).
+  restrictions on installed copies. Write Codex copies only under
+  `~/.agents/skills/awesome-skills`. Codex also reads `$CODEX_HOME/skills`, so
+  check names there without writing to it. Bump `FORM` when changing
+  `copy_edits`. Keep `scripts/search_skills.py` offline and report actual
+  installed paths and visibility. See [Discovery](docs/discovery.md).
 - Preserve locks, ownership checks, fingerprints, path guards and interrupted
   update recovery. Never clear an entire client skills directory.
 

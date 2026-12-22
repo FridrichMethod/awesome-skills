@@ -8,6 +8,7 @@
 - Give curated variants short IDs. Use readable source suffixes for other variants and keep specialized downloads opt-in.
 - Limit the catalog to verified sources. Keep the recorded revision for unchanged packages, reject incomplete refreshes, and check the staged catalog before publishing.
 - Update standalone skills in the weekly sync without content pins. Changed license terms still need a review.
+- Keep every Codex copy in `~/.agents/skills/awesome-skills`. A Codex install that also used `~/.codex/skills` needs a clean installation. `SKILLS_CODEX_DEST2` is gone.
 - Use a partial Git clone for updates. Preserve local edits, protect unrelated skills, and recover interrupted installs.
 
 ## Earlier milestones

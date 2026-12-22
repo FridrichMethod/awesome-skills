@@ -22,7 +22,7 @@ from pathlib import Path
 INDEX = Path(__file__).resolve().parent.parent / "library_index.json"
 INDEX_SCHEMA = 2
 STATE_SCHEMA = 1
-SELECTION_VERSION = 2
+STATE_VERSION = {"claude": 2, "codex": 3}
 SEPARATORS = re.compile(r"[-_/\s]+")
 LIMIT, MAX_LIMIT, WIDTH = 12, 50, 150
 
@@ -58,7 +58,7 @@ def read_state(directory: Path | None, client: str | None) -> dict:
         not isinstance(value, dict)
         or value.get("schema") != STATE_SCHEMA
         or value.get("client") != client
-        or value.get("selection_version") != SELECTION_VERSION
+        or value.get("selection_version") != STATE_VERSION[client]
         or not isinstance(value.get("managed"), dict)
     ):
         return {}
@@ -66,14 +66,11 @@ def read_state(directory: Path | None, client: str | None) -> dict:
 
 
 def installed_path(state: dict, skill_id: str) -> Path | None:
-    """Use only the recorded copy. Another tool may own the same ID in a different root."""
+    """Use only the recorded copy. Another tool may own the same ID in a different folder."""
     record = state.get("managed", {}).get(skill_id)
     if not isinstance(record, dict) or record.get("invocation") not in ("auto", "manual"):
         return None
-    slot = record.get("root", 0)
-    if slot not in (0, 1):
-        return None
-    root = state.get("destination2" if slot else "destination")
+    root = state.get("destination")
     if not isinstance(root, str) or not Path(root).is_absolute():
         return None
     path = Path(root) / skill_id / "SKILL.md"

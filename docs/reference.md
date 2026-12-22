@@ -95,8 +95,7 @@ Use trusted URLs. The bootstrap executes the downloaded Python helper.
 | `SKILLS_DATA_DIR` | Library and launcher directory. Defaults to `~/.local/share/awesome-skills` on Unix or `%LOCALAPPDATA%\awesome-skills` on Windows. An absolute `XDG_DATA_HOME` changes the default to `$XDG_DATA_HOME/awesome-skills`. |
 | `SKILLS_STATE_DIR` | Manifests, lock, and backups. Defaults to `~/.local/share/awesome-skills` on Unix, even with XDG data elsewhere. Windows uses the default data path. |
 | `SKILLS_CLAUDE_DEST` | Claude Code destination, default `~/.claude/skills`. |
-| `SKILLS_CODEX_DEST` | First Codex destination, default `$CODEX_HOME/skills` or `~/.codex/skills` when unset. |
-| `SKILLS_CODEX_DEST2` | Second Codex destination, default `~/.agents/skills/awesome-skills`. |
+| `SKILLS_CODEX_DEST` | Codex destination, default `~/.agents/skills/awesome-skills`. |
 | `SKILLS_KEEP_BACKUPS` | Keep the newest five transaction journals by default. Set a nonnegative integer or `0` to keep all journals. |
 | `CI` | A nonempty value suppresses the automatic Bash menu. |
 | `GIT_HTTP_LOW_SPEED_LIMIT`, `GIT_HTTP_LOW_SPEED_TIME` | Git HTTP transfers abort below 1,000 bytes per second for 60 seconds by default. |
@@ -143,8 +142,8 @@ directories. `__pycache__` folders and `.DS_Store` files inside a copy do not
 count as modifications. Each update warns about modified copies that are
 behind the library. An unrecorded copy can be adopted if it exactly matches
 the installer's client-specific output. A raw library tree must match exactly
-and be named individually in the primary destination. A matching frontmatter
-name alone never establishes ownership.
+and be named individually. A matching frontmatter name alone never
+establishes ownership.
 
 An update without explicit selection changes stops for a client if it
 would remove **at least 20** managed skills **and more than half** of
@@ -196,8 +195,10 @@ selection to install those choices from the current library.
 | --- | --- |
 | A skill is missing | Check `--list --search TEXT`, the [catalog](catalog.md), and the client's saved selection. Inspect warnings and preserved entries for a conflicting folder. |
 | A saved ID changed sources | Review the origins with `--list`. Choose both `--selection` and `--manual` explicitly for the affected client. |
-| Codex hits the directory limit | Reduce the manual set. The installer stops above 1,990 reachable directories in either root. Other tools' folders count too. |
-| A client path is linked | Review the [Codex directories](discovery.md#codex-directories). Keep Codex and Claude Code destinations separate. A linked second root can leave existing copies there unchanged. |
+| The installer refuses to fill the Codex folder | Reduce the manual set. The installer stops when skill folders, including those of other tools that Codex reads first, exceed 1,990. |
+| Codex logs `skills scan reached its traversal limit` | Nothing to fix. Codex skipped supporting folders after [reading every skill](discovery.md#codex-directories). |
+| A client path is linked | Review the [Codex directories](discovery.md#codex-directories). Keep Codex and Claude Code destinations separate. While `~/.agents/skills` is a link, Codex copies stay unchanged. Replace the link with a folder, or set `SKILLS_CODEX_DEST` once to the path the message names. |
+| `Unsupported ... installation state` | Move that client's state file and its installed copies aside, then run the installer again. |
 | A download failed | Check disk space and network access. The installer retries transient Git transfers and can rebuild a damaged managed clone. |
 | An add-on needs a download | Repeat `--optional ID` with one client selected and omit `--no-fetch`. |
 

@@ -89,35 +89,34 @@ def test_updater_output_is_one_line_when_current_and_a_plan_otherwise():
 
 
 def test_catalog_problems_name_missing_renamed_duplicate_and_leaked_skills(tmp_path):
-    first, second = tmp_path / "codex", tmp_path / "agents"
-    state = {"selection": ["@library", "shown"], "destination": str(first), "destination2": str(second)}
+    root = tmp_path / "agents"
+    state = {"selection": ["@library", "shown"], "destination": str(root)}
     state["managed"] = {name: {} for name in ("awesome-skills-library", "shown", "hidden", "renamed", "missing")}
-    state["managed"]["hidden"] = {"root": 1}
 
     def skill(path, name, scope="user"):
         return {"path": str(path / "SKILL.md"), "name": name, "scope": scope, "enabled": True}
 
     skills = [
-        skill(first / "awesome-skills-library", "awesome-skills-library"),
-        skill(first / "shown", "shown"),
-        skill(second / "hidden", "hidden"),
-        skill(first / "renamed", "original-name"),
-        skill(second / "hidden/nested", "hidden--nested"),
+        skill(root / "awesome-skills-library", "awesome-skills-library"),
+        skill(root / "shown", "shown"),
+        skill(root / "hidden", "hidden"),
+        skill(root / "renamed", "original-name"),
+        skill(root / "hidden/nested", "hidden--nested"),
         skill(tmp_path / "system/imagegen", "imagegen", "system"),
         skill(tmp_path / "mine", "original-name"),
     ]
     catalog = [{"name": n} for n in ("awesome-skills-library", "shown", "imagegen", "hidden", "hidden--nested")]
     problems = verifier.catalog_problems(state, skills, catalog)
     assert problems == [
-        f"{(first / 'renamed/SKILL.md').resolve()}: discovered as original-name",
-        f"{(first / 'missing/SKILL.md').resolve()}: not discovered",
+        f"{(root / 'renamed/SKILL.md').resolve()}: discovered as original-name",
+        f"{(root / 'missing/SKILL.md').resolve()}: not discovered",
         "'original-name' is discovered 2 times",
         "hidden is in the model's catalog",
         "hidden--nested is in the model's catalog",
     ]
     assert verifier.catalog_problems(state, skills[:3] + skills[5:6], catalog[:3]) == [
-        f"{(first / 'renamed/SKILL.md').resolve()}: not discovered",
-        f"{(first / 'missing/SKILL.md').resolve()}: not discovered",
+        f"{(root / 'renamed/SKILL.md').resolve()}: not discovered",
+        f"{(root / 'missing/SKILL.md').resolve()}: not discovered",
     ]
 
 

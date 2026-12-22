@@ -1,4 +1,4 @@
-"""Test visibility, ownership, Codex root limits and transaction recovery in temporary homes."""
+"""Test visibility, ownership, Codex folder limits and transaction recovery in temporary homes."""
 
 from __future__ import annotations
 
@@ -12,13 +12,12 @@ from pathlib import Path
 import pytest
 
 from scripts import install_skills as installer
-from scripts.sync_skills import build_index
 from tests.gitfixtures import snapshot
 from tests.test_install import can_symlink, codex_copy, hidden_from_claude, hidden_from_codex, skill, state_dir
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTER = installer.ROUTER
-SECOND = f".agents/skills/{installer.AGENTS_FOLDER}"  # Codex's second root, below where other tools look
+CODEX = f".agents/skills/{installer.AGENTS_FOLDER}"  # Codex's copies, below where other tools look
 
 
 @pytest.fixture
@@ -224,25 +223,24 @@ def test_exact_client_copies_are_adopted_and_raw_trees_only_when_named(sandbox, 
     assert set(state(home, "claude")["managed"]) == {"alpha", "beta", installer.ROUTER}
 
 
-def test_only_this_installers_copies_are_claimed_in_the_shared_agents_root(sandbox, capsys):
+def test_codex_copies_are_claimed_as_claudes_are(sandbox, capsys):
     home, source = sandbox
     run(source, "--codex-only")
-    second = home / SECOND
-    assert installer.placement("beta") and hidden_from_codex(second / "beta")
+    codex = home / CODEX
+    assert hidden_from_codex(codex / "beta")
     (state_dir(home) / "codex.json").unlink()
     run(source, "--codex-only")
     assert "beta" in state(home, "codex")["managed"], "an exact hidden Codex copy is this installer's"
-    shutil.rmtree(second / "beta")
-    shutil.copytree(source / "beta", second / "beta")  # as `npx skills` would leave it
+    shutil.rmtree(codex / "beta")
+    shutil.copytree(source / "beta", codex / "beta")  # the library tree, which any tool may copy
     (state_dir(home) / "codex.json").unlink()
-    raw = installer.fingerprint(second / "beta")
+    raw = installer.fingerprint(codex / "beta")
     capsys.readouterr()
     run(source, "--codex-only")
-    assert installer.fingerprint(second / "beta") == raw and "beta" not in state(home, "codex")["managed"]
-    assert any(item["entry"] == "beta" and item.get("root") == 1 for item in plan(capsys)["clients"][0]["preserved"])
-    with pytest.raises(installer.InstallError, match="preserved destination differs"):
-        run(source, "--codex-only", "--manual", "beta")
-    assert installer.fingerprint(second / "beta") == raw
+    assert installer.fingerprint(codex / "beta") == raw and "beta" not in state(home, "codex")["managed"]
+    assert any(item["entry"] == "beta" for item in plan(capsys)["clients"][0]["preserved"])
+    run(source, "--codex-only", "--manual", "beta")
+    assert hidden_from_codex(codex / "beta") and "beta" in state(home, "codex")["managed"], "named, it is claimed"
 
 
 def test_a_new_form_of_the_copies_reaches_installs_whose_tree_is_unchanged(sandbox, monkeypatch, capsys):
@@ -267,26 +265,25 @@ def test_a_new_form_of_the_copies_reaches_installs_whose_tree_is_unchanged(sandb
 
 
 def test_state_versions_and_records_are_validated(tmp_path):
-    first, second = str(tmp_path / "x"), str(tmp_path / "y")  # "/x" has no drive, so is relative on Windows
-    record = {"sha256": "0" * 64, "tree": "1" * 40, "invocation": "manual", "root": 1}
+    record = {"sha256": "0" * 64, "tree": "1" * 40, "invocation": "manual"}
     current = {
         "schema": installer.SCHEMA,
         "client": "codex",
-        "destination": first,
-        "destination2": second,
-        "selection_version": installer.SELECTION_VERSION,
+        "destination": str(tmp_path / "x"),  # "/x" has no drive, so is relative on Windows
+        "selection_version": 3,
         "selection": ["@library"],
         "manual": ["@all"],
         "managed": {"a": record},
     }
     installer.validate_state(current, "codex")
+    installer.validate_state(dict(current, client="claude", selection_version=2), "claude")
     for bad in (
         {},
         dict(current, manual="@all"),
-        dict(current, selection_version=3),
-        dict(current, destination2="y"),
+        dict(current, selection_version=2),
+        dict(current, destination="x"),
         {k: v for k, v in current.items() if k != "manual"},
-        {k: v for k, v in current.items() if k != "destination2"},
+        {k: v for k, v in current.items() if k != "destination"},
         dict(current, managed={"a": dict(record, tree=None)}),
         dict(current, managed={"a": dict(record, invocation=None)}),
         dict(current, managed={"a": dict(record, invocation="hidden")}),
@@ -295,47 +292,42 @@ def test_state_versions_and_records_are_validated(tmp_path):
             installer.validate_state(bad, "codex")
 
 
+@pytest.mark.parametrize("client", ["claude", "codex"])
 @pytest.mark.parametrize("args", [(), ("--dry-run",), ("--claude-only", "--selection", "@all")])
-def test_unsupported_state_is_refused_without_writes(sandbox, args):
+def test_unsupported_state_is_refused_without_writes(sandbox, args, client):
     home, source = sandbox
     assert run(source) == 0
-    saved = state(home, "claude")
-    del saved["selection_version"]
-    (state_dir(home) / "claude.json").write_text(json.dumps(saved))
+    saved = dict(state(home, client), selection_version=installer.STATE_VERSION[client] - 1)
+    (state_dir(home) / f"{client}.json").write_text(json.dumps(saved))
     before = installer.fingerprint(home)
-    with pytest.raises(installer.PersonNeeded, match="Unsupported claude installation state"):
+    with pytest.raises(installer.PersonNeeded, match=f"Unsupported {client} installation state"):
         run(source, *args)
     assert installer.fingerprint(home) == before
 
 
-# --- Codex roots ---------------------------------------------------------------------------
+# --- Codex's folder ---------------------------------------------------------------------------
 
 
-def test_codex_copies_split_between_two_roots_by_a_stable_hash(sandbox, monkeypatch):
+def test_codex_copies_share_one_folder_which_the_state_keeps(sandbox, monkeypatch):
     home, source = sandbox
     skill(source, "delta", name="shared-name")
-    second = home / "custom-agents/skills"
-    monkeypatch.setenv("SKILLS_CODEX_DEST2", str(second))
+    codex = home / "custom-agents/skills"
+    monkeypatch.setenv("SKILLS_CODEX_DEST", str(codex))
     run(source, "--codex-only")
-    first = home / ".codex/skills"
-    roots = {s: second if installer.placement(s) else first for s in ("alpha", "beta", "delta")}
-    assert set(roots.values()) == {first, second}, "the fixture covers both roots"
-    assert sorted(os.listdir(first)) == sorted([ROUTER, *(s for s, r in roots.items() if r == first)])
-    assert sorted(os.listdir(second)) == sorted(s for s, r in roots.items() if r == second)
-    assert all(name_of(r / s) == s and hidden_from_codex(r / s) for s, r in roots.items())
-    record = state(home, "codex")
-    assert record["destination2"] == str(installer.native(second))
-    assert all(record["managed"][s].get("root", 0) == installer.placement(s) for s in roots)
-    monkeypatch.delenv("SKILLS_CODEX_DEST2")
+    assert sorted(os.listdir(codex)) == sorted([ROUTER, "alpha", "beta", "delta"])
+    assert not (home / ".codex").exists() and not (home / ".agents").exists()
+    assert all(name_of(codex / s) == s and hidden_from_codex(codex / s) for s in ("alpha", "beta", "delta"))
+    assert state(home, "codex")["destination"] == str(installer.native(codex))
+    monkeypatch.delenv("SKILLS_CODEX_DEST")
     before = installer.fingerprint(home)
     run(source, "--codex-only")
-    assert installer.fingerprint(home) == before, "the saved second root is kept"
+    assert installer.fingerprint(home) == before, "the saved folder is kept"
 
 
 def test_no_codex_copy_lies_where_other_tools_list_skills(sandbox):
     """Gemini CLI reads ~/.agents/skills/SKILL.md and ~/.agents/skills/*/SKILL.md only (0.63's glob),
     and lists every skill there to its model, which neither hiding key stops; Codex walks six levels
-    deep. So Codex's second half sits one folder deeper, where only Codex finds it."""
+    deep. So Codex's copies sit one folder deeper, where only Codex finds them."""
     home, source = sandbox
     for i in range(6):
         skill(source, f"extra-{i}")
@@ -343,77 +335,73 @@ def test_no_codex_copy_lies_where_other_tools_list_skills(sandbox):
     agents = home / ".agents/skills"
     assert not list(agents.glob("SKILL.md")) and not list(agents.glob("*/SKILL.md"))
     managed = state(home, "codex")["managed"]
-    second = [entry for entry, record in managed.items() if record.get("root") == 1]
-    assert second and all((agents / installer.AGENTS_FOLDER / entry / "SKILL.md").is_file() for entry in second)
-    assert state(home, "codex")["destination2"] == str(installer.native(agents / installer.AGENTS_FOLDER))
+    assert len(managed) == 9 and all((home / CODEX / entry / "SKILL.md").is_file() for entry in managed)
+    assert state(home, "codex")["destination"] == str(installer.native(agents / installer.AGENTS_FOLDER))
 
 
-def test_codex_finds_its_second_root_however_home_is_spelled(sandbox, monkeypatch, capsys):
+def test_codex_finds_its_folder_however_home_is_spelled(sandbox, monkeypatch, capsys):
     home, source = sandbox
     monkeypatch.setenv("HOME", str(home / "../home"))
     skill(source, "delta")
     run(source, "--codex-only")
-    second = [s for s in ("alpha", "beta", "delta") if installer.placement(s)]
-    assert second and all((home / SECOND / s).is_dir() for s in second)
+    assert all((home / CODEX / s).is_dir() for s in ("alpha", "beta", "delta"))
     capsys.readouterr()
     assert run(source, "--codex-only") == 0
     assert capsys.readouterr().out == "Already current; selection preserved.\n", "its own copies are not foreign"
 
 
-def test_a_linked_second_codex_root_is_never_written_and_blocks_no_update(sandbox, tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("target", [".agents", ".agents/skills"])
+def test_folders_shared_with_other_tools_are_no_destination(sandbox, monkeypatch, target):
+    home, source = sandbox
+    monkeypatch.setenv("SKILLS_CODEX_DEST", str(home / target))
+    with pytest.raises(installer.InstallError, match="This installer does not own"):
+        run(source, "--codex-only")
+    assert not os.listdir(home)
+
+
+@pytest.mark.parametrize("target", [".agents/skills/claude", CODEX, ".codex/skills", ".codex/skills/claude", ".codex"])
+@pytest.mark.parametrize("args", [(), ("--claude-only",)])
+def test_claudes_copies_never_go_where_codex_reads(sandbox, monkeypatch, target, args):
+    home, source = sandbox
+    monkeypatch.setenv("SKILLS_CLAUDE_DEST", str(home / target))
+    with pytest.raises(installer.InstallError, match="destinations overlap"):
+        run(source, *args)
+    assert not os.listdir(home)
+
+
+def test_a_linked_agents_folder_is_never_written_through_and_holds_back_codex_alone(
+    sandbox, tmp_path, monkeypatch, capsys
+):
     home, source = sandbox
     if not can_symlink(tmp_path):
         pytest.skip("symlinks unavailable")
-    ids = ["alpha", "beta", *(f"extra-{i}" for i in range(6))]
-    for skill_id in ids[2:]:
-        skill(source, skill_id)
     shared = home / "shared-skills"  # ~/.agents/skills shared with other tools through a link
     skill(shared, "mine", body="the user's own")
     (home / ".agents").mkdir()
     (home / ".agents/skills").symlink_to(shared, target_is_directory=True)
-    outside = installer.fingerprint(shared)
-    capsys.readouterr()
-    assert run(source) == 0
-    assert "Refusing symlink directory or ancestor" in capsys.readouterr().err
-    assert installer.fingerprint(shared) == outside
-    assert all(hidden_from_claude(home / ".claude/skills" / s) for s in ids), "Claude is updated as usual"
-    first, second = home / ".codex/skills", [s for s in ids if installer.placement(s)]
-    assert second and sorted(os.listdir(first)) == sorted([ROUTER, *(s for s in ids if s not in second)])
-    assert "destination2" not in state(home, "codex")
-    assert run(source, "--codex-only", "--enable", second[0]) == 0, "a skill asked for by name goes to the first root"
-    assert name_of(first / second[0]) == second[0] and not hidden_from_codex(first / second[0])
-    (source.parent / installer.INDEX).write_text(json.dumps(dict(build_index(source), subsets={"bio": ids})))
-    assert run(source, "--codex-only", "--subset", "bio") == 0
-    assert sorted(os.listdir(first)) == sorted([ROUTER, *ids]), "so does every skill of a topic asked for"
-    assert installer.fingerprint(shared) == outside
-    monkeypatch.setenv("SKILLS_CODEX_DEST2", str(home / ".agents/skills"))
+    outside, there = installer.fingerprint(shared), shared / installer.AGENTS_FOLDER
+    with pytest.raises(installer.PersonNeeded, match="Refusing symlink directory or ancestor") as held:
+        run(source)
+    fix = f"with a folder of its own, or set SKILLS_CODEX_DEST={installer.display(there.resolve())} to write there, or"
+    assert "Codex is left as it is" in str(held.value) and fix in str(held.value)
+    assert installer.fingerprint(shared) == outside and not (home / ".codex").exists()
+    assert not (state_dir(home) / "codex.json").exists()
+    assert all(hidden_from_claude(home / ".claude/skills" / s) for s in ("alpha", "beta")), "Claude is updated"
+    monkeypatch.setenv("SKILLS_CODEX_DEST", str(home / CODEX))  # the link itself, spelled out
     with pytest.raises(installer.InstallError, match="symlink"):
         run(source, "--codex-only")
-
-
-def test_a_second_root_linked_into_codexs_first_names_the_fix_that_works(sandbox, tmp_path, capsys):
-    """~/.agents/skills linked to ~/.codex/skills: Codex reads one folder twice and finds only the copies
-    of the first root. SKILLS_CODEX_DEST2 cannot help there (both roots would overlap, or the variable
-    would name a link): the warning names the fix that does."""
-    home, source = sandbox
-    if not can_symlink(tmp_path):
-        pytest.skip("symlinks unavailable")
-    (home / ".codex/skills").mkdir(parents=True)
-    (home / ".agents").mkdir()
-    # A relative link, as `ln -s ../.codex/skills` makes, in this host's separator: Windows does not
-    # resolve a link whose stored target holds forward slashes.
-    (home / ".agents/skills").symlink_to(Path("..", ".codex", "skills"), target_is_directory=True)
-    capsys.readouterr()
-    assert run(source, "--codex-only") == 0
-    err = capsys.readouterr().err
-    assert "replace the link with a folder of its own: Codex finds only the copies in" in err, err
-    assert "SKILLS_CODEX_DEST2" not in err
+    monkeypatch.setenv("SKILLS_CODEX_DEST", str(there))
+    assert run(source) == 0 and sorted(os.listdir(there)) == ["alpha", ROUTER, "beta"]
+    monkeypatch.delenv("SKILLS_CODEX_DEST")
+    skill(source, "alpha", body="changed upstream")
+    assert run(source) == 0 and "changed upstream" in (there / "alpha/SKILL.md").read_text(), "the state keeps it"
+    assert sorted(os.listdir(shared)) == [installer.AGENTS_FOLDER, "mine"]
 
 
 @pytest.mark.parametrize("recorded", [False, True])
-def test_a_second_root_linked_into_claudes_names_the_fix_that_works(sandbox, tmp_path, monkeypatch, capsys, recorded):
-    """Without Claude copies there Codex is not held, but no root of its may lie in Claude's folder,
-    the default one or a recorded one."""
+def test_a_link_into_claudes_folder_names_only_the_fix_that_works(sandbox, tmp_path, monkeypatch, recorded):
+    """Also while Claude has no copy of this installer's: Codex's folder may not lie in Claude's, the
+    default one or a recorded one, so naming it in SKILLS_CODEX_DEST would be refused."""
     home, source = sandbox
     if not can_symlink(tmp_path):
         pytest.skip("symlinks unavailable")
@@ -422,13 +410,14 @@ def test_a_second_root_linked_into_claudes_names_the_fix_that_works(sandbox, tmp
         monkeypatch.setenv("SKILLS_CLAUDE_DEST", str(claude))
         assert run(source, "--claude-only", "--selection", "", "--manual", "") == 0
         monkeypatch.delenv("SKILLS_CLAUDE_DEST")
-    claude.mkdir(parents=True, exist_ok=True)
+    skill(claude, "mine", body="the user's own Claude skill")
     (home / ".agents").mkdir()
     (home / ".agents/skills").symlink_to(claude, target_is_directory=True)
-    capsys.readouterr()
-    assert run(source, "--codex-only") == 0
-    err = capsys.readouterr().err
-    assert "replace the link with a folder of its own" in err and "SKILLS_CODEX_DEST2" not in err, err
+    with pytest.raises(installer.PersonNeeded, match="Replace the link with a folder of its own, or stop") as held:
+        run(source, "--codex-only")
+    assert "SKILLS_CODEX_DEST" not in str(held.value) and os.listdir(claude) == ["mine"]
+    assert run(source, *NO_CODEX) == 0 and run(source, "--codex-only") == 0, "the other way out"
+    assert os.listdir(claude) == ["mine"]
 
 
 def test_a_link_to_itself_blocks_no_update(sandbox, tmp_path):
@@ -454,9 +443,7 @@ def link_agents_into(home, link: str, target: Path):
 
 
 @pytest.mark.parametrize("link", [".agents/skills", ".agents"])
-def test_a_second_codex_root_linked_into_claudes_holds_back_codex_and_hidden_claude_copies(
-    sandbox, tmp_path, capsys, link
-):
+def test_an_agents_folder_linked_into_claudes_holds_back_codex_and_hidden_claude_copies(sandbox, tmp_path, link):
     """Codex reads ~/.agents/skills, so through a link into Claude's skills it would list every Claude
     copy, hidden ones included (it ignores disable-model-invocation), and find most names twice ($ID
     would load neither). Neither client fills that folder then: Codex installs nothing, Claude no
@@ -467,7 +454,6 @@ def test_a_second_codex_root_linked_into_claudes_holds_back_codex_and_hidden_cla
     claude = home / ".claude/skills"
     skill(claude, "mine", body="the user's own Claude skill")
     link_agents_into(home, link, claude)
-    capsys.readouterr()
     with pytest.raises(installer.PersonNeeded, match=INTO_CLAUDE) as held:
         run(source)
     assert "Replace the link with a folder" in str(held.value) and " ".join(NO_CODEX[:2]) in str(held.value)
@@ -475,7 +461,7 @@ def test_a_second_codex_root_linked_into_claudes_holds_back_codex_and_hidden_cla
         held.value
     )
     assert sorted(os.listdir(claude)) == ["mine"] and not (home / ".codex/skills").exists()
-    assert "SKILLS_CODEX_DEST2" not in capsys.readouterr().err, "no advice that would not help here"
+    assert "SKILLS_CODEX_DEST" not in str(held.value), "no advice that would not help here"
     for args in ([], ["--claude-only"]):  # --codex-only alone is fine while Claude has no copy there
         before = installer.fingerprint(home)
         with pytest.raises(installer.PersonNeeded, match=INTO_CLAUDE):
@@ -498,10 +484,12 @@ def test_a_second_codex_root_linked_into_claudes_holds_back_codex_and_hidden_cla
         (".agents/skills/shared", False),
         (".codex/skills/shared", False),
         (".agents/skills", False),
+        (".codex/skills", False),
+        (".codex", True),
         (".agents/skills/shared", True),
         (".codex/skills/shared", True),
     ],
-    ids=["in-agents", "in-codex", "root", "above-in-agents", "above-in-codex"],
+    ids=["in-agents", "in-codex", "agents", "codex", "codex-home", "above-in-agents", "above-in-codex"],
 )
 def test_a_folder_codex_reads_that_leads_into_claudes_gets_no_hidden_claude_copy(sandbox, tmp_path, where, above):
     """Codex follows links in the folders it reads. Through one onto Claude's skills folder or above it
@@ -581,29 +569,13 @@ def test_replacing_the_link_with_a_folder_lets_codex_install(sandbox, tmp_path):
     assert run(source) == 0
     assert all(hidden_from_codex(codex_copy(home, s)) for s in ("alpha", "beta"))
     assert all(hidden_from_claude(home / ".claude/skills" / s) for s in ("alpha", "beta"))
-    assert {installer.placement(s) for s in state(home, "codex")["managed"] if s != ROUTER} == {0, 1}
+    assert not (home / ".codex").exists()
 
 
-def test_codex_alone_installs_while_claude_has_no_copy_of_this_installer_there(sandbox, tmp_path):
-    """--codex-only while Claude's folder, which the link leads into, holds only the user's own skills:
-    Codex sees them as other tools' skills, and nothing of this installer's is listed twice."""
-    home, source = sandbox
-    if not can_symlink(tmp_path):
-        pytest.skip("symlinks unavailable")
-    claude = home / ".claude/skills"
-    skill(claude, "mine", body="the user's own Claude skill")
-    link_agents_into(home, ".agents/skills", claude)
-    assert run(source, "--codex-only") == 0
-    assert sorted(os.listdir(home / ".codex/skills")) == sorted(
-        [ROUTER, *(s for s in ("alpha", "beta") if not installer.placement(s))]
-    )
-    assert sorted(os.listdir(claude)) == ["mine"]
-
-
-def test_only_claudes_own_root_counts_for_the_link(sandbox, tmp_path, monkeypatch):
-    """Claude installed at a custom root, which the state saves: ~/.agents/skills leading into
-    ~/.claude/skills (only the user's own skill there) holds nothing back, while a link into the
-    saved root holds Codex back even when Claude is not part of the run."""
+def test_only_claudes_own_folder_holds_back_its_hidden_copies(sandbox, tmp_path, monkeypatch):
+    """Claude installed in a custom folder, which the state saves: ~/.agents/skills leading into
+    ~/.claude/skills (only the user's own skill there) holds back Codex alone, while a link into the
+    saved folder holds back both."""
     home, source = sandbox
     if not can_symlink(tmp_path):
         pytest.skip("symlinks unavailable")
@@ -613,64 +585,76 @@ def test_only_claudes_own_root_counts_for_the_link(sandbox, tmp_path, monkeypatc
     monkeypatch.delenv("SKILLS_CLAUDE_DEST")
     skill(home / ".claude/skills", "mine")
     link_agents_into(home, ".agents/skills", home / ".claude/skills")
-    assert run(source) == 0 and hidden_from_codex(codex_copy(home, "alpha"))
+    skill(source, "alpha", body="changed upstream")
+    with pytest.raises(installer.PersonNeeded, match="Refusing symlink") as held:
+        run(source)
+    assert INTO_CLAUDE not in str(held.value) and "changed upstream" in (custom / "alpha/SKILL.md").read_text()
     (home / ".agents/skills").unlink()
     link_agents_into(home, ".agents/skills", custom)
-    before = installer.fingerprint(home / ".codex")
+    before = installer.fingerprint(home)
     for args in ([], ["--codex-only"], ["--codex-only", "--enable", "alpha"]):
         with pytest.raises(installer.PersonNeeded, match=INTO_CLAUDE):
             run(source, *args)
-    assert installer.fingerprint(home / ".codex") == before
+    assert installer.fingerprint(home) == before
 
 
-def test_copies_in_a_second_root_that_became_a_link_stay_owned(sandbox, tmp_path, monkeypatch, capsys):
+def test_copies_in_a_folder_that_became_a_link_stay_owned(sandbox, tmp_path, monkeypatch, capsys):
     home, source = sandbox
     if not can_symlink(tmp_path):
         pytest.skip("symlinks unavailable")
-    for i in range(6):
-        skill(source, f"extra-{i}")
     run(source)
     agents, shared = home / ".agents/skills", home / "shared-skills"
-    second = agents / installer.AGENTS_FOLDER
-    placed = sorted(os.listdir(second))
-    assert placed and set(placed) <= set(state(home, "codex")["managed"])
     agents.rename(shared)  # shared with other tools from now on
     agents.symlink_to(shared, target_is_directory=True)
     before, copies = state(home, "codex"), installer.fingerprint(shared)
-    capsys.readouterr()
-    assert run(source) == 0
-    there = installer.display(installer.native((shared / installer.AGENTS_FOLDER).resolve()))  # no \\?\ shown
-    fix = f"(set SKILLS_CODEX_DEST2={there} to write them"
-    assert f"Codex's copies there are left as they are {fix}" in capsys.readouterr().err
-    assert state(home, "codex") == before, "still owned, not forgotten"
-    assert installer.fingerprint(shared) == copies
-    assert run(source, "--codex-only", "--enable", "alpha") == 0, "a visibility change still works"
-    assert state(home, "codex")["managed"].keys() == before["managed"].keys()
-    skill(source, placed[0], body="changed upstream")
+    skill(source, "alpha", body="changed upstream")
+    for args in ([], NO_CODEX):
+        with pytest.raises(installer.PersonNeeded, match="Codex is left as it is") as held:
+            run(source, *args)
+        assert "stop installing" not in str(held.value), "its copies are not removed through the link either"
+    assert run(source, *NO_CODEX, "--dry-run") == 0 and "Codex is left as it is" in capsys.readouterr().err
+    assert state(home, "codex") == before and installer.fingerprint(shared) == copies
     target = shared / installer.AGENTS_FOLDER
-    monkeypatch.setenv("SKILLS_CODEX_DEST2", str(target))  # the README's way to update them again
+    monkeypatch.setenv("SKILLS_CODEX_DEST", str(target))  # the message's way to update them again
     assert run(source, "--codex-only") == 0
-    assert "changed upstream" in (target / placed[0] / "SKILL.md").read_text() and hidden_from_codex(target / placed[0])
+    assert "changed upstream" in (target / "alpha/SKILL.md").read_text() and hidden_from_codex(target / "alpha")
     value = state(home, "codex")
-    assert value["destination2"] == str(installer.native(target)) and set(placed) <= set(value["managed"])
+    assert value["destination"] == str(installer.native(target.resolve()))
+    assert set(value["managed"]) == set(before["managed"])
+    monkeypatch.delenv("SKILLS_CODEX_DEST")
+    assert run(source, *NO_CODEX) == 0 and not os.listdir(target), "from then on they can be uninstalled"
 
 
-@pytest.mark.parametrize("where", [".agents/skills", SECOND])
-def test_a_visible_copy_another_tool_left_in_the_shared_root_is_never_claimed(sandbox, capsys, where):
-    """Another tool's copy of a library tree in ~/.agents/skills (or, oddly, in this installer's own
-    folder there) is never claimed or rewritten: Codex reads it already, so none of ours joins it."""
+def test_copies_merged_into_claudes_folder_name_only_the_fix_that_works(sandbox, tmp_path):
+    home, source = sandbox
+    if not can_symlink(tmp_path):
+        pytest.skip("symlinks unavailable")
+    run(source)
+    (home / CODEX).rename(home / ".claude/skills" / installer.AGENTS_FOLDER)
+    (home / ".agents/skills").rmdir()
+    link_agents_into(home, ".agents/skills", home / ".claude/skills")
+    before = installer.fingerprint(home)
+    for args in (["--codex-only"], NO_CODEX):
+        with pytest.raises(installer.PersonNeeded, match=INTO_CLAUDE) as held:
+            run(source, *args)
+        assert str(held.value).endswith("Replace the link with a folder of its own")
+    assert installer.fingerprint(home) == before
+
+
+@pytest.mark.parametrize("where", [".agents/skills", ".codex/skills"])
+def test_a_visible_copy_another_tool_left_where_codex_reads_is_never_claimed(sandbox, capsys, where):
+    """Another tool's copy of a library tree is never claimed or rewritten: Codex reads it already,
+    so none of ours joins it."""
     home, source = sandbox
     theirs = home / where / "beta"
-    assert installer.placement("beta"), "beta belongs in the second root"
     shutil.copytree(source / "beta", theirs)  # identical to beta's visible Codex copy
     raw = installer.fingerprint(theirs)
     assert installer.DirLibrary(source).derived("codex", "beta", "auto")[1] == {}, "nothing tells it apart"
     capsys.readouterr()
     assert run(source, "--codex-only", "--manual", "", "--selection", "@library,beta") == 0
     assert "beta" not in state(home, "codex")["managed"] and installer.fingerprint(theirs) == raw
-    assert any(item["entry"] == "beta" and item.get("root") == 1 for item in plan(capsys)["clients"][0]["preserved"])
-    expected = "preserved destination differs" if where == SECOND else "Frontmatter name conflict"
-    with pytest.raises(installer.InstallError, match=expected):
+    assert any(item["entry"] == "beta" for item in plan(capsys)["clients"][0]["preserved"])
+    with pytest.raises(installer.InstallError, match="Frontmatter name conflict"):
         run(source, "--codex-only", "--selection", "@library", "--manual", "beta")
     assert installer.fingerprint(theirs) == raw, "never rewritten as a hidden copy"
 
@@ -703,30 +687,48 @@ def test_a_visible_codex_copy_gives_a_nested_skill_the_policy_in_its_own_file(sa
     )
 
 
-def test_a_foreign_codex_skill_keeps_its_name(sandbox, capsys):
+@pytest.mark.parametrize("where", [".agents/skills", ".codex/skills"])
+def test_a_foreign_codex_skill_keeps_its_name(sandbox, capsys, where):
     home, source = sandbox
-    skill(home / ".agents/skills", "mine", name="alpha", body="the user's own")
+    run(source, "--codex-only")
+    theirs = skill(home / where, "mine", name="alpha", body="the user's own")
+    before = installer.fingerprint(home / where / "mine")
     capsys.readouterr()
     run(source, "--codex-only")
     codex = plan(capsys)["clients"][0]
     assert not codex_copy(home, "alpha").exists(), "two skills named alpha would make $alpha inject neither"
     assert any(item["entry"] == "alpha" and "is taken by" in item["reason"] for item in codex["preserved"])
-    assert (home / ".agents/skills/mine/SKILL.md").read_text().endswith("the user's own\n")
+    assert installer.fingerprint(theirs) == before
     with pytest.raises(installer.InstallError, match="Frontmatter name conflict"):
         run(source, "--codex-only", "--enable", "alpha")
 
 
-def test_skills_in_agents_count_as_other_tools_when_codex_writes_elsewhere(sandbox, monkeypatch, capsys):
-    """Codex reads ~/.agents/skills whether or not it is a root of this install, also when this
-    run installs Claude first."""
+@pytest.mark.parametrize("where", [".agents/skills", ".codex/skills"])
+def test_a_foreign_codex_skill_without_a_name_keeps_its_folders(sandbox, where):
+    """Codex names such a skill after its folder."""
     home, source = sandbox
-    monkeypatch.setenv("SKILLS_CODEX_DEST2", str(home / "second"))
+    theirs = home / where / "alpha/SKILL.md"
+    theirs.parent.mkdir(parents=True)
+    theirs.write_text("---\ndescription: the user's own\n---\n")
+    assert run(source) == 0
+    assert "alpha" not in state(home, "codex")["managed"] and not codex_copy(home, "alpha").exists()
+    assert codex_copy(home, "beta").is_dir() and "own" in theirs.read_text()
+
+
+def test_skills_codex_reads_count_when_its_copies_go_elsewhere(sandbox, monkeypatch, capsys):
+    """Codex reads ~/.agents/skills and $CODEX_HOME/skills wherever this install writes, also when
+    this run installs Claude first."""
+    home, source = sandbox
+    monkeypatch.setenv("SKILLS_CODEX_DEST", str(home / "elsewhere"))
+    monkeypatch.setenv("CODEX_HOME", str(home / "codex-home"))
     skill(home / ".agents/skills", "mine", name="alpha", body="the user's own")
+    skill(home / "codex-home/skills", "mine-too", name="beta", body="the user's own")
     capsys.readouterr()
     assert run(source) == 0
     codex = next(client for client in plan(capsys)["clients"] if client["client"] == "codex")
-    assert any(item["entry"] == "alpha" and "is taken by" in item["reason"] for item in codex["preserved"])
-    assert "alpha" not in state(home, "codex")["managed"] and hidden_from_claude(home / ".claude/skills/alpha")
+    taken = {item["entry"] for item in codex["preserved"] if "is taken by" in item["reason"]}
+    assert taken == {"alpha", "beta"} and set(state(home, "codex")["managed"]) == {ROUTER}
+    assert hidden_from_claude(home / ".claude/skills/alpha")
 
 
 def test_a_bundled_codex_skill_name_is_never_installed_for_codex(sandbox):
@@ -762,13 +764,12 @@ def test_a_claude_copy_named_like_a_claude_code_command_is_named_after_its_id(sa
     assert run(source) == 0 and capsys.readouterr().out == "Already current; selection preserved.\n"
 
 
-def test_a_codex_root_that_would_overflow_is_refused_before_writing(sandbox, monkeypatch, capsys):
+def test_a_codex_folder_that_would_overflow_is_refused_before_writing(sandbox, monkeypatch, capsys):
     home, source = sandbox
-    first = [s for s in ("alpha", "beta") if not installer.placement(s)]
-    monkeypatch.setattr(installer, "ROOT_CAP", 1 + len(first))  # the router and the library fit, one more does not
-    skill(home / ".codex/skills", "foreign")
+    monkeypatch.setattr(installer, "ROOT_CAP", 5)  # two folders on the way and three skills fit, one more does not
+    skill(home / ".agents/skills", "foreign")
     before = installer.fingerprint(home)
-    with pytest.raises(installer.PersonNeeded, match=rf"Refusing to fill .*\.codex.skills with {2 + len(first)} skill"):
+    with pytest.raises(installer.PersonNeeded, match="Refusing to fill .* with 3 skill folders and 3 other"):
         run(source, "--codex-only")
     assert installer.fingerprint(home) == before
     assert run(source, "--codex-only", "--dry-run") == 0
@@ -776,15 +777,14 @@ def test_a_codex_root_that_would_overflow_is_refused_before_writing(sandbox, mon
     assert run(source, "--codex-only", "--manual", "") == 0, "fewer skills fit"
 
 
-def test_an_overflowing_codex_root_holds_back_codex_alone(sandbox, monkeypatch):
+def test_an_overflowing_codex_folder_holds_back_codex_alone(sandbox, monkeypatch):
     home, source = sandbox
-    first = [s for s in ("alpha", "beta") if not installer.placement(s)]
-    monkeypatch.setattr(installer, "ROOT_CAP", 1 + len(first))
-    skill(home / ".codex/skills", "foreign")  # say, many skills another tool put there
-    codex = installer.fingerprint(home / ".codex/skills")
+    monkeypatch.setattr(installer, "ROOT_CAP", 5)
+    skill(home / ".agents/skills", "foreign")  # say, many skills another tool put there
+    codex = installer.fingerprint(home / ".agents")
     with pytest.raises(installer.PersonNeeded, match=r"Refusing to fill .*\(--codex-only --manual\)"):
         run(source)
-    assert installer.fingerprint(home / ".codex/skills") == codex and not (state_dir(home) / "codex.json").exists()
+    assert installer.fingerprint(home / ".agents") == codex and not (state_dir(home) / "codex.json").exists()
     assert all(hidden_from_claude(home / ".claude/skills" / s) for s in ("alpha", "beta")), "Claude still updates"
 
 
@@ -817,16 +817,15 @@ def test_a_name_conflict_holds_back_codex_alone(sandbox):
     assert "changed upstream" in (home / ".claude/skills/beta/SKILL.md").read_text(), "Claude still updates"
 
 
-def test_the_shared_second_codex_root_is_capped_too(sandbox, monkeypatch):
+def test_folders_codex_walks_first_count_toward_the_cap(sandbox, monkeypatch):
     """Codex walks ~/.agents/skills breadth first: the folder itself, its folders (other tools' skills
     and this installer's), then theirs, where the copies are. Every folder it reaches first counts."""
     home, source = sandbox
-    second = [s for s in ("alpha", "beta") if installer.placement(s)]
-    monkeypatch.setattr(installer, "ROOT_CAP", 4 + len(second))  # one foreign skill fits, two do not
+    monkeypatch.setattr(installer, "ROOT_CAP", 7)  # one foreign skill fits, two do not
     for name in ("foreign-one", "foreign-two"):  # other tools' skills in ~/.agents/skills
         (skill(home / ".agents/skills", name) / "references").mkdir()
     before = installer.fingerprint(home)
-    message = rf"Refusing to fill .*{installer.AGENTS_FOLDER} with {len(second)} skill folders and 6 other folders"
+    message = rf"Refusing to fill .*{installer.AGENTS_FOLDER} with 3 skill folders and 6 other folders"
     with pytest.raises(installer.PersonNeeded, match=message):
         run(source, "--codex-only")
     assert installer.fingerprint(home) == before
@@ -835,27 +834,26 @@ def test_the_shared_second_codex_root_is_capped_too(sandbox, monkeypatch):
 
 
 def test_the_cap_counts_other_tools_folders_through_a_linked_agents_folder(sandbox, tmp_path, monkeypatch):
-    """With ~/.agents/skills a link and SKILLS_CODEX_DEST2 set inside its target, as the warning says,
+    """With ~/.agents/skills a link and SKILLS_CODEX_DEST set inside its target, as the message says,
     Codex still walks ~/.agents/skills first, so its folders count as they do in a real folder."""
     home, source = sandbox
     if not can_symlink(tmp_path):
         pytest.skip("symlinks unavailable")
-    second = [s for s in ("alpha", "beta") if installer.placement(s)]
-    monkeypatch.setattr(installer, "ROOT_CAP", 4 + len(second))
+    monkeypatch.setattr(installer, "ROOT_CAP", 7)
     shared = home / "shared-skills"
     for name in ("foreign-one", "foreign-two"):
         (skill(shared, name) / "references").mkdir()
     (home / ".agents").mkdir()
     (home / ".agents/skills").symlink_to(shared, target_is_directory=True)
-    monkeypatch.setenv("SKILLS_CODEX_DEST2", str(shared / installer.AGENTS_FOLDER))
+    monkeypatch.setenv("SKILLS_CODEX_DEST", str(shared / installer.AGENTS_FOLDER))
     before = installer.fingerprint(home)
-    message = rf"Refusing to fill .*{installer.AGENTS_FOLDER} with {len(second)} skill folders and 6 other folders"
+    message = rf"Refusing to fill .*{installer.AGENTS_FOLDER} with 3 skill folders and 6 other folders"
     with pytest.raises(installer.PersonNeeded, match=message):
         run(source, "--codex-only")
     assert installer.fingerprint(home) == before
     shutil.rmtree(shared / "foreign-two")
     assert run(source, "--codex-only") == 0
-    assert run(source, "--codex-only") == 0, "the second root itself, reached through the link, is no other folder"
+    assert run(source, "--codex-only") == 0, "its own folder, reached through the link, is no other folder"
 
 
 # --- Updates and recovery
@@ -941,42 +939,25 @@ installer.main(sys.argv[2:])
 """
 
 
-def test_a_codex_transaction_beside_a_frozen_second_root_restores_and_recovers(sandbox, tmp_path, capsys):
-    """Once ~/.agents/skills became a link, a Codex journal names one root while its new state keeps
-    the frozen second one: --restore and the next run's recovery must still accept it."""
+def test_a_codex_update_killed_halfway_is_recovered_and_finished(sandbox, capsys):
     home, source = sandbox
-    if not can_symlink(tmp_path):
-        pytest.skip("symlinks unavailable")
-    for i in range(6):
-        skill(source, f"extra-{i}")
-    run(source)
-    second, shared = home / ".agents/skills", home / "shared-skills"
-    second.rename(shared)
-    second.symlink_to(shared, target_is_directory=True)
-    managed = state(home, "codex")["managed"]
-    first = next(s for s in sorted(managed) if s != ROUTER and not managed[s].get("root"))
-    copy = home / ".codex/skills" / first
-    skill(source, first, body="changed upstream")
-    assert run(source, "--codex-only") == 0 and "changed upstream" in (copy / "SKILL.md").read_text()
-    backup = sorted((state_dir(home) / "backups").iterdir())[-1]
-    (item,) = json.loads((backup / "restore.json").read_text())["clients"]
-    assert "destination2" not in item and "destination2" in item["new_state"], "the shape this test is about"
-    assert installer.main(["--restore", str(backup)]) == 0
-    assert "changed upstream" not in (copy / "SKILL.md").read_text()
+    run(source, "--codex-only")
+    for skill_id in ("alpha", "beta"):
+        skill(source, skill_id, body="changed upstream")
     command = [sys.executable, "-B", "-c", KILLED_INSIDE_APPLY, str(ROOT), "--source", str(source), "--codex-only"]
     assert subprocess.run(command, capture_output=True).returncode == 137
     capsys.readouterr()
-    assert run(source) == 0
+    assert run(source, "--codex-only") == 0
     assert "Recovered an interrupted update" in capsys.readouterr().out
-    assert "changed upstream" in (copy / "SKILL.md").read_text() and hidden_from_codex(copy)
-    assert set(state(home, "codex")["managed"]) == set(managed), "the frozen copies are still owned"
+    assert sorted(os.listdir(home / CODEX)) == ["alpha", ROUTER, "beta"]
+    assert all("changed upstream" in (codex_copy(home, s) / "SKILL.md").read_text() for s in ("alpha", "beta"))
 
 
 def test_a_saved_destination_of_the_other_client_still_counts_when_overridden(sandbox, monkeypatch):
     home, source = sandbox
     run(source, "--claude-only")
     monkeypatch.setenv("SKILLS_CLAUDE_DEST", str(home / "elsewhere/skills"))
-    monkeypatch.setenv("SKILLS_CODEX_DEST2", str(home / ".claude/skills"))
+    monkeypatch.setenv("SKILLS_CODEX_DEST", str(home / ".claude/skills"))
     before = installer.fingerprint(home)
     with pytest.raises(installer.InstallError, match="destinations overlap"):
         run(source, "--codex-only")

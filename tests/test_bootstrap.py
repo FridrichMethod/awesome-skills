@@ -70,7 +70,7 @@ def check_contract(home, env, command, cwd=None):
     first = subprocess.run(command, env=env, capture_output=True, text=True, cwd=cwd)
     assert first.returncode == 0, first.stderr
     assert (home / ".claude/skills/alpha/SKILL.md").is_file()
-    assert (home / ".codex/skills" / installer.ROUTER / "SKILL.md").is_file()
+    assert (home / ".agents/skills" / installer.AGENTS_FOLDER / installer.ROUTER / "SKILL.md").is_file()
     again = subprocess.run(command, env=env, capture_output=True, text=True, cwd=cwd)
     assert again.returncode == 0, again.stderr
     assert again.stdout.strip() == ALREADY

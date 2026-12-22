@@ -95,18 +95,18 @@ def hidden_from_codex(path) -> bool:
 
 
 def codex_copy(home, skill_id):
-    """Where a new Codex copy lands: sha256(ID) mod 2 picks the first or the second root."""
-    second = f".agents/skills/{installer.AGENTS_FOLDER}"  # one folder below where other tools look
-    return home / (second if installer.placement(skill_id) else ".codex/skills") / skill_id
+    """Where a Codex copy lands: one folder below where other tools look ("" for that folder)."""
+    return home / ".agents/skills" / installer.AGENTS_FOLDER / skill_id
 
 
 def test_first_install_and_no_argument_updater(sandbox, capsys):
     home, source = sandbox
     run(source)
-    codex = home / ".codex/skills"
+    codex = codex_copy(home, "")
     claude = home / ".claude/skills"
     assert sorted(p.name for p in claude.iterdir()) == ["alpha", installer.ROUTER, "beta"]
-    assert all(codex_copy(home, s).is_dir() for s in ("alpha", "beta")) and (codex / installer.ROUTER).is_dir()
+    assert sorted(os.listdir(codex)) == ["alpha", installer.ROUTER, "beta"]
+    assert not (home / ".codex").exists(), "Codex's own home stays untouched"
     assert hidden_from_claude(claude / "alpha") and not hidden_from_claude(claude / installer.ROUTER)
     assert (
         hidden_from_codex(codex_copy(home, "beta")) and not (codex / installer.ROUTER / installer.POLICY_FILE).exists()
@@ -120,7 +120,7 @@ def test_first_install_and_no_argument_updater(sandbox, capsys):
     assert installer.fingerprint(home) == before
     assert snapshot(home) == times
     assert state(home)["selection"] == ["@library", "alpha"]
-    assert state(home)["manual"] == ["@all"] and state(home)["selection_version"] == 2
+    assert state(home)["manual"] == ["@all"] and state(home)["selection_version"] == 3
     assert state(home, "claude")["selection"] == ["@library"]
     assert state(home, "claude")["managed"]["beta"]["invocation"] == "manual"
     assert state(home, "claude")["managed"]["beta"]["origins"]
@@ -166,7 +166,7 @@ def test_a_path_the_output_encoding_lacks_does_not_fail_an_install(sandbox):
 def test_unselected_copies_are_never_adopted_or_removed(sandbox, capsys):
     # An unmanaged directory identical to a library skill is not ours to remove.
     home, source = sandbox
-    codex = home / ".codex/skills"
+    codex = codex_copy(home, "")
     shutil.copytree(source, codex)
     existing = {name: installer.fingerprint(codex / name) for name in ("alpha", "beta")}
     run(source, "--codex-only", "--manual", "")
@@ -206,11 +206,12 @@ def test_permission_change_prevents_adoption(sandbox):
     assert installer.fingerprint(target) == before and "alpha" not in state(home, "claude")["managed"]
 
 
-def test_symlinks_hidden_renamed_copies_and_agents_protected(sandbox, tmp_path):
+@pytest.mark.parametrize("where", [".codex/skills", f".agents/skills/{installer.AGENTS_FOLDER}"])
+def test_symlinks_hidden_renamed_copies_and_agents_protected(sandbox, tmp_path, where):
     home, source = sandbox
     if not can_symlink(tmp_path):
         pytest.skip("symlinks unavailable")
-    codex = home / ".codex/skills"
+    codex = home / where
     codex.mkdir(parents=True)
     (codex / "alpha").symlink_to(source / "alpha", target_is_directory=True)
     (codex / "first-party").symlink_to(source / "beta", target_is_directory=True)
@@ -220,17 +221,19 @@ def test_symlinks_hidden_renamed_copies_and_agents_protected(sandbox, tmp_path):
     (home / ".agents/config.json").write_text("user config")
     assert all(installer.protected(codex / name) for name in ["alpha", "first-party", ".system"])
     assert not installer.protected(codex / "different-directory")  # kept as unowned, not by name
-    agents = installer.fingerprint(home / ".agents")
+    agents = installer.fingerprint(home / ".agents/skills/agents-only")
     old = {p.name: installer.fingerprint(p) for p in codex.iterdir()}
     run(source, "--codex-only")
     assert all(installer.fingerprint(codex / k) == h for k, h in old.items())
-    assert installer.fingerprint(home / ".agents") == agents
+    assert installer.fingerprint(home / ".agents/skills/agents-only") == agents
+    assert (home / ".agents/config.json").read_text() == "user config"
+    assert "alpha" not in state(home)["managed"], "the user's link keeps the ID"
 
 
 def test_modified_managed_copy_survives_updates_and_deselection(sandbox):
     home, source = sandbox
     run(source, "--codex-only", "--enable", "alpha")
-    alpha = home / ".codex/skills/alpha"
+    alpha = codex_copy(home, "alpha")
     (alpha / "SKILL.md").write_text((alpha / "SKILL.md").read_text() + "user edit")
     before = installer.fingerprint(alpha)
     run(source)
@@ -269,38 +272,6 @@ def test_caches_in_a_copy_are_not_user_edits(sandbox):
     assert not alpha.exists() and beta.exists()
 
 
-@pytest.mark.parametrize("args", [(), ("--claude-only", "--manual", "")])
-def test_a_copy_recorded_with_its_sources_caches_is_still_owned(sandbox, args):
-    """Earlier installers also hashed the caches that a local source tree held."""
-    home, source = sandbox
-    (source / "alpha/__pycache__").mkdir()
-    (source / "alpha/__pycache__/helper.cpython-314.pyc").write_bytes(b"bytecode")
-    run(source)
-    alpha, path = home / ".claude/skills/alpha", state_dir(home) / "claude.json"
-    record = state(home, "claude")
-    record["managed"]["alpha"]["sha256"] = installer.digest(installer.tree(alpha, skip=()))
-    assert record != state(home, "claude")
-    path.write_text(json.dumps(record))
-    revise(source)
-    assert run(source, *args) == 0
-    assert not alpha.exists() if args else (alpha / "helper.txt").read_text() == "alpha revised\n"
-
-
-def test_a_backup_recorded_with_its_sources_caches_is_restored(sandbox, monkeypatch):
-    home, source = sandbox
-    (source / "alpha/__pycache__").mkdir()
-    (source / "alpha/__pycache__/helper.cpython-314.pyc").write_bytes(b"bytecode")
-    copies = (home / ".claude/skills/alpha", codex_copy(home, "alpha"))
-    with monkeypatch.context() as earlier:
-        earlier.setattr(installer.tree, "__defaults__", ((),))
-        run(source)
-        before = [installer.fingerprint(copy) for copy in copies]
-        revise(source)
-        run(source)
-    assert run(source, "--restore", str(backups(home)[-1])) == 0
-    assert [installer.digest(installer.tree(copy, skip=())) for copy in copies] == before
-
-
 def test_a_modified_copy_behind_the_library_is_named_on_every_update(sandbox, capsys):
     home, source = sandbox
     run(source)
@@ -324,7 +295,7 @@ def test_claude_existing_user_edit_does_not_block_codex_fix(sandbox):
     run(source)
     run(source)
     assert installer.fingerprint(target) == before
-    assert (home / ".codex/skills" / installer.ROUTER / "SKILL.md").exists()
+    assert (codex_copy(home, installer.ROUTER) / "SKILL.md").exists()
 
 
 def test_a_user_folder_in_another_case_blocks_no_update(sandbox, monkeypatch):
@@ -345,9 +316,9 @@ def test_a_user_folder_in_another_case_blocks_no_update(sandbox, monkeypatch):
 def test_client_selections_are_independent(sandbox):
     home, source = sandbox
     run(source)
-    codex_before = installer.fingerprint(home / ".codex")
+    codex_before = installer.fingerprint(home / ".agents")
     run(source, "--claude-only", "--selection", "beta")
-    assert installer.fingerprint(home / ".codex") == codex_before
+    assert installer.fingerprint(home / ".agents") == codex_before
     assert hidden_from_claude(home / ".claude/skills/alpha") and not hidden_from_claude(home / ".claude/skills/beta")
     assert not (home / ".claude/skills" / installer.ROUTER).exists()
     claude_before = installer.fingerprint(home / ".claude")
@@ -455,10 +426,10 @@ def test_deselect_and_restore(sandbox):
     run(source, "--codex-only", "--manual", "")
     run(source, "--codex-only", "--enable", "alpha")
     run(source, "--codex-only", "--disable", "alpha")
-    assert not (home / ".codex/skills/alpha").exists()
+    assert not codex_copy(home, "alpha").exists()
     recovery = backups(home)[-1]
     run(source, "--restore", str(recovery))
-    assert (home / ".codex/skills/alpha").exists()
+    assert codex_copy(home, "alpha").exists()
     assert "alpha" in state(home)["selection"]
 
 
@@ -468,14 +439,14 @@ def test_dry_run_zero_writes_and_no_mkdir(sandbox, args):
     before = installer.fingerprint(home)
     run(source, *args, "--dry-run")
     assert installer.fingerprint(home) == before
-    assert not (home / ".codex").exists()
+    assert not (home / ".agents").exists()
     assert not (home / ".cache").exists()
     assert not (home / ".local").exists()
 
 
 def test_dry_run_existing_install_and_restore_zero_writes(sandbox):
     home, source = sandbox
-    shutil.copytree(source, home / ".codex/skills")
+    shutil.copytree(source, codex_copy(home, ""))
     before = installer.fingerprint(home)
     run(source, "--codex-only", "--dry-run")
     assert installer.fingerprint(home) == before
@@ -489,7 +460,7 @@ def test_restore_refuses_later_user_modification(sandbox):
     home, source = sandbox
     run(source, "--codex-only", "--enable", "alpha")
     backup = backups(home)[-1]
-    (home / ".codex/skills/alpha/helper.txt").write_text("edit after installation")
+    (codex_copy(home, "alpha") / "helper.txt").write_text("edit after installation")
     before = installer.fingerprint(home)
     with pytest.raises(installer.InstallError, match="overwrite changes"):
         run(source, "--restore", str(backup))
@@ -524,10 +495,23 @@ def test_restore_refuses_a_damaged_saved_copy(sandbox, skill_id, damage):
     assert installer.fingerprint(home) == before
 
 
+def test_restore_refuses_a_destination_the_saved_state_does_not_name(sandbox):
+    home, source = sandbox
+    run(source, "--codex-only")
+    journal = backups(home)[-1] / "restore.json"
+    record = json.loads(journal.read_text())
+    record["clients"][0]["destination"] = str(installer.native(home / ".codex/skills"))
+    journal.write_text(json.dumps(record))
+    before = installer.fingerprint(home)
+    with pytest.raises(installer.InstallError, match="does not match the client manifest"):
+        run(source, "--restore", str(journal.parent))
+    assert installer.fingerprint(home) == before
+
+
 def test_local_router_points_at_running_helper_and_source(sandbox):
     home, source = sandbox
     run(source, "--codex-only")
-    body = (home / ".codex/skills" / installer.ROUTER / "SKILL.md").read_text()
+    body = (codex_copy(home, installer.ROUTER) / "SKILL.md").read_text()
     launcher = state_dir(home) / "bin/awesome-skills"
     assert f"{installer.launcher_call(installer.native(state_dir(home)))} search --client codex WORDS" in body
     text = launcher.read_text()
@@ -584,12 +568,12 @@ STORAGE = pytest.mark.parametrize("variable", ["SKILLS_DATA_DIR", "SKILLS_STATE_
 @STORAGE
 def test_reject_symlink_destination_and_discovered_storage(sandbox, monkeypatch, tmp_path, variable):
     home, source = sandbox
-    (home / ".codex").mkdir()
+    (home / ".claude").mkdir()
     if can_symlink(tmp_path):
-        (home / ".codex/skills").symlink_to(source, target_is_directory=True)
+        (home / ".claude/skills").symlink_to(source, target_is_directory=True)
         with pytest.raises(installer.InstallError, match="symlink"):
-            run(source, "--codex-only")
-        (home / ".codex/skills").unlink()
+            run(source, "--claude-only")
+        (home / ".claude/skills").unlink()
     monkeypatch.setenv(variable, str(home / ".codex/skills/cache"))
     with pytest.raises(installer.InstallError, match="disjoint"):
         run(source, "--codex-only")
@@ -625,18 +609,18 @@ def test_selection_changes_require_explicit_client(sandbox):
 def test_modified_managed_copy_not_pruned_using_historical_dedup_hash(sandbox):
     home, source = sandbox
     run(source, "--codex-only", "--enable", "alpha")
-    codex = home / ".codex/skills"
-    (codex / "alpha/helper.txt").write_text("user edit")
-    shutil.copytree(source / "alpha", codex / "user-alpha")
-    before = installer.fingerprint(codex / "alpha")
+    alpha, external = codex_copy(home, "alpha"), home / ".codex/skills/user-alpha"
+    (alpha / "helper.txt").write_text("user edit")
+    shutil.copytree(source / "alpha", external)
+    before = installer.fingerprint(alpha)
     run(source, "--codex-only")
-    assert installer.fingerprint(codex / "alpha") == before
-    assert (codex / "user-alpha").exists()
+    assert installer.fingerprint(alpha) == before
+    assert external.exists()
 
 
 def test_unmanaged_copy_with_identical_external_is_left_in_place(sandbox):
     home, source = sandbox
-    codex = home / ".codex/skills"
+    codex = codex_copy(home, "")
     shutil.copytree(source, codex)
     shutil.copytree(source / "alpha", codex / "user-alpha")
     run(source, "--codex-only", "--enable", "alpha")
@@ -646,11 +630,12 @@ def test_unmanaged_copy_with_identical_external_is_left_in_place(sandbox):
 
 def test_managed_copy_with_identical_external_is_removed(sandbox):
     home, source = sandbox
-    codex = home / ".codex/skills"
+    alpha, external = codex_copy(home, "alpha"), home / ".codex/skills/user-alpha"
     run(source, "--codex-only", "--enable", "alpha")
-    shutil.copytree(source / "alpha", codex / "user-alpha")
+    assert alpha.exists()
+    shutil.copytree(source / "alpha", external)
     run(source, "--codex-only")
-    assert not (codex / "alpha").exists() and (codex / "user-alpha").exists()
+    assert not alpha.exists() and external.exists()
     assert "alpha" not in state(home)["managed"]
 
 
@@ -660,7 +645,7 @@ def test_a_library_skill_named_like_the_router_never_replaces_it(sandbox, capsys
     run(source, "--codex-only", "--enable", "other-router")
     other = codex_copy(home, "other-router")
     assert installer.frontmatter_name((other / "SKILL.md").read_bytes(), "other") == "other-router"
-    router = home / ".codex/skills" / installer.ROUTER / "SKILL.md"
+    router = codex_copy(home, installer.ROUTER) / "SKILL.md"
     assert "search --client codex" in router.read_text()
     capsys.readouterr()
     run(source, "--claude-only")
@@ -680,7 +665,8 @@ def test_agents_name_conflict_is_read_only(sandbox):
 
 def test_overlapping_client_destinations_are_rejected(sandbox, monkeypatch):
     home, source = sandbox
-    monkeypatch.setenv("SKILLS_CLAUDE_DEST", str(home / ".codex/skills"))
+    monkeypatch.setenv("SKILLS_CLAUDE_DEST", str(home / "shared"))
+    monkeypatch.setenv("SKILLS_CODEX_DEST", str(home / "shared/skills"))
     before = installer.fingerprint(home)
     with pytest.raises(installer.InstallError, match="destinations overlap"):
         run(source)
@@ -689,7 +675,7 @@ def test_overlapping_client_destinations_are_rejected(sandbox, monkeypatch):
 
 def test_failed_preparation_skips_only_that_entry_and_exits_nonzero(sandbox, monkeypatch, capsys):
     home, source = sandbox
-    codex = home / ".codex/skills"
+    codex = codex_copy(home, "")
     shutil.copytree(source, codex)
     before = installer.fingerprint(codex)
     original = installer.write_tree
@@ -710,7 +696,7 @@ def test_failed_preparation_skips_only_that_entry_and_exits_nonzero(sandbox, mon
     ], "partial copy left"
     monkeypatch.setattr(installer, "write_tree", original)
     assert run(source) == 0
-    assert (codex / installer.ROUTER / "SKILL.md").is_file()
+    assert (codex_copy(home, installer.ROUTER) / "SKILL.md").is_file()
 
 
 def test_one_failing_skill_does_not_block_the_others(sandbox, monkeypatch, capsys):
@@ -729,7 +715,7 @@ def test_one_failing_skill_does_not_block_the_others(sandbox, monkeypatch, capsy
     claude = home / ".claude/skills"
     assert sorted(os.listdir(claude)) == [installer.ROUTER, "beta"]
     assert set(state(home, "claude")["managed"]) == {installer.ROUTER, "beta"}
-    assert (home / ".codex/skills" / installer.ROUTER).is_dir()
+    assert codex_copy(home, installer.ROUTER).is_dir()
     monkeypatch.setattr(installer.DirLibrary, "materialize", original)
     assert run(source) == 0
     assert sorted(os.listdir(claude)) == ["alpha", installer.ROUTER, "beta"]
@@ -774,7 +760,7 @@ def test_custom_destination_persists_for_no_argument_updater(sandbox, monkeypatc
     run(source)
     assert state(home)["destination"] == str(installer.native(dest))
     assert (dest / "alpha").exists()
-    assert not (home / ".codex/skills").exists()
+    assert not (home / ".codex").exists() and not (home / ".agents").exists()
 
 
 def test_reserved_router_directory_id_requires_explicit_choice(sandbox):
@@ -810,7 +796,7 @@ def test_restore_rejects_path_traversal_entry(sandbox):
     journal = json.loads(journal_path.read_text())
     journal["clients"][0]["actions"][0]["entry"] = "../user-config.txt"
     journal_path.write_text(json.dumps(journal))
-    unrelated = home / ".codex/user-config.txt"
+    unrelated = codex_copy(home, "").parent / "user-config.txt"
     unrelated.write_text("configuration")
     before = installer.fingerprint(home)
     with pytest.raises(installer.InstallError, match="Invalid managed entry"):
@@ -837,7 +823,7 @@ def test_empty_selection_persists(sandbox):
     run(source, "--codex-only", "--selection", "", "--manual", "")
     run(source)
     assert state(home)["selection"] == [] and state(home)["manual"] == []
-    assert list((home / ".codex/skills").iterdir()) == []
+    assert list(codex_copy(home, "").iterdir()) == []
 
 
 def test_source_using_router_directory_can_be_selected_without_generated_router(sandbox):
@@ -848,13 +834,13 @@ def test_source_using_router_directory_can_be_selected_without_generated_router(
         source / installer.ROUTER
     )
     run(source, "--codex-only", "--selection", installer.ROUTER)
-    copy = (home / ".codex/skills" / installer.ROUTER / "SKILL.md").read_bytes()
+    copy = (codex_copy(home, installer.ROUTER) / "SKILL.md").read_bytes()
     assert installer.frontmatter_name(copy, "copy") == installer.ROUTER, "renamed to its ID, not generated"
 
 
 def test_cross_filesystem_preflight_preserves_all_live_entries(sandbox, monkeypatch):
     home, source = sandbox
-    codex = home / ".codex/skills"
+    codex = codex_copy(home, "")
     shutil.copytree(source, codex)
     before = installer.fingerprint(codex)
     state_root = installer.native(state_dir(home))
@@ -880,14 +866,14 @@ def test_state_lock_prevents_concurrent_apply(sandbox):
     state_root = state_dir(home)
     with installer.state_lock(state_root), pytest.raises(installer.InstallError, match="Another"):
         run(source, "--codex-only")
-    assert not (home / ".codex").exists()
+    assert not (home / ".agents").exists()
 
 
 def test_installation_does_not_require_git(sandbox, monkeypatch):
     home, source = sandbox
     monkeypatch.setattr(installer, "find_git", lambda: None)
     run(source, "--codex-only")
-    assert (home / ".codex/skills" / installer.ROUTER).exists()
+    assert codex_copy(home, installer.ROUTER).exists()
 
 
 @STORAGE
@@ -949,12 +935,12 @@ def test_claude_modified_alias_conflict_does_not_abort_no_argument_updater(sandb
     (alpha / "helper.txt").write_text("user modified Claude skill")
     before = installer.fingerprint(alpha)
     run(source, "--codex-only")
-    codex_before = installer.fingerprint(home / ".codex")
+    codex_before = installer.fingerprint(home / ".agents")
     run(source)
     run(source)
     assert installer.fingerprint(alpha) == before
     assert (home / ".claude/skills/alias").exists()
-    assert installer.fingerprint(home / ".codex") == codex_before
+    assert installer.fingerprint(home / ".agents") == codex_before
 
 
 # Stands in for SIGKILL on every platform: the process ends inside apply, no finally runs.
@@ -1115,7 +1101,7 @@ def test_old_backups_are_pruned_to_the_newest_few(sandbox, monkeypatch):
     kept = backups(home)
     assert len(kept) == 2
     run(source, "--restore", str(kept[-1]))
-    assert (home / ".codex/skills/alpha").exists()
+    assert codex_copy(home, "alpha").exists()
 
 
 def test_an_old_backup_that_cannot_be_deleted_fails_nothing(sandbox, monkeypatch, capsys):
@@ -1206,8 +1192,7 @@ def test_explicit_selection_change_is_not_a_mass_removal(sandbox):
         skill(source, f"extra-{i:02d}")
     run(source)
     assert run(source, "--codex-only", "--manual", "") == 0, "an explicit empty manual set removes hidden copies"
-    assert sorted(os.listdir(home / ".codex/skills")) == [installer.ROUTER]
-    assert not os.listdir(home / ".agents/skills" / installer.AGENTS_FOLDER)
+    assert os.listdir(codex_copy(home, "")) == [installer.ROUTER]
     assert run(source, "--claude-only", "--selection", "alpha", "--manual", "") == 0
     assert sorted(os.listdir(home / ".claude/skills")) == ["alpha"]
 
@@ -1388,8 +1373,8 @@ def test_no_link_of_a_local_tree_reaches_codex(sandbox, tmp_path, capsys):
     err = capsys.readouterr().err
     assert all(f"codex:{s} (Cannot install {s} for Codex:" in err for s in linked), err
     assert "claude:" not in err
-    for root in (home / ".codex/skills", home / ".agents/skills"):
-        assert not set(linked) & set(os.listdir(root)) and not [p for p in root.rglob("*") if p.is_symlink()]
+    root = codex_copy(home, "")
+    assert not set(linked) & set(os.listdir(root)) and not [p for p in root.rglob("*") if p.is_symlink()]
     assert not set(linked) & set(state(home, "codex")["managed"])
     assert all(hidden_from_claude(home / ".claude/skills" / s) for s in linked), "Claude's copies are hidden"
     assert installer.is_link(home / ".claude/skills/peer-link/peer")

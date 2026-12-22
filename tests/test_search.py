@@ -52,7 +52,7 @@ def search(library, *args, env=None):
 def write_state(directory, client, root, managed, **fields):
     state = {
         "schema": installer.SCHEMA,
-        "selection_version": installer.SELECTION_VERSION,
+        "selection_version": installer.STATE_VERSION[client],
         "client": client,
         "destination": str(installer.native(root)),  # as the installer saves it
         "managed": managed,
@@ -178,24 +178,22 @@ def test_search_does_not_guess_a_copy_from_an_unsupported_state(library, tmp_pat
 
 
 def test_visible_marks_and_codex_paths_come_from_the_state(library, tmp_path):
-    state, first, second = tmp_path / "state", tmp_path / "codex", tmp_path / "agents"
+    state, root = tmp_path / "state", tmp_path / "agents"
     state.mkdir()
     both = {"alpha": {"invocation": "auto"}, "beta": {"invocation": "auto"}}
-    write_state(state, "claude", first, both)
-    split = {"alpha": {"root": 1, "invocation": "manual"}, "beta": {"invocation": "auto"}}
-    write_state(state, "codex", first, split, destination2=str(second))
-    skill(first, "alpha")
-    skill(second, "alpha")
-    skill(first, "beta")
+    write_state(state, "claude", root, both)
+    write_state(state, "codex", root, dict(both, alpha={"invocation": "manual"}))
+    skill(root, "alpha")
+    skill(root, "beta")
     claude = search(library, "skill", "--client", "claude", "--state", str(state)).stdout.splitlines()
     assert claude[1:] == ["alpha [visible] - Alpha skill.", "beta [visible] - Beta skill."]
     env = {**os.environ, "HOME": str(tmp_path / "empty-home")}
     lines = search(library, "skill", "--client", "codex", "--state", str(state), env=env).stdout.splitlines()
     assert lines[1:] == [
         "alpha - Alpha skill.",
-        f"  {second / 'alpha/SKILL.md'}",
+        f"  {root / 'alpha/SKILL.md'}",
         "beta [visible] - Beta skill.",
-        f"  {first / 'beta/SKILL.md'}",
+        f"  {root / 'beta/SKILL.md'}",
     ]
 
 
@@ -240,20 +238,20 @@ def test_a_printed_windows_path_drops_the_extended_length_prefix():
         assert search_skills.display(path) == installer.display(path) == shown + "\\pymol\\SKILL.md"
 
 
-def test_a_codex_path_comes_from_the_recorded_root_or_says_it_is_missing(library, tmp_path):
-    """A foreign folder of the same name in the other root is never the path the router reads, and
-    a skill with no Codex copy says so instead of naming a path."""
-    state, first, second = tmp_path / "state", tmp_path / "codex", tmp_path / "agents"
+def test_a_codex_path_comes_from_the_record_or_says_it_is_missing(library, tmp_path):
+    """Another tool's folder of the same name is never the path the router reads, and a skill with
+    no Codex copy says so instead of naming a path."""
+    state, root = tmp_path / "state", tmp_path / "agents"
     state.mkdir()
-    write_state(state, "codex", first, {"alpha": {"root": 1, "invocation": "manual"}}, destination2=str(second))
-    skill(first, "alpha", body="another tool's alpha")
-    skill(second, "alpha")
+    write_state(state, "codex", root, {"alpha": {"invocation": "manual"}})
+    skill(root, "alpha")
+    skill(root, "beta", body="another tool's beta")
     env = {**os.environ, "HOME": str(tmp_path / "empty-home")}
     env.pop("CODEX_HOME", None)
     lines = search(library, "skill", "--client", "codex", "--state", str(state), env=env).stdout.splitlines()
     assert lines[1:] == [
         "alpha - Alpha skill.",
-        f"  {second / 'alpha/SKILL.md'}",
+        f"  {root / 'alpha/SKILL.md'}",
         "beta - Beta skill.",
         "  (not installed for Codex)",
     ]
@@ -294,6 +292,7 @@ def test_the_launcher_carries_the_install_time_storage_and_dispatches_search(tmp
     assert subprocess.run(install, env=env, capture_output=True).returncode == 0
     launcher = home / ".local/share/awesome-skills/bin/awesome-skills"
     assert os.access(launcher, os.X_OK)
+    assert "SKILLS_CODEX_DEST" not in launcher.read_text(), "the state saves the destinations"
     bare = {"HOME": str(home), "PATH": os.environ["PATH"]}  # what a router's shell may have
     found = subprocess.run(
         [str(launcher), "search", "--client", "codex", "alpha"], env=bare, capture_output=True, text=True
@@ -309,27 +308,6 @@ def test_the_launcher_carries_the_install_time_storage_and_dispatches_search(tmp
     assert not marker.exists()
     assert json.loads((custom / "codex.json").read_text())["selection"] == ["@library", "beta"]
     assert not (home / ".local/share/awesome-skills/codex.json").exists(), "no second, divergent state"
-
-
-@POSIX
-def test_the_launcher_keeps_working_when_the_second_codex_root_becomes_a_link(tmp_path):
-    checkout = tmp_path / "repo"
-    for skill_id in ("alpha", "beta", *(f"extra-{i}" for i in range(6))):
-        skill(checkout / "skills", skill_id)
-    shutil.copytree(ROOT / "scripts", checkout / "scripts")
-    home, env = sandbox_env(tmp_path)
-    assert subprocess.run([sys.executable, "-B", str(checkout / "scripts/install_skills.py")], env=env).returncode == 0
-    launcher = home / ".local/share/awesome-skills/bin/awesome-skills"
-    assert "SKILLS_CODEX_DEST" not in launcher.read_text(), "the state saves the destinations"
-    second, shared = home / ".agents/skills", home / "shared-skills"
-    assert any(second.iterdir())
-    second.rename(shared)  # shared with other tools from now on
-    second.symlink_to(shared, target_is_directory=True)
-    bare = {"HOME": str(home), "PATH": os.environ["PATH"]}
-    for args in (["--codex-only", "--enable", "alpha", "--no-fetch"], []):  # what the routers and updates run
-        result = subprocess.run([str(launcher), *args], env=bare, capture_output=True, text=True)
-        assert result.returncode == 0, result.stderr
-        assert "Codex's copies there are left as they are" in result.stderr
 
 
 def router(client, data):

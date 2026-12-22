@@ -40,12 +40,12 @@ REPOSITORY = "https://github.com/FridrichMethod/awesome-skills"
 REPOSITORY_URL = REPOSITORY + ".git"
 SCHEMA = 1
 INDEX_SCHEMA = 2
-SELECTION_VERSION = 2
+STATE_VERSION = {"claude": 2, "codex": 3}  # the "selection_version" of a client's state file
 FORM = 3  # of copy_edits: raise it with any change there, so copies are derived again
-SHORTCUT = ("tree", "invocation", "name", "root", "form", "optional")  # an unchanged copy is not rehashed
+SHORTCUT = ("tree", "invocation", "name", "form", "optional")  # an unchanged copy is not rehashed
 ROOT_CAP = 1990  # Codex walks at most 2,000 directories per root, top level first
 # Codex walks ~/.agents/skills six levels deep; Gemini CLI reads only ~/.agents/skills/*/SKILL.md and lists
-# every skill there to its model, which no hiding key stops: Codex's second half goes one folder deeper.
+# every skill there to its model, which no hiding key stops: Codex's copies go one folder deeper.
 AGENTS_FOLDER = "awesome-skills"
 SUMMARY_ACTIONS = 100  # a larger plan prints one line per client
 LAUNCHER = "awesome-skills"
@@ -288,7 +288,7 @@ def digest(entries: dict) -> str:
     return h.hexdigest()
 
 
-def tree(path: Path, skip=LITTER) -> dict:
+def tree(path: Path) -> dict:
     entries = {}
 
     def visit(p: Path, rel: str):
@@ -297,7 +297,7 @@ def tree(path: Path, skip=LITTER) -> dict:
             entries[rel] = ("link", mode, os.readlink(p).encode())
         elif p.is_dir():
             entries[rel] = ("dir", mode, b"")
-            for child in sorted(c for c in p.iterdir() if c.name not in skip):
+            for child in sorted(c for c in p.iterdir() if c.name not in LITTER):
                 visit(child, f"{rel}/{child.name}" if rel else child.name)
         elif p.is_file():
             entries[rel] = ("file", mode, p.read_bytes())
@@ -2118,13 +2118,12 @@ def validate_state(value: dict, client: str):
         not isinstance(value, dict)
         or value.get("schema") != SCHEMA
         or value.get("client") != client
-        or value.get("selection_version") != SELECTION_VERSION
+        or value.get("selection_version") != STATE_VERSION[client]
     ):
         raise PersonNeeded(
             f"Unsupported {client} installation state. Use a clean installation with fresh state and skill directories."
         )
-    roots = [value.get("destination"), *([value["destination2"]] if "destination2" in value else [])]
-    if not all(isinstance(root, str) and Path(root).is_absolute() for root in roots):
+    if not isinstance(value.get("destination"), str) or not Path(value["destination"]).is_absolute():
         raise InstallError(f"Invalid state destination: {client}")
     for key in ("selection", "manual", "subset_ids"):
         ids = value.get(key, [] if key == "subset_ids" else None)
@@ -2135,7 +2134,7 @@ def validate_state(value: dict, client: str):
     optional_catalog(value.get("optional", {}), {})
     for entry, info in value["managed"].items():
         valid_entry(entry)
-        if not isinstance(info, dict) or info.get("sha256") is None or info.get("root", 0) not in range(len(roots)):
+        if not isinstance(info, dict) or info.get("sha256") is None:
             raise InstallError(f"Invalid ownership record: {client}:{entry}")
         if info.get("invocation") not in ("auto", "manual") or info.get("tree") is None:
             raise InstallError(f"Invalid ownership record: {client}:{entry}")
@@ -2253,11 +2252,6 @@ def desired_entries(client: str, visible: list, manual: list, library: Library, 
     return desired, conflict_groups(desired) if client == "claude" else {}, named
 
 
-def placement(skill_id: str) -> int:
-    """The Codex root of a new copy: sha256(ID) mod 2."""
-    return int.from_bytes(hashlib.sha256(skill_id.encode()).digest(), "big") % 2
-
-
 def may_hold(client: str, want: dict, library: Library, path: Path) -> bool:
     """Whether the directory could hold the client's copy, judged without the library's bytes: each
     file a copy keeps as it is has the library's blob, and nothing else is there. In a blobless clone
@@ -2296,7 +2290,7 @@ def matches(client: str, want: dict, library: Library, router: dict, path: Path)
 
 def adoptable(client: str, want: dict, library: Library, router: dict, path: Path, raw: bool) -> bool:
     """An unmanaged directory is claimed as an exact client copy in a form only this installer
-    writes (the router included), or if `raw` (named, not in ~/.agents) as an exact library tree,
+    writes (the router included), or if `raw` (the skill was named) as an exact library tree,
     then copied again."""
     skill_id = want["source_ids"][0]
     if skill_id == "@library":
@@ -2313,90 +2307,70 @@ def adoptable(client: str, want: dict, library: Library, router: dict, path: Pat
     return raw and library.adoptable(skill_id, path)
 
 
-def kept_entry(entry: str, reason: str = "protected, modified, or unproven ownership", **where) -> dict:
-    return {"entry": entry, "reason": reason, **where}
-
-
-def roots_of(item: dict) -> list[Path]:
-    """A client's skills roots in a plan or journal."""
-    return [Path(item[key]) for key in ("destination", "destination2") if item.get(key)]
+def kept_entry(entry: str, reason: str = "protected, modified, or unproven ownership") -> dict:
+    return {"entry": entry, "reason": reason}
 
 
 def target_of(item: dict, action: dict) -> Path:
-    return roots_of(item)[action.get("root", 0)] / action["entry"]
+    """Where an action of a plan or journal works."""
+    return Path(item["destination"]) / action["entry"]
 
 
-def slot(client: str, action: dict) -> str:
-    """The backup directory of an action's root."""
-    return client + ("2" if action.get("root") else "")
-
-
-def holds(path: Path, sha256: str | None) -> bool:
-    """Whether path is the recorded copy. Earlier installers also hashed the LITTER a local source held."""
-    current = fingerprint(path)
-    return current == sha256 or None not in (current, sha256) and digest(tree(path, skip=())) == sha256
-
-
-def plan_entries(client, roots, managed, desired, library, router, named) -> tuple[list, list, dict]:
+def plan_entries(client, root, managed, desired, library, router, named) -> tuple[list, list, dict]:
     actions, kept, new_managed = [], [], {}
-    for index, dest in enumerate(roots):
-        where = {"root": index} if index else {}
-        wanted = {e: w for e, w in desired.items() if w.get("root", 0) == index}
-        records = {e: r for e, r in managed.items() if r.get("root", 0) == index}
-        existing = {p.name for p in dest.iterdir()} if dest.exists() else set()
-        for entry in sorted(existing | set(wanted) | set(records)):
-            target, want, rec = dest / entry, wanted.get(entry), records.get(entry)
-            present = entry in existing or os.path.lexists(target)  # listed in another case: macOS, Windows
-            if want and rec and present and plain_dir(target) and all(rec.get(k) == want.get(k) for k in SHORTCUT):
-                # Unchanged since recorded: an existence check, no hashing.
-                new_managed[entry] = dict(want, sha256=rec["sha256"])
-                continue
-            if rec and entry in library.skipped:
-                new_managed[entry] = rec  # frozen: never updated or removed while the entry is skipped
-                kept.append(kept_entry(entry, f"library entry skipped: {library.skipped[entry]}", **where))
-                continue
-            if present and not want and not rec:
-                # Never hashed, claimed or removed, even if identical to a library skill.
-                kept.append(kept_entry(entry, "not installed by awesome-skills", **where))
-                continue
-            current = fingerprint(target) if present else None
-            owned = False
-            if current is not None and not protected(target):
-                raw = not index and entry in named  # @all names nothing: other tools' copies stay theirs
-                owned = (
-                    holds(target, rec["sha256"])
-                    if rec
-                    else bool(want) and adoptable(client, want, library, router, target, raw)
-                )
-            if current is not None and not owned:
-                kept.append(kept_entry(entry, **where))
-                if rec:
-                    # Keep the installed fingerprint: later runs still recognize the edited copy.
-                    new_managed[entry] = rec
-                if want and not rec and client == "codex" and entry in named:
-                    if not matches(client, want, library, router, target):
-                        raise InstallError(f"Cannot install {client}:{entry}: preserved destination differs: {target}")
-                continue
-            if want:
-                # A copy of another tree is copied again: comparing would fetch its new blobs one by one.
-                stale = rec and rec["tree"] != want["tree"]
-                if current is not None and not stale and matches(client, want, library, router, target):
-                    new_managed[entry] = dict(want, sha256=current)  # identical content: record, do not copy
-                else:
-                    new_managed[entry] = dict(want, sha256=None)  # filled in once the copy is prepared
-                    source = {"source": want["source_ids"][0], "tree": want["tree"]}
-                    actions.append({"entry": entry, "before": current, "after": None, **source, **where})
-            elif owned:
-                actions.append({"entry": entry, "before": current, "after": None, **where})
+    existing = {p.name for p in root.iterdir()} if root.exists() else set()
+    for entry in sorted(existing | set(desired) | set(managed)):
+        target, want, rec = root / entry, desired.get(entry), managed.get(entry)
+        present = entry in existing or os.path.lexists(target)  # listed in another case: macOS, Windows
+        if want and rec and present and plain_dir(target) and all(rec.get(k) == want.get(k) for k in SHORTCUT):
+            # Unchanged since recorded: an existence check, no hashing.
+            new_managed[entry] = dict(want, sha256=rec["sha256"])
+            continue
+        if rec and entry in library.skipped:
+            new_managed[entry] = rec  # frozen: never updated or removed while the entry is skipped
+            kept.append(kept_entry(entry, f"library entry skipped: {library.skipped[entry]}"))
+            continue
+        if present and not want and not rec:
+            # Never hashed, claimed or removed, even if identical to a library skill.
+            kept.append(kept_entry(entry, "not installed by awesome-skills"))
+            continue
+        current = fingerprint(target) if present else None
+        owned = False
+        if current is not None and not protected(target):
+            if rec:
+                owned = current == rec["sha256"]
+            else:  # @all names nothing: other tools' copies stay theirs
+                owned = bool(want) and adoptable(client, want, library, router, target, entry in named)
+        if current is not None and not owned:
+            kept.append(kept_entry(entry))
+            if rec:
+                # Keep the installed fingerprint: later runs still recognize the edited copy.
+                new_managed[entry] = rec
+            if want and not rec and client == "codex" and entry in named:
+                if not matches(client, want, library, router, target):
+                    raise InstallError(f"Cannot install {client}:{entry}: preserved destination differs: {target}")
+            continue
+        if want:
+            # A copy of another tree is copied again: comparing would fetch its new blobs one by one.
+            stale = rec and rec["tree"] != want["tree"]
+            if current is not None and not stale and matches(client, want, library, router, target):
+                new_managed[entry] = dict(want, sha256=current)  # identical content: record, do not copy
+            else:
+                new_managed[entry] = dict(want, sha256=None)  # filled in once the copy is prepared
+                source = {"source": want["source_ids"][0], "tree": want["tree"]}
+                actions.append({"entry": entry, "before": current, "after": None, **source})
+        elif owned:
+            actions.append({"entry": entry, "before": current, "after": None})
     return actions, kept, new_managed
 
 
-def external_skills(client: str, roots: list, kept: list, agents: Path | None) -> dict:
-    """Path -> frontmatter name of preserved skills (even symlinks), and of everything in `agents`
-    (~/.agents/skills, see resolve_clients) unless that is one of the roots."""
-    paths = [roots[item.get("root", 0)] / item["entry"] for item in kept]
-    if agents and agents.is_dir() and not any(r.is_dir() and os.path.samefile(r, agents) for r in roots):
-        paths += list(agents.iterdir())
+def external_skills(root: Path, kept: list, folders: list[Path]) -> dict:
+    """Path -> name of the preserved skills in `root` (even symlinks) and of everything in the other
+    `folders` the client reads (see resolve_clients). Without a readable name the folder's counts."""
+    paths = [root / item["entry"] for item in kept]
+    for folder in folders:
+        if folder.is_dir() and not (root.is_dir() and os.path.samefile(root, folder)):
+            paths += list(folder.iterdir())
     external = {}
     for directory in paths:
         p = directory / "SKILL.md"
@@ -2404,7 +2378,7 @@ def external_skills(client: str, roots: list, kept: list, agents: Path | None) -
             try:
                 external[directory] = frontmatter_name(p.read_bytes(), display(p))
             except InstallError:
-                pass
+                external[directory] = directory.name
     return external
 
 
@@ -2419,19 +2393,18 @@ def external_conflicts(external: dict) -> dict:
     return groups
 
 
-def unclaim(plan: dict, entry: str, info: dict, managed: dict, reason: str):
+def unclaim(plan: dict, entry: str, managed: dict, reason: str):
     """Leave a Codex name to a preserved skill (two make `$name` inject neither): our unmodified
     copy goes, a modified one stays."""
-    where = {"root": 1} if info.get("root") else {}
-    target, rec = roots_of(plan)[info.get("root", 0)] / entry, managed.get(entry)
+    target, rec = Path(plan["destination"]) / entry, managed.get(entry)
     current = fingerprint(target)
     plan["actions"] = [a for a in plan["actions"] if a["entry"] != entry]
     plan["state"]["managed"].pop(entry, None)
-    if current is not None and rec and holds(target, rec["sha256"]) and not protected(target):
-        plan["actions"].append({"entry": entry, "before": current, "after": None, **where})
+    if current is not None and rec and current == rec["sha256"] and not protected(target):
+        plan["actions"].append({"entry": entry, "before": current, "after": None})
     elif current is not None and rec:
         plan["state"]["managed"][entry] = rec  # a modified copy found through the shortcut stays preserved
-    plan["preserved"].append(kept_entry(entry, reason, **where))
+    plan["preserved"].append(kept_entry(entry, reason))
 
 
 def optional_set(args, client: str, base: dict, library: Library) -> dict:
@@ -2451,25 +2424,18 @@ def optional_set(args, client: str, base: dict, library: Library) -> dict:
     return optional_catalog(selected, set(library.skills) | set(library.skipped))
 
 
-def plan_client(client, roots, old, visible, manual, library, router, agents, optional, args) -> dict:
+def plan_client(client, root, old, visible, manual, library, router, folders, optional, args) -> dict:
     """Plan one client without changing the saved state."""
-    keys, records = ("destination", "destination2"), old.get("managed", {})
-
-    def here(i: int) -> bool:  # the root recorded, as spelled then or through a link since
-        return i < len(roots) and (old[keys[i]] == str(roots[i]) or native(Path(old[keys[i]]).resolve()) == roots[i])
-
-    managed = {entry: rec for entry, rec in records.items() if here(rec.get("root", 0))}
-    # Codex's second root became a link (see resolve_clients): its copies stay, owned.
-    frozen = {entry: rec for entry, rec in records.items() if rec.get("root", 0) >= len(roots)}
+    managed = dict(old.get("managed", {}))
+    if managed and old["destination"] != str(root) and native(Path(old["destination"]).resolve()) != root:
+        managed = {}  # recorded for another folder, not this one as spelled then or through a link since
     desired, conflicts, named = desired_entries(client, visible, manual, library, router)
     for key, spec in optional.items():
         if key not in args.optional:
             # A missing opt-in must not trigger network activity, claim a new
             # owner's directory or prevent unrelated updates to either client.
             old_record = managed.get(key)
-            if key in frozen:
-                continue
-            if not old_record or not plain_dir(roots[old_record.get("root", 0)] / key):
+            if not old_record or not plain_dir(root / key):
                 warn(f"{client}: missing optional copy. Reinstall with --{client}-only --optional {key}")
                 continue
             desired[key] = dict(old_record)
@@ -2487,37 +2453,26 @@ def plan_client(client, roots, old, visible, manual, library, router, agents, op
         named.add(key)
     # Like @all, a group does not grant ownership of another tool's raw trees.
     subset_ids = group_members(args, old, visible, manual)
-    asked, named = named, named - subset_ids
-    for entry, want in list(desired.items()):  # a managed copy keeps its root; a new Codex copy goes by its ID
-        rec = managed.get(entry)
-        if entry in frozen:
-            del desired[entry]
-        elif rec.get("root") if rec else client == "codex" and entry != ROUTER and placement(entry):
-            if len(roots) > 1:
-                want["root"] = 1
-            elif entry not in asked:
-                del desired[entry]  # no usable second root (see resolve_clients)
-    actions, kept, new_managed = plan_entries(client, roots, managed, desired, library, router, named)
+    named = named - subset_ids
+    actions, kept, new_managed = plan_entries(client, root, managed, desired, library, router, named)
     for key in args.optional:
         if new_managed.get(key, {}).get("optional") != optional[key]:
             raise InstallError(f"Cannot install {client}:{key}: modified or protected destination")
-    new = {"schema": SCHEMA, "client": client, "destination": str(roots[0]), "selection": visible, "manual": manual}
+    new = {"schema": SCHEMA, "client": client, "destination": str(root), "selection": visible, "manual": manual}
     if subset_ids:
         new["subset_ids"] = sorted(subset_ids)
     if optional:
         new["optional"] = optional
-    plan = {"client": client, "destination": str(roots[0])}
-    if len(roots) > 1:
-        new["destination2"] = plan["destination2"] = str(roots[1])
-    new.update(selection_version=SELECTION_VERSION, managed=new_managed)
-    external = external_skills(client, roots, kept, agents)
+    plan = {"client": client, "destination": str(root)}
+    new.update(selection_version=STATE_VERSION[client], managed=new_managed)
+    external = external_skills(root, kept, folders)
     plan.update(actions=actions, preserved=kept, conflicts=conflicts, external_conflicts=external_conflicts(external))
     plan.update(failed=[], state=new, previous_state=old, managed_before=managed, router=router)
     if client == "codex":
-        plan["walked"] = [walked(agents, root) for root in roots]
-    preserved = {roots[item.get("root", 0)] / item["entry"] for item in kept}
+        plan["walked"] = walked(root, folders)
+    preserved = {root / item["entry"] for item in kept}
     for entry, info in list(new_managed.items()):
-        target = roots[info.get("root", 0)] / entry
+        target = root / entry
         if target in preserved:
             continue  # The recorded hash is historical for a modified managed copy.
         for path, name in external.items():
@@ -2532,10 +2487,8 @@ def plan_client(client, roots, old, visible, manual, library, router, agents, op
                 raise PersonNeeded(
                     f"Frontmatter name conflict with preserved {display(path)}: {name} ({client}:{entry})"
                 )
-            unclaim(plan, entry, info, managed, f"name {name!r} is taken by {display(path)}; not claimed")
+            unclaim(plan, entry, managed, f"name {name!r} is taken by {display(path)}; not claimed")
             break
-    if frozen:
-        new.update(destination2=old["destination2"], managed={**new["managed"], **frozen})
     # Do not claim a new source when its protected predecessor still occupies the ID.
     for key in (set(visible) | set(manual)) & new["managed"].keys() & library.skills.keys():
         if changed_owner(new["managed"][key], library.skills[key]):
@@ -2561,10 +2514,10 @@ def mass_removal(args, plans: list) -> str | None:
     return None
 
 
-def walked(outer: Path | None, root: Path) -> int:
-    """The other folders Codex's breadth-first walk of `outer` (~/.agents/skills, which may be a link)
-    reaches by the depth of the skill folders in `root` (AGENTS_FOLDER inside it): outer, root, outer's
-    folders and theirs. None for a root Codex walks itself."""
+def walked(root: Path, read: list[Path]) -> int:
+    """The other folders Codex's breadth-first walk reaches by the depth of the skill folders in `root`
+    when `root` lies in a folder Codex reads (AGENTS_FOLDER in ~/.agents/skills, which may be a link):
+    the outer folder, root, the outer one's folders and theirs. None for a root Codex walks itself."""
 
     def folders(path: Path) -> list[Path]:
         try:
@@ -2572,32 +2525,32 @@ def walked(outer: Path | None, root: Path) -> int:
         except OSError:
             return []
 
-    if outer is None or native(root.parent.resolve()) != native(outer.resolve()):
+    if native(root.parent.resolve()) not in [native(folder.resolve()) for folder in read]:
         return 0
-    others = [c for c in folders(outer) if c.name != root.name]
+    others = [c for c in folders(root.parent) if c.name != root.name]
     return 2 + len(others) + sum(len(folders(c)) for c in others)
 
 
-def overflow(plans: list) -> str | None:
-    """A Codex root whose skill folders (any owner) Codex would not all reach, as it walks at most
+def overflow(plan: dict) -> str | None:
+    """A Codex folder whose skill folders (any owner) Codex would not all reach, as it walks at most
     2,000 folders per root, loses skills."""
-    for p in plans:
-        for index, root in enumerate(roots_of(p) if p["client"] == "codex" else []):
-            names = {n for n in os.listdir(root) if not n.startswith(".")} if root.is_dir() else set()
-            for action in (a for a in p["actions"] if a.get("root", 0) == index):
-                if action.get("source"):
-                    names.add(action["entry"])
-                else:
-                    names.discard(action["entry"])
-            extra = p.get("walked", [0, 0])[index]
-            if len(names) + extra > ROOT_CAP:
-                around = f" and {extra} other folders it walks first in {display(root.parent)}" if extra else ""
-                return (
-                    f"Refusing to fill {display(root)} with {len(names)} skill folders{around}: Codex walks at most "
-                    f"about 2,000 folders per root (limit {ROOT_CAP}); remove skills there or install fewer "
-                    "(--codex-only --manual)"
-                )
-    return None
+    if plan["client"] != "codex":
+        return None
+    root, extra = Path(plan["destination"]), plan["walked"]
+    names = {n for n in os.listdir(root) if not n.startswith(".")} if root.is_dir() else set()
+    for action in plan["actions"]:
+        if action.get("source"):
+            names.add(action["entry"])
+        else:
+            names.discard(action["entry"])
+    if len(names) + extra <= ROOT_CAP:
+        return None
+    around = f" and {extra} other folders it walks first in {display(root.parent)}" if extra else ""
+    return (
+        f"Refusing to fill {display(root)} with {len(names)} skill folders{around}: Codex walks at most "
+        f"about 2,000 folders per root (limit {ROOT_CAP}); remove skills there or install fewer "
+        "(--codex-only --manual)"
+    )
 
 
 # --- Locking, applying and restoring
@@ -2792,7 +2745,7 @@ def restore_begun(backup: Path, journal: dict) -> bool:
         return True
     left = [client for client in journal["clients"] if not client.get("restored")]
     return len(left) < len(journal["clients"]) or any(
-        action["before"] is not None and not os.path.lexists(backup / slot(client["client"], action) / action["entry"])
+        action["before"] is not None and not os.path.lexists(backup / client["client"] / action["entry"])
         for client in left
         for action in client["actions"]
     )
@@ -2915,7 +2868,7 @@ def apply_plans(plans: list, state: Path, library: Library, keep: int = KEEP_BAC
     journal = {"schema": SCHEMA, "state_dir": str(state), "status": "preparing", "clients": []}
     for p in changed:
         statefile = state / f"{p['client']}.json"
-        item = {k: p[k] for k in ("client", "destination", "destination2") if k in p}
+        item = {k: p[k] for k in ("client", "destination")}
         item.update(old_state=read_json(statefile, {}) if statefile.exists() else None, new_state=None)
         journal["clients"].append(dict(item, actions=p["actions"]))
     atomic_json(backup / "restore.json", journal)
@@ -2941,16 +2894,16 @@ def apply_plans(plans: list, state: Path, library: Library, keep: int = KEEP_BAC
 def move_live_entries(changed: list, state: Path, backup: Path):
     for p in changed:
         for action in p["actions"]:
-            entry, target, where = action["entry"], target_of(p, action), slot(p["client"], action)
+            entry, target = action["entry"], target_of(p, action)
             if fingerprint(target) != action["before"] or is_link(target):
                 raise InstallError(f"Destination changed since planning: {target}; recovery journal: {backup}")
             if action["before"] is not None:
-                saved = backup / where / entry
+                saved = backup / p["client"] / entry
                 saved.parent.mkdir(parents=True, exist_ok=True)
                 move(target, saved)
             if action["after"] is not None:
                 target.parent.mkdir(parents=True, exist_ok=True)
-                move(backup / "prepared" / where / entry, target)
+                move(backup / "prepared" / p["client"] / entry, target)
         atomic_json(state / f"{p['client']}.json", p["state"])
 
 
@@ -2974,7 +2927,7 @@ def prepare_copies(changed: list, backup: Path, library: Library):
 def prepare_one(p: dict, action: dict, backup: Path, library: Library):
     """Copy the library tree, turn it into the client's copy, verify both."""
     entry, want = action["entry"], p["state"]["managed"][action["entry"]]
-    prepared = backup / "prepared" / slot(p["client"], action) / entry
+    prepared = backup / "prepared" / p["client"] / entry
     try:
         prepared.parent.mkdir(parents=True, exist_ok=True)
         if action["source"] == "@library":
@@ -3105,10 +3058,9 @@ def restore_operations(backup: Path, state: Path, clients: list, applying: bool)
         validate_state(client.get("new_state"), name)
         if client.get("old_state") is not None:
             validate_state(client["old_state"], name)
-        roots = roots_of(client)
-        if not roots or roots != roots_of(client["new_state"])[: len(roots)]:
+        if client.get("destination") != client["new_state"]["destination"]:
             raise InstallError("Recovery destination does not match the client manifest")
-        if any(safe_absolute(root) != root for root in roots):
+        if safe_absolute(Path(client["destination"])) != Path(client["destination"]):
             raise InstallError("Recovery destination must be canonical and absolute")
         current_state = read_json(state / f"{client['client']}.json", {})
         if current_state not in [client["new_state"], client["old_state"] or {}]:
@@ -3131,22 +3083,20 @@ def restore_operations(backup: Path, state: Path, clients: list, applying: bool)
                 action["entry"], {}
             ).get("sha256"):
                 raise InstallError("Recovery fingerprint does not match the ownership manifest")
-            if action.get("root", 0) not in range(len(roots)):
-                raise InstallError("Invalid recovery action")
-            target, saved = target_of(client, action), backup / slot(name, action) / action["entry"]
+            target, saved = target_of(client, action), backup / name / action["entry"]
             no_symlink_ancestors(saved)
             if applying and not os.path.lexists(saved):
-                prepared = backup / "prepared" / slot(name, action) / action["entry"]
+                prepared = backup / "prepared" / name / action["entry"]
                 if action["after"] is None or os.path.lexists(prepared):
                     continue  # the update never moved this entry: what is there now is the user's
             if target.exists() and (not target.is_dir() or not (target / "SKILL.md").is_file()):
                 raise InstallError(f"Recovery target is not a skill directory: {display(target)}")
             current = fingerprint(target)
-            if holds(target, action["before"]) and not saved.exists():
+            if current == action["before"] and not saved.exists():
                 continue
-            if current is not None and not holds(target, action["after"]) or is_link(target):
+            if current not in (None, action["after"]) or is_link(target):
                 raise InstallError(f"Refusing to overwrite changes during restore: {display(target)}")
-            if action["before"] is not None and not holds(saved, action["before"]):
+            if action["before"] not in (None, fingerprint(saved)):
                 raise InstallError(f"Missing or changed recovery copy: {display(saved)}")
             operations.append((target, saved, current))
     return operations
@@ -3186,14 +3136,15 @@ def kept_backups() -> int:
 
 
 def codex_view_of_claude(agents: Path, codex_root: Path, claude: list[Path]) -> tuple[Path, Path] | None:
-    """(the path, the Claude root) when Codex would read one of these Claude roots: ~/.agents/skills
-    leads into it, or a link in ~/.agents/skills or $CODEX_HOME/skills (which Codex follows) leads onto
-    or above it. A link to one skill of the root shows Codex that skill alone."""
+    """(the path, the Claude root) when Codex would read one of these Claude roots: ~/.agents/skills or
+    $CODEX_HOME/skills leads into it, or a link in one of them (which Codex follows) leads onto or above
+    it. A link to one skill of the root shows Codex that skill alone."""
     roots = [(c, native(c.expanduser().resolve())) for c in claude]
-    found = next((c for c, r in roots if overlap(native(agents.resolve()), r)), None)
-    if found:
-        return agents, found
     for folder in (agents, codex_root):
+        target = native(Path(os.path.realpath(folder)))
+        found = next((c for c, r in roots if overlap(target, r)), None)
+        if found:
+            return folder, found
         try:
             links = sorted(p for p in folder.iterdir() if is_link(p)) if folder.is_dir() else []
         except OSError:
@@ -3206,12 +3157,19 @@ def codex_view_of_claude(agents: Path, codex_root: Path, claude: list[Path]) -> 
     return None
 
 
+def behind_link(path: Path) -> InstallError | None:
+    try:
+        no_symlink_ancestors(path)
+    except InstallError as exc:
+        return exc
+    return None
+
+
 def resolve_clients(args, home: Path, storage: list[Path], source: Path | None) -> list[tuple]:
-    """(client, skills roots, state, foreign ~/.agents/skills or None, why the client is held or None):
-    Claude has one root, Codex two."""
+    """(client, skills folder, state, the other folders whose skills the client reads, why it is held or None)."""
     codex_home = native(Path(os.path.abspath(os.environ.get("CODEX_HOME") or home / ".codex")))
     agents = home / ".agents/skills"
-    defaults = {"claude": [home / ".claude/skills"], "codex": [codex_home / "skills", agents / AGENTS_FOLDER]}
+    defaults = {"claude": home / ".claude/skills", "codex": agents / AGENTS_FOLDER}
     states = {}
     for client in defaults:
         path = storage[0] / f"{client}.json"
@@ -3219,72 +3177,61 @@ def resolve_clients(args, home: Path, storage: list[Path], source: Path | None) 
         if path.exists():
             validate_state(states[client], client)
 
-    def configured(client: str, index: int, saved: bool = True) -> Path:
-        variable = f"SKILLS_{client.upper()}_DEST" + ("2" if index else "")
-        recorded = states[client].get(("destination", "destination2")[index]) if saved else None
-        return Path(os.environ.get(variable) or recorded or defaults[client][index])
+    def configured(client: str, saved: bool = True) -> Path:
+        recorded = states[client].get("destination") if saved else None
+        return Path(os.environ.get(f"SKILLS_{client.upper()}_DEST") or recorded or defaults[client])
 
-    def linked(index: int, path: Path) -> bool:  # Codex's second root, unset: never written through a link
-        try:
-            if index and not os.environ.get("SKILLS_CODEX_DEST2"):
-                safe_absolute(path)
-        except InstallError:
-            return True
-        return False
+    def linked(client: str, path: Path) -> InstallError | None:
+        """Why Codex's folder, unless named in SKILLS_CODEX_DEST, is not written: ~/.agents/skills is a link."""
+        if client == "claude" or os.environ.get("SKILLS_CODEX_DEST"):
+            return None
+        return behind_link(path.expanduser().absolute())
 
     # A Claude root holding this installer's copies (or that this run fills) that Codex reads would show
     # Codex every Claude copy, hidden ones included (it ignores the Claude key), and most names twice:
     # then Codex installs nothing, and Claude no hidden copy (make_plans), as either would fill the folder
     # Codex lists to its model with the library.
-    claude = [] if args.codex_only else [configured("claude", 0)]
+    claude = [] if args.codex_only else [configured("claude")]
     claude += [Path(states["claude"]["destination"])] if states["claude"].get("managed") else []
     shared = codex_view_of_claude(agents, codex_home / "skills", claude)
     how = shared and f"{display(shared[0])} leads into Claude's skills ({display(shared[1])}), so Codex would list"
     hold = shared and {
         "codex": f"Codex is left as it is: {how} every Claude copy and find most names twice. Replace the link with "
-        "a folder of its own, or stop installing for Codex: --codex-only --selection '' --manual ''",
+        "a folder of its own",
         "claude": f"Claude gets no hidden copies: {how} every one. Replace the link with a folder of its own, or ",
-    }  # the Claude way out that keeps the link: kept_link_remedy
+    }  # the ways out that keep the link: make_plans
     clients = []
     for client in ["codex"] if args.codex_only else ["claude"] if args.claude_only else ["claude", "codex"]:
-        roots = []
-        for i in range(len(defaults[client])):
-            try:
-                roots.append(safe_absolute(configured(client, i)))
-            except InstallError as exc:  # a linked ~/.agents/skills is never written through
-                if not i or os.environ.get("SKILLS_CODEX_DEST2"):
-                    raise
-                there = native(configured(client, i).resolve())
-                taken = [roots[0], configured("claude", 0), configured("claude", 0, False)]  # refused as a root below
-                fix = (
-                    f"replace the link with a folder of its own: Codex finds only the copies in {display(roots[0])}"
-                    if any(overlap(there, native(root.expanduser().resolve())) for root in taken)
-                    else f"set SKILLS_CODEX_DEST2={display(there)} to write them there"
-                )
-                if not hold:
-                    warn(f"{exc}; Codex's copies there are left as they are ({fix})")
-        if roots[0] == home / ".agents" or home / ".agents" in roots[0].parents:
-            raise InstallError(f"This installer does not own ~/.agents: {display(roots[0])}")
+        path, held = configured(client), hold and hold[client]
         other = "claude" if client == "codex" else "codex"
-        saved = [
-            (i, Path(states[other][k])) for i, k in enumerate(("destination", "destination2")) if states[other].get(k)
-        ]
-        others = [(i, configured(other, i, False)) for i in range(len(defaults[other]))] + saved
-        resolved = [native(b.expanduser().resolve()) for i, b in others if not linked(i, b)]
-        for a, b in [(a, b) for a in roots for b in resolved] + ([tuple(roots)] if len(roots) > 1 else []):
-            if overlap(a, b):
-                raise InstallError(f"Client destinations overlap: {display(a)}, {display(b)}")
-        for root in [home / ".codex/skills", home / ".claude/skills", home / ".agents", codex_home / "skills", *roots]:
-            root = native(root.resolve())
+        others = [configured(other, False)] + ([Path(states[other]["destination"])] if states[other] else [])
+        taken = [native(p.expanduser().resolve()) for p in others if not linked(other, p)]
+        if refusal := linked(client, path):  # a linked ~/.agents/skills is never written through
+            root = native(Path(os.path.abspath(path)))
+            there = native(root.resolve())
+            fix = "Replace the link with a folder of its own"
+            if not any(overlap(there, p) for p in taken):  # refused below
+                fix += f", or set SKILLS_CODEX_DEST={display(there)} to write there"
+            held = held or f"Codex is left as it is: {refusal}. {fix}"
+        else:
+            root = safe_absolute(path)
+        if root in (home / ".agents", agents):
+            raise InstallError(f"This installer does not own {display(root)}")
+        read = [home / ".agents", codex_home / "skills"] if client == "claude" else []  # by Codex
+        for p in taken + read:
+            if overlap(root, p):
+                raise InstallError(f"Client destinations overlap: {display(root)}, {display(p)}")
+        for folder in [home / ".codex/skills", home / ".claude/skills", home / ".agents", codex_home / "skills", root]:
+            folder = native(folder.resolve())
             for path in storage:
-                if overlap(path, root):
+                if overlap(path, folder):
                     raise InstallError(
-                        f"Storage and discovery roots must be disjoint: {display(path)}, {display(root)}"
+                        f"Storage and discovery roots must be disjoint: {display(path)}, {display(folder)}"
                     )
-        if source is not None and any(overlap(source, root) for root in roots):
-            raise InstallError(f"Source and destination overlap: {display(source)}, {display(roots[0])}")
-        foreign = agents if client == "codex" and not hold else None
-        clients.append((client, roots, states[client], foreign, hold and hold[client]))
+        if source is not None and overlap(source, root):
+            raise InstallError(f"Source and destination overlap: {display(source)}, {display(root)}")
+        folders = [agents, codex_home / "skills"] if client == "codex" and not held else []
+        clients.append((client, root, states[client], folders, held))
     return clients
 
 
@@ -3311,23 +3258,24 @@ def group_members(args, base: dict, visible: list, manual: list) -> set:
 def make_plans(args, clients: list, library: Library, data: Path) -> tuple[list, dict]:
     """(plans, client -> why it is held unplanned)."""
     plans, held = [], {}
-    for client, roots, old, agents, hold in clients:
+    for client, root, old, folders, hold in clients:
         try:
             visible, manual = selection(args, client, old, library), manual_set(args, client, old, library)
             optional = optional_set(args, client, old, library)
-            if hold and (optional or manual or (client == "codex" and visible)):  # never an uninstall
-                held[client] = hold + (kept_link_remedy(old) if client == "claude" else "")
-                held[client] += "".join(f" --remove-optional {key}" for key in sorted(old.get("optional", {})))
+            stuck = bool(old.get("managed")) and behind_link(root)  # Codex's copies, not removed through a link
+            if hold and (optional or manual or stuck or (client == "codex" and visible)):  # else an uninstall
+                held[client] = hold
+                if not stuck:
+                    stop = ", or stop installing for Codex: --codex-only --selection '' --manual ''"
+                    held[client] += kept_link_remedy(old) if client == "claude" else stop
+                    held[client] += "".join(f" --remove-optional {key}" for key in sorted(old.get("optional", {})))
                 continue
             router = router_info(client, data)
-            plans.append(plan_client(client, roots, old, visible, manual, library, router, agents, optional, args))
+            plans.append(plan_client(client, root, old, visible, manual, library, router, folders, optional, args))
         except PersonNeeded as exc:  # a decision about one client must not stop the other's update
             held[client] = str(exc)
-    every = [root for p in plans for root in roots_of(p)]
-    for i, a in enumerate(every):
-        for b in every[i + 1 :]:
-            if overlap(a, b):
-                raise InstallError(f"Client destinations overlap: {display(a)}, {display(b)}")
+    if len(plans) == 2 and overlap(*(Path(p["destination"]) for p in plans)):
+        raise InstallError(f"Client destinations overlap: {', '.join(display(Path(p['destination'])) for p in plans)}")
     return plans, held
 
 
@@ -3344,7 +3292,7 @@ def planned(args, clients: list, library: Library, data: Path) -> tuple[list, di
                 if not library.wanted or args.no_fetch:
                     raise
             if args.no_fetch or not library.fetch_wanted():
-                held.update({p["client"]: r for p in plans if (r := mass_removal(args, [p]) or overflow([p]))})
+                held.update({p["client"]: r for p in plans if (r := mass_removal(args, [p]) or overflow(p))})
                 return plans, held
     finally:
         library.planning = False

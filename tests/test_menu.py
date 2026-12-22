@@ -249,7 +249,7 @@ def test_remote_moves_during_review(tmp_path, monkeypatch, existing):
     repo = data_dir(home) / installer.CLONE
     if existing:
         assert installer.main(["--remote", "--codex-only"]) == 0
-        before = snapshot(home / ".codex")
+        before = snapshot(home / ".agents")
         original = (repo / installer.INDEX).read_bytes()
         head = (repo / ".git/HEAD").read_bytes()
     respond(monkeypatch, "2\n5\n")
@@ -263,11 +263,11 @@ def test_remote_moves_during_review(tmp_path, monkeypatch, existing):
         installer.main(["--remote", "-i"])
     if existing:
         assert (repo / ".git/HEAD").read_bytes() == head and (repo / installer.INDEX).read_bytes() == original
-        assert snapshot(home / ".codex") == before
+        assert snapshot(home / ".agents") == before
     else:
         assert not repo.exists()
         assert not (data_dir(home) / "codex.json").exists()
-        assert not (home / ".codex/skills").exists()
+        assert not (home / ".agents").exists()
 
 
 @pytest.mark.skipif(not shutil.which("git"), reason="needs git")

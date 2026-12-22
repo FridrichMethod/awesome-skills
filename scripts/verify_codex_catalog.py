@@ -9,7 +9,7 @@ plugin manifests and directory layout, never credentials or other supporting fil
 HOME, discovery, state, cache and working paths are temporary. No model turns are started.
 Missing experimental interfaces produce an explicit JSON skip; a supported interface that
 fails validation produces an error. The traversal-limit error Codex logs for a root of more
-than 2,000 directories is reported, not failed: top-level skills are read first.
+than 2,000 directories is reported, not failed: Codex reads every skill's own folder first.
 """
 
 from __future__ import annotations
@@ -228,11 +228,8 @@ def catalog_entries(prompt: list[dict]) -> list[dict]:
 
 def installed_paths(state: dict) -> dict:
     """Installed SKILL.md (resolved) -> the name it must be discovered under: its ID."""
-    roots = [state["destination"], state.get("destination2")]
-    return {
-        str((Path(roots[record.get("root", 0)]) / entry / "SKILL.md").resolve()): entry
-        for entry, record in state["managed"].items()
-    }
+    root = Path(state["destination"])
+    return {str((root / entry / "SKILL.md").resolve()): entry for entry in state["managed"]}
 
 
 def catalog_problems(state: dict, skills: list[dict], entries: list[dict]) -> list[str]:

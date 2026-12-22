@@ -92,19 +92,28 @@ and topics leave such a skill out of the other client, and the
 
 ## Codex directories
 
-Codex needs to find manual skills on disk even when they stay out of the
-model's catalog. To spread the directory scan, the installer assigns each
-new ID to one of two locations using a stable hash.
+Codex reads personal skills from
+[`~/.agents/skills`](https://learn.chatgpt.com/docs/build-skills). The
+installer keeps its Codex copies in one folder there.
 
 | Default location | Contents |
 | --- | --- |
-| `$CODEX_HOME/skills` (usually `~/.codex/skills`) | Router and part of the library |
-| `~/.agents/skills/awesome-skills` | Remaining Codex copies |
-| `~/.claude/skills` | Separate Claude Code copies |
+| `~/.agents/skills/awesome-skills` | Codex copies and the router |
+| `~/.claude/skills` | Claude Code copies and the router |
 
-Supporting folders and other tools' skills also count toward the scan.
-If a root would exceed the installer's limit of 1,990 directories in its
-preflight check, try a smaller [selection](install.md#choose-topics).
-Keep the roots separate. A symlink into Claude Code's copies can expose
-hidden instructions or duplicate IDs in Codex. See the
+The extra `awesome-skills` folder keeps the library out of tools that list
+every skill directly under `~/.agents/skills`. Codex also reads
+`$CODEX_HOME/skills` (usually `~/.codex/skills`). The installer never writes
+there. It leaves a name to another tool's skill in either place.
+
+Codex needs to find manual skills on disk even when they stay out of the
+model's catalog. It scans at most 2,000 directories per root, level by
+level, so it reaches every skill's own folder before any supporting folder.
+The full library exceeds that number only with supporting folders. Codex
+then logs `skills scan reached its traversal limit` and still finds every
+skill. The installer refuses a set whose skill folders alone would not fit.
+
+Keep the Codex and Claude Code folders separate. A symlink into Claude
+Code's copies can expose hidden instructions or duplicate IDs in Codex. The
+installer never writes through a symlinked `~/.agents/skills`. See the
 [troubleshooting guide](reference.md#troubleshooting).

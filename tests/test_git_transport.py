@@ -92,7 +92,7 @@ def test_first_install_is_a_blobless_sparse_clone(remote):
     run("--claude-only", "--enable", "beta")
     assert installer.tree_id(installer.local_listing(claude / "beta")) == trees["beta"]
     launcher = data_dir(home) / "bin/awesome-skills"
-    router = (home / ".codex/skills" / installer.ROUTER / "SKILL.md").read_text()
+    router = (codex_copy(home, installer.ROUTER) / "SKILL.md").read_text()
     assert f"{installer.launcher_call(installer.native(data_dir(home)))} search --client codex" in router
     assert str(repo / "scripts" / "install_skills.py") in launcher.read_text()
     assert all(codex_copy(home, s).is_dir() for s in ("alpha", "beta"))
@@ -956,7 +956,7 @@ def test_dry_run_fetches_but_never_moves_the_install(remote, capsys):
     head = git("-C", str(repo), "rev-parse", "HEAD").strip()
     upstream.skill("beta", files={"helper.txt": "beta revised\n"})
     upstream.commit("revise beta")
-    untouched = [home / ".claude", home / ".codex", repo / "scripts", repo / installer.INDEX]
+    untouched = [home / ".claude", home / ".agents", repo / "scripts", repo / installer.INDEX]
     before = [snapshot(p) for p in untouched], snapshot(data_dir(home) / "claude.json")
     capsys.readouterr()
     assert run("--dry-run") == 0
@@ -1520,9 +1520,6 @@ def test_a_folder_with_a_file_no_copy_has_is_rejected_without_fetching(remote, m
     for entry in os.listdir(alpha.parent):
         if entry not in ("alpha", installer.ROUTER):
             shutil.rmtree(alpha.parent / entry)
-    for other in (home / ".codex/skills", home / ".agents/skills"):
-        for entry in os.listdir(other) if other != alpha.parent and other.is_dir() else []:
-            shutil.rmtree(other / entry)
     put(alpha / "notes-of-another-tool.txt", "theirs\n")
     installer.rmtree(data_dir(home))  # state and clone: the copy is unmanaged, the new clone has no blobs
     assert run("--claude-only", "--selection", "", "--manual", "") == 0
@@ -1541,9 +1538,6 @@ def test_a_folder_whose_files_differ_from_the_library_is_rejected_without_fetchi
     for entry in os.listdir(alpha.parent):
         if entry not in ("alpha", installer.ROUTER):
             shutil.rmtree(alpha.parent / entry)
-    for other in (home / ".codex/skills", home / ".agents/skills"):
-        for entry in os.listdir(other) if other != alpha.parent and other.is_dir() else []:
-            shutil.rmtree(other / entry)
     put(alpha / "helper.txt", "another tool's version\n")  # the same files, one of them different
     installer.rmtree(data_dir(home))
     assert run("--claude-only", "--selection", "", "--manual", "") == 0
