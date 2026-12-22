@@ -76,6 +76,14 @@ def installed_path(state: dict, skill_id: str) -> Path | None:
     return path if path.is_file() else None
 
 
+def display(path: Path) -> str:
+    """Without the extended-length prefix of a saved Windows path: PowerShell's -Path rejects it."""
+    text = str(path)
+    if text.startswith("\\\\?\\UNC\\"):
+        return "\\\\" + text[8:]
+    return text[4:] if text.startswith("\\\\?\\") else text
+
+
 def shorten(text: str) -> str:
     text = " ".join(str(text).split())
     return text if len(text) <= WIDTH else text[: WIDTH - 3].rstrip() + "..."
@@ -146,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
         if skill_id in optional:
             print(f"  {optional[skill_id]['license']} / {shorten(optional[skill_id]['requires'])}")
         if args.client == "codex":
-            print(f"  {path}" if path else "  (not installed for Codex)")
+            print(f"  {display(path)}" if path else "  (not installed for Codex)")
         elif args.client == "claude" and args.state and not path:
             print("  (not installed for Claude Code)")
     if len(ranked) > limit:

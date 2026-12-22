@@ -9,12 +9,12 @@ import os
 import shutil
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import pytest
 
 from scripts import install_skills as installer
-from scripts import sync_skills
+from scripts import search_skills, sync_skills
 from tests.test_install import skill
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,7 +54,7 @@ def write_state(directory, client, root, managed, **fields):
         "schema": installer.SCHEMA,
         "selection_version": installer.SELECTION_VERSION,
         "client": client,
-        "destination": str(root),
+        "destination": str(installer.native(root)),  # as the installer saves it
         "managed": managed,
         **fields,
     }
@@ -191,6 +191,18 @@ def test_the_exact_id_outranks_skills_that_mention_it_more_often(library):
         "pdb",
         "bio-pdb-structure-navigation",
     ]
+
+
+def test_a_printed_windows_path_drops_the_extended_length_prefix():
+    """The state keeps the prefix; PowerShell's default -Path does not open it."""
+    for saved, shown in [
+        ("\\\\?\\C:\\Users\\me\\.codex\\skills", "C:\\Users\\me\\.codex\\skills"),
+        ("\\\\?\\UNC\\host\\share\\skills", "\\\\host\\share\\skills"),
+        ("C:\\Users\\me\\skills", "C:\\Users\\me\\skills"),
+        ("\\\\host\\share\\skills", "\\\\host\\share\\skills"),
+    ]:
+        path = PureWindowsPath(saved) / "pymol" / "SKILL.md"
+        assert search_skills.display(path) == installer.display(path) == shown + "\\pymol\\SKILL.md"
 
 
 def test_a_codex_path_comes_from_the_recorded_root_or_says_it_is_missing(library, tmp_path):
