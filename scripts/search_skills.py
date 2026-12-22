@@ -142,7 +142,8 @@ def main(argv: list[str] | None = None) -> int:
         if query:
             if args.words == [skill_id]:
                 points += 1000
-            points += 10 * (skill_id in managed) + 6 * (skill_id in curated)
+            # Each is worth more than one word of the description (8).
+            points += 10 * (skill_id in managed) + 9 * (skill_id in curated)
         ranked.append((-points, skill_id))
     ranked.sort()
     limit = max(1, min(args.limit, MAX_LIMIT))

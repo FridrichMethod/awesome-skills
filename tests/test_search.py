@@ -130,6 +130,7 @@ def test_search_browses_a_parent_and_prefers_curated_variants_unless_named(libra
     index = json.loads(path.read_text())
     index["skills"]["single-cell-qc"]["name"] = "single-cell-qc"
     index["skills"]["variant"] = index["skills"]["single-cell-qc"]
+    index["skills"]["qc-notes"] = {"name": "qc-notes", "description": "Some qc notes."}
     index["subsets"] = {
         "bio/cells": ["variant"],
         "bio/other": ["alpha"],
@@ -137,6 +138,8 @@ def test_search_browses_a_parent_and_prefers_curated_variants_unless_named(libra
     }
     path.write_text(json.dumps(index))
     assert search(library, "single", "cell", "qc").stdout.splitlines()[1].startswith("variant - ")
+    # A description that repeats the word does not outweigh curation.
+    assert search(library, "qc").stdout.splitlines()[1].startswith("variant - ")
     assert search(library, "single-cell-qc").stdout.splitlines()[1].startswith("single-cell-qc - ")
     assert search(library, "--subset", "bio").stdout.startswith("2 match(es)")
     assert search(library, "--subset", "bio", "qc").stdout.startswith("1 match(es)")
