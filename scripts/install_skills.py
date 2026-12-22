@@ -1076,7 +1076,10 @@ def read_json(path: Path, default: dict) -> dict:
         raise InstallError(f"Refusing symlink state: {display(path)}")
     if not path.exists():
         return default
-    value = json.loads(path.read_bytes().decode("utf-8"))
+    try:
+        value = json.loads(path.read_bytes().decode("utf-8"))
+    except ValueError as exc:
+        raise InstallError(f"Cannot read {display(path)}: {exc}") from exc
     if not isinstance(value, dict):
         raise InstallError(f"Expected an object: {display(path)}")
     return value

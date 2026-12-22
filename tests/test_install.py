@@ -1049,6 +1049,17 @@ def test_old_backups_are_pruned_to_the_newest_few(sandbox, monkeypatch):
     assert (home / ".codex/skills/alpha").exists()
 
 
+@pytest.mark.parametrize("damaged", ["restore.json", "claude.json"])
+def test_an_unreadable_state_file_is_named(sandbox, damaged):
+    home, source = sandbox
+    run(source, "--claude-only")
+    (path,) = state_dir(home).rglob(damaged)
+    path.write_bytes(b"")
+    with pytest.raises(installer.InstallError, match="Cannot read .*: Expecting value") as error:
+        run(source)
+    assert str(path) in str(error.value)
+
+
 def test_atomic_json_leaves_no_temporary_file_on_failure(tmp_path, monkeypatch):
     def refuse(*_):
         raise OSError("simulated replace failure")
