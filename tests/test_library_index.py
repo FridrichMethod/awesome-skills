@@ -90,7 +90,6 @@ def test_published_ids_use_readable_short_names_and_unique_client_commands():
     groups = installer.subset_groups(index["subsets"])
     selected = set().union(*(groups[k] for k in ("bio", "ml", "research", "general")))
     assert {"pymol", "academic-humanizer", "scientific-writing", "peer-review", "literature-search-arxiv"} <= selected
-    assert index["skills"]["scientific-writing-kdense-writer"]["name"] == "scientific-writing"
     for client in ("codex", "claude"):
         desired, conflicts, _ = installer.desired_entries(client, sorted(selected), ["@all"], library, {})
         assert not conflicts

@@ -41,9 +41,11 @@ def test_catalog_counts_distinct_topics_and_applies_client_restrictions(index):
     assert f"**{len(curated)} distinct skills**" in text
     assert f"**{len(index['skills'])} bundled skills**" in text
     for client, label in (("codex", "Codex"), ("claude", "Claude Code")):
-        automatic = sum(client not in index["skills"][n].get("manual_only", []) for n in curated)
-        assert f"| {label} | {automatic + 1} | {len(index['skills']) - automatic} |" in text
-    assert re.search(r"\| Claude Code \| .*?`drawio-skill`", text)
+        restricted = {n for n, info in index["skills"].items() if client in info.get("manual_only", [])}
+        automatic = len(curated - restricted)
+        [row] = re.findall(rf"^\| {label} \| .*$", text, re.M)
+        assert row.startswith(f"| {label} | {automatic + 1} | {len(index['skills']) - automatic} |")
+        assert set(re.findall(r"\[`([^`]+)`\]", row)) == restricted
     assert re.search(r"\| \[`academic-research-suite`\].*?\| Codex \|", text)
 
 
