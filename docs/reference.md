@@ -113,8 +113,12 @@ Keep state and data outside client discovery paths. They can share a
 directory. All client destinations must be separate, including when you
 update one client. Use paths without symlinks or junctions in their
 ancestors. Put state on the same filesystem as the destinations so the
-installer can rename directories during recovery. Overrides for the
-destinations persist in each client's manifest.
+installer can rename directories during recovery.
+
+Each client's manifest saves its destinations as absolute paths, defaults
+included, so a later change to `CODEX_HOME` alone does not move them. To
+change a destination, set its variable for one run. The copies in the old
+folder stay there, and the installer no longer updates or removes them.
 
 ## Updates and locking
 
