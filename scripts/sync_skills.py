@@ -766,6 +766,8 @@ def copy_skill(
         dirs[:] = [d for d in dirs if d not in IGNORE_DIR_NAMES]
         # Filter dirs by path-part pattern
         dirs[:] = [d for d in dirs if not should_skip_path(Path(root) / d, lfs_paths)]
+        # os.walk lists a linked directory but never enters it.
+        files += [d for d in dirs if (Path(root) / d).is_symlink()]
         target_root = dest / rel_root
         target_root.mkdir(parents=True, exist_ok=True)
         for f in files:

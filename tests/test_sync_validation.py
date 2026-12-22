@@ -351,11 +351,15 @@ def test_a_link_inside_the_checkout_to_no_regular_file_is_kept_as_a_link_and_rej
         write_skill(dest / "skills/good")
         write_skill(dest / "skills/dangling")
         (dest / "skills/dangling/notes.txt").symlink_to("missing.txt")  # in the checkout, but no file
+        write_skill(dest / "skills/folder", extra={"../../shared/guide.md": "guide\n"})
+        (dest / "skills/folder/references").symlink_to("../../shared")
 
     builders.append(upstream)
-    assert sync(pipeline)["rejected"] == 1, "never dropped silently with the skill accepted"
+    assert sync(pipeline)["rejected"] == 2, "never dropped silently with the skill accepted"
     assert not list(library.skills_dest.iterdir())
-    assert "REJECTED skills/dangling: notes.txt: symbolic link" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "REJECTED skills/dangling: notes.txt: symbolic link" in err
+    assert "REJECTED skills/folder: references: symbolic link" in err
 
 
 @pytest.mark.skipif(os.name == "nt", reason="the sync runs on Linux; creating links needs privileges on Windows")
