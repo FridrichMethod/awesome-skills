@@ -52,9 +52,8 @@ class TestSmartTrim:
 
     def test_prefer_sentence_boundary(self) -> None:
         text = "First sentence. Second sentence. Third sentence."
-        out = ss._smart_trim(text, target=30)
-        assert out.endswith(". ") or out.endswith(".")
-        assert len(out) <= 30
+        # At a target of 30 the first sentence ends in the first half, and the trim falls back to a word.
+        assert ss._smart_trim(text, target=36) == "First sentence. Second sentence."
 
     def test_fallback_to_word_boundary(self) -> None:
         text = "one two three four five six seven eight nine ten"
