@@ -3371,8 +3371,10 @@ def guard_source(source: Path, data: Path):
     """A local source must be a complete tree, not the sparse clone."""
     if overlap(source, data) or is_library_clone(source.parent):
         raise InstallError(f"Refusing the managed library clone as a local source: {display(source)}")
-    sparse = source.parent / ".git" / "info" / "sparse-checkout"
-    if sparse.is_file() and checkout_git(source.parent, "config", "--bool", "core.sparseCheckout") == "true":
+    # Git knows where: in a linked worktree .git is a file. The flag alone, set globally, hides nothing.
+    patterns = checkout_git(source.parent, "rev-parse", "--git-path", "info/sparse-checkout")
+    sparse = patterns and Path(patterns).is_file()
+    if sparse and checkout_git(source.parent, "config", "--bool", "core.sparseCheckout") == "true":
         raise InstallError(f"Refusing a sparse checkout as a local source: {display(source)}")
 
 

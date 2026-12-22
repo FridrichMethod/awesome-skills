@@ -1654,3 +1654,18 @@ def test_a_local_tree_reads_no_repository_above_its_own_broken_git(tmp_path, dot
     assert installer.checkout_git(outer, "rev-parse", "HEAD"), "the outer repository answers"
     assert installer.checkout_git(inner, "rev-parse", "HEAD") == ""
     assert installer.checkout_git(inner, "config", "--bool", "core.sparseCheckout") == ""
+
+
+@pytest.mark.parametrize("linked", [False, True])
+def test_a_sparse_checkout_is_no_local_source(remote, tmp_path, linked):
+    """Its missing skills would be removed. A linked worktree keeps its patterns in the main .git."""
+    home, upstream = remote
+    checkout = tmp_path / "linked" if linked else upstream.work
+    if linked:
+        git("-C", str(upstream.work), "worktree", "add", "-q", "--detach", str(checkout))
+    install = ["--source", str(checkout / "skills"), "--claude-only", "--manual", "@all"]
+    git("-C", str(checkout), "sparse-checkout", "set", "scripts", "skills/alpha")
+    with pytest.raises(installer.InstallError, match="Refusing a sparse checkout"):
+        installer.main(install)
+    git("-C", str(checkout), "sparse-checkout", "disable")
+    assert installer.main(install) == 0 and (home / ".claude/skills/beta").is_dir()
