@@ -286,6 +286,15 @@ def test_skills_the_installer_can_hide_pass(tmp_path, lines, files):
         ("note: x\x85y: z\n", {}, "holds U+0085"),
         ("", {"agents/openai.yaml": "interface:\n  display_name: a\u2028b: c\n"}, "holds U+2028"),
         ("", {"sub/SKILL.md": "---\nname: sub\ndescription: x\u2029y: z\n---\n"}, "holds U+2029"),
+        # An emoji as JSON tools escape it: PyYAML reads the surrogates, and Codex drops the whole file.
+        (
+            "",
+            {"agents/openai.yaml": 'interface:\n  display_name: "\\ud83e\\uddec A"\n'},
+            "openai.yaml is not valid YAML",
+        ),
+        ('summary: "\\ud83e\\uddec A"\n', {}, "frontmatter is not valid YAML to Codex"),
+        # Readable until the policy is added.
+        ("", {"agents/openai.yaml": "# c\n\ufeffinterface:\n  display_name: a\n"}, "would read differently"),
         # An alias that makes a node its own child: PyYAML loads it, and comparing it never ends.
         ("", {"agents/openai.yaml": "interface: &x\n  display_name: a\n  self: *x\n"}, "recursive YAML alias"),
         ("meta: &m\n  self: *m\n", {}, "recursive YAML alias"),

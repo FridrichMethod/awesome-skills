@@ -43,6 +43,10 @@ LIBRARY_INDEX_PATH = REPO_ROOT / "library_index.json"
 CATALOG = Path("docs/catalog.md")
 # Codex copies use the directory ID as their name.
 ID_MAX = 64
+# Codex parses YAML as libyaml does, which refuses some of what PyYAML's own scanner reads: an emoji
+# escaped as two surrogates (as JSON tools write it), or a tab that starts a block scalar's text. Run
+# safe_load first: it stops at deep nesting, where an older libyaml overflows the stack.
+STRICT_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 # Codex skill loader caps `description` at 1024 chars and rejects any
 # top-level frontmatter value containing an unquoted mid-line `: ` (which
@@ -1123,7 +1127,7 @@ class LibrarySources:
 def candidate_problems(prepared: Path, skill_id: str) -> list[str]:
     """Why a filtered, sanitized upstream skill must not enter skills/: the installer's own
     portability rules (Windows names, case-only collisions, links, git metadata files)
-    plus frontmatter it can parse. Checked before anything is copied into the library.
+    plus frontmatter it can parse and Codex loads. Checked before anything is copied into the library.
 
     A remote install verifies each copy's name with the installer's standard-library reader
     against library_index.json, which PyYAML wrote, so both must read the same name."""
@@ -1162,7 +1166,7 @@ def candidate_problems(prepared: Path, skill_id: str) -> list[str]:
 
 def copy_problems(prepared: Path, skill_id: str, data: bytes, metadata: dict | None = None) -> list[str]:
     """Why the installer could not make this skill's hidden or Codex copies safely: the frontmatter
-    Claude Code cannot parse (it would then ignore disable-model-invocation), then
+    Claude Code or Codex cannot parse (Claude Code then ignores disable-model-invocation), then
     `hidden_copy_problems`. The installer asks this of every skill it edits from a local tree."""
     try:
         return _copy_problems(prepared, skill_id, data, metadata)
@@ -1187,6 +1191,10 @@ def _copy_problems(prepared: Path, skill_id: str, data: bytes, metadata: dict | 
             "frontmatter holds `---` before its closing line, where Claude Code ends it and then drops "
             "every field, disable-model-invocation included"
         )
+    try:
+        yaml.compose(text, STRICT_LOADER)
+    except yaml.YAMLError as error:
+        problems.append(f"frontmatter is not valid YAML to Codex ({' '.join(str(error).split())})")
     return problems + hidden_copy_problems(prepared, skill_id, data, metadata)
 
 
@@ -1328,7 +1336,7 @@ def policy_problems(path: Path, label: str) -> list[str]:
     prefix = f"Cannot hide {label}: {installer.POLICY_FILE}"
     try:
         data = path.read_bytes()
-        before, original = yaml.compose(data), yaml.safe_load(data)
+        original, before = yaml.safe_load(data), yaml.compose(data, STRICT_LOADER)
     except OSError as error:
         return [f"{prefix} cannot be read ({error})"]
     except yaml.YAMLError as error:
@@ -1337,7 +1345,7 @@ def policy_problems(path: Path, label: str) -> list[str]:
         return [f"{prefix} is not a block-style mapping"]
     try:
         merged = installer.hidden_policy(data, label)
-        after, result = yaml.compose(merged), yaml.safe_load(merged)
+        result, after = yaml.safe_load(merged), yaml.compose(merged, STRICT_LOADER)
     except installer.InstallError as error:
         return [str(error)]
     except yaml.YAMLError:
