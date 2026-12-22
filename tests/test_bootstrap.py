@@ -193,6 +193,7 @@ def test_install_sh_from_a_checkout_keeps_the_script_folder_off_sys_path(remote,
     assert result.returncode == 0, result.stderr
     assert sorted(os.listdir(home / ".claude/skills")) == ["beta"]
     assert not planted.exists(), "-P: the installer's own folder is not on sys.path"
+    assert not (data_dir(home) / installer.CLONE).exists(), "a checkout install needs no library clone"
 
 
 def plant_installer(folder: Path) -> Path:
