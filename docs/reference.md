@@ -135,10 +135,11 @@ run finish before retrying.
 The installer checks an owned directory's fingerprint before replacing or
 removing it. It preserves modified copies, protected entries, and unrelated
 directories. `__pycache__` folders and `.DS_Store` files inside a copy do not
-count as modifications. An unrecorded copy can be adopted if it exactly
-matches the installer's client-specific output. A raw library tree must
-match exactly and be named individually in the primary destination. A
-matching frontmatter name alone never establishes ownership.
+count as modifications. Each update warns about modified copies that are
+behind the library. An unrecorded copy can be adopted if it exactly matches
+the installer's client-specific output. A raw library tree must match exactly
+and be named individually in the primary destination. A matching frontmatter
+name alone never establishes ownership.
 
 An update without explicit selection changes stops for a client if it
 would remove **at least 20** managed skills **and more than half** of

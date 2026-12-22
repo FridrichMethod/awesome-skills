@@ -300,6 +300,21 @@ def test_a_backup_recorded_with_its_sources_caches_is_restored(sandbox, monkeypa
     assert [installer.digest(installer.tree(copy, skip=())) for copy in copies] == before
 
 
+def test_a_modified_copy_behind_the_library_is_named_on_every_update(sandbox, capsys):
+    home, source = sandbox
+    run(source)
+    (home / ".claude/skills/alpha/helper.txt").write_text("user edit")
+    capsys.readouterr()
+    assert run(source) == 0
+    assert capsys.readouterr().err == "", "an edit of the current version is no news"
+    skill(source, "alpha", body="fixed upstream")
+    for _ in range(2):  # the first run updates the Codex copy
+        assert run(source) == 0
+        out, err = capsys.readouterr()
+        assert err == "awesome-skills: warning: kept modified copies that are behind the library: claude:alpha\n"
+    assert out == "Already current; selection preserved.\n"
+
+
 def test_claude_existing_user_edit_does_not_block_codex_fix(sandbox):
     home, source = sandbox
     target = home / ".claude/skills/alpha"

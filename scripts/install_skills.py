@@ -3828,6 +3828,14 @@ def run_update(args, git, home, state, data, source, url, branch, keep, reviewed
         plans = [p for p in plans if p["client"] not in held]
         if not plans:
             raise PersonNeeded("; ".join(held.values()))
+        behind = [
+            f"{p['client']}:{entry}"
+            for p in plans
+            for entry in {k["entry"] for k in p["preserved"]} & p["state"]["managed"].keys() & library.skills.keys()
+            if p["state"]["managed"][entry]["tree"] != library.skills[entry]["tree"]
+        ]
+        if behind:  # "Already current" would hide them
+            warn(f"kept modified copies that are behind the library: {', '.join(sorted(behind))}")
         for plan in plans:
             for action in plan["actions"]:
                 key = action.get("source")
