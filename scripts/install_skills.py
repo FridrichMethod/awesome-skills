@@ -3651,6 +3651,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):  # a path the encoding lacks must not fail a finished install
+        sys.stdout.reconfigure(errors="backslashreplace")
     subsets = [path for group in args.subset or [] for path in group.split(",")]
     if subsets:
         if (

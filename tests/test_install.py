@@ -151,6 +151,18 @@ def test_checkout_install_without_pyyaml_fails_once_with_a_clear_message(sandbox
     assert not list(home.iterdir()), "nothing is written before the check"
 
 
+def test_a_path_the_output_encoding_lacks_does_not_fail_an_install(sandbox):
+    """Captured output uses the ANSI code page on Windows, which may lack the user's own name."""
+    home, source = sandbox
+    home /= "\u738b"
+    home.mkdir()
+    env = dict(os.environ, HOME=str(home), USERPROFILE=str(home), LOCALAPPDATA=str(home / "AppData/Local"))
+    command = [sys.executable, "-B", str(ROOT / "scripts/install_skills.py"), "--source", str(source)]
+    result = subprocess.run(command, capture_output=True, env=dict(env, PYTHONIOENCODING="cp1252"))
+    assert result.returncode == 0, result.stderr
+    assert b"\\u738b" in result.stdout.split(b"Recovery backup: ")[1]
+
+
 def test_unselected_copies_are_never_adopted_or_removed(sandbox, capsys):
     # An unmanaged directory identical to a library skill is not ours to remove.
     home, source = sandbox
