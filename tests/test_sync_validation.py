@@ -379,6 +379,27 @@ def test_a_linked_gitattributes_is_never_read(pipeline, tmp_path):
     assert (library.skills_dest / "good/notes.txt").read_text() == "kept\n"
 
 
+@pytest.mark.parametrize(
+    ("pattern", "expected"),
+    [
+        ("*.png", ["a.png", "docs/b.png", "docs/deep/c.png", "skills/x/docs/b.png"]),
+        ("/docs/*.png", ["docs/b.png"]),
+        ("docs/b.png", ["docs/b.png"]),
+        ("docs/**", ["docs/b.png", "docs/deep/c.png"]),
+        ("**/docs/**", ["docs/b.png", "docs/deep/c.png", "skills/x/docs/b.png"]),
+        ("**.png", ["a.png", "docs/b.png", "docs/deep/c.png", "skills/x/docs/b.png"]),
+        ("docs/b**", ["docs/b.png"]),
+    ],
+)
+def test_lfs_patterns_match_the_files_git_would_match(tmp_path, pattern, expected):
+    for rel in ("a.png", "docs/b.png", "docs/deep/c.png", "skills/x/docs/b.png"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("pointer\n")
+    (tmp_path / ".gitattributes").write_text(f"{pattern} filter=lfs diff=lfs merge=lfs -text\n")
+    found = ss.find_lfs_pointer_files(tmp_path)
+    assert sorted(p.relative_to(tmp_path.resolve()).as_posix() for p in found) == expected
+
+
 def test_portability_rules():
     assert installer.name_problem("aux.md") and installer.name_problem("x.") and installer.name_problem("a:b")
     assert not installer.name_problem("console.md")

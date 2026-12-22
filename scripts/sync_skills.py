@@ -229,8 +229,11 @@ def find_lfs_pointer_files(repo: Path) -> set[Path]:
             line = line.strip()
             if not line or line.startswith("#") or "filter=lfs" not in line:
                 continue
-            pattern = line.split()[0]
-            for match in base.rglob(pattern):
+            # Git reads ** inside a name as *, where Python 3.11 raises, and anchors a pattern that holds a
+            # slash. Before Python 3.13 a final ** finds only folders.
+            pattern = "/".join(p if p == "**" else re.sub(r"\*+", "*", p) for p in line.split()[0].split("/"))
+            find = base.glob if "/" in pattern else base.rglob
+            for match in find(pattern.lstrip("/") + ("/*" if pattern.split("/")[-1] == "**" else "")):
                 if match.is_file():
                     lfs_paths.add(match.resolve())
     return lfs_paths
