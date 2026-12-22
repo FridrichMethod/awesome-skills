@@ -1703,6 +1703,10 @@ class GitLibrary(Library):
             return
         if not self.worktree:
             raise InstallError("Internal error: preparing content from a read-only library")
+        leftover = self.repo / "skills"
+        if plain_dir(leftover):  # a killed run's: git keeps a file already there, even one cut short
+            rmtree(leftover)
+            self._sparse(["scripts"])
         self._prepared = True
         self._sparse(["scripts", *(f"skills/{skill_id}" for skill_id in sorted(set(ids)))])
 

@@ -1278,6 +1278,29 @@ def test_a_provenance_file_that_cannot_be_fetched_never_hides_a_changed_owner(re
         run("--claude-only")
 
 
+@pytest.mark.parametrize("flags", [[], ["--no-fetch"]], ids=["update", "no-fetch"])
+@pytest.mark.parametrize("killed", ["during-checkout", "after-checkout"])
+def test_a_skill_file_cut_short_by_a_killed_run_is_written_again(remote, monkeypatch, killed, flags):
+    home, _ = remote
+    run("--claude-only", "--selection", "alpha", "--manual", "")
+    original = installer.GitLibrary.prepare
+
+    def prepare(self, ids):
+        if killed == "after-checkout":  # git had recorded the files as checked out
+            original(self, ids)
+        put(self.repo / "skills/beta/helper.txt", "beta")
+        self._prepared = False  # release() never ran
+        raise installer.InstallError("killed")
+
+    with monkeypatch.context() as dying:
+        dying.setattr(installer.GitLibrary, "prepare", prepare)
+        with pytest.raises(installer.InstallError, match="killed"):
+            run("--claude-only", "--enable", "beta")
+    assert run("--claude-only", "--enable", "beta", *flags) == 0
+    assert (home / ".claude/skills/beta/helper.txt").read_bytes() == b"beta support\n"
+    assert not (clone(home) / "skills").exists()
+
+
 def fail_once(monkeypatch, command: str, stderr: str) -> list:
     original, calls = installer.Git.run, []
 
