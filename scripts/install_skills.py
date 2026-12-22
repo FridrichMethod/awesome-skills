@@ -1801,7 +1801,7 @@ def sweep_clone_leftovers(data: Path):
             warn(f"removed {len(stale)} stale git lock file(s) in {display(git_dir)}")
 
 
-def heal_clone(git: Git, data: Path, url: str, branch: str, error: GitError) -> bool:
+def heal_clone(git: Git, data: Path, url: str, branch: str, error: GitError, *, expected: str | None = None) -> bool:
     """A corrupted clone is moved aside and cloned again once, if the remote answers."""
     if not corrupted(error):
         return False
@@ -1813,7 +1813,7 @@ def heal_clone(git: Git, data: Path, url: str, branch: str, error: GitError) -> 
     move(data / CLONE, broken)
     warn(f"library clone is damaged ({error}); moved it to {display(broken)} and cloning again")
     try:
-        create_clone(git, data, url, branch)
+        create_clone(git, data, url, branch, expected=expected)
     except BaseException:
         if not os.path.lexists(data / CLONE):  # the launcher and search still run its scripts
             move(broken, data / CLONE)
@@ -1872,9 +1872,18 @@ def existing_clone(data: Path) -> Path:
 
 
 @contextmanager
-def open_library(git: Git | None, source: Path | None, data: Path, url: str, branch: str, mode: str, fetch: bool):
-    """Mode "apply" updates and checks out the clone, "dry-run" only fetches; without fetch both
-    use its checkout. Lock held."""
+def open_library(
+    git: Git | None,
+    source: Path | None,
+    data: Path,
+    url: str,
+    branch: str,
+    mode: str,
+    fetch: bool,
+    reviewed: str | None = None,
+):
+    """Mode "apply" updates and checks out the clone, "dry-run" only fetches (and rebuilds a damaged
+    clone at the commit a person reviewed); without fetch both use its checkout. Lock held."""
     if git is None:
         yield DirLibrary(source)
         return
@@ -1886,7 +1895,12 @@ def open_library(git: Git | None, source: Path | None, data: Path, url: str, bra
         head = git.text(repo, "rev-parse", "--verify", "HEAD^{commit}")
         library = GitLibrary(git, repo, head, worktree=mode == "apply")
     elif mode == "dry-run":
-        library = refresh_clone(git, data, url, branch, checkout=False)[0]
+        try:
+            library = refresh_clone(git, data, url, branch, checkout=False)[0]
+        except GitError as exc:
+            if reviewed is None or not heal_clone(git, data, url, branch, exc, expected=reviewed):
+                raise
+            library = refresh_clone(git, data, url, branch, checkout=False)[0]
     else:
         library, moved = update_clone(git, data, url, branch)
     try:
@@ -3766,7 +3780,9 @@ def run_update(args, git, home, state, data, source, url, branch, keep, reviewed
             else:
                 create_clone(git, data, url, branch, expected=reviewed[0])
                 fetch = False
-        library = stack.enter_context(open_library(git, source, data, url, branch, mode, fetch))
+        library = stack.enter_context(
+            open_library(git, source, data, url, branch, mode, fetch, reviewed and reviewed[0])
+        )
         plans, held = planned(args, clients, library, data)
         if reviewed is not None and reviewed != review_key(library, plans, held):
             raise InstallError("Library or install plan changed during review. Run the menu again.")

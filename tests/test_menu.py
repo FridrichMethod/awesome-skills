@@ -268,3 +268,35 @@ def test_remote_moves_during_review(tmp_path, monkeypatch, existing):
         assert not repo.exists()
         assert not (data_dir(home) / "codex.json").exists()
         assert not (home / ".codex/skills").exists()
+
+
+@pytest.mark.skipif(not shutil.which("git"), reason="needs git")
+@pytest.mark.parametrize("moves", [False, True])
+def test_a_confirmed_review_rebuilds_a_damaged_clone_at_the_reviewed_tip(tmp_path, monkeypatch, moves):
+    home = isolate(monkeypatch, tmp_path)
+    upstream = Upstream(tmp_path)
+    monkeypatch.setenv("SKILLS_REPOSITORY_URL", upstream.url)
+    assert installer.main(["--remote", "--codex-only"]) == 0
+    upstream.skill("gamma")
+    upstream.commit("reviewed")
+    head = data_dir(home) / installer.CLONE / ".git/HEAD"
+    head.write_text("garbage\n")
+    with pytest.raises(installer.GitError):  # a plain preview never rebuilds it
+        installer.main(["--remote", "--codex-only", "--dry-run"])
+    assert head.read_text() == "garbage\n"
+    if moves:
+
+        def move_tip(self, plans):
+            upstream.skill("surprise")
+            upstream.commit()
+
+        with monkeypatch.context() as review:
+            respond(review, "2\n5\n")
+            review.setattr(installer.InstallMenu, "confirm", move_tip)
+            with pytest.raises(installer.InstallError, match="changed during review"):
+                installer.main(["--remote", "-i"])
+        assert head.read_text() == "garbage\n", "an unreviewed tip never becomes the launcher's checkout"
+    respond(monkeypatch, "2\n5\ny\n")
+    assert installer.main(["--remote", "-i"]) == 0
+    assert head.read_text().strip() == upstream.rev("main")
+    assert ("surprise" in state(home, "codex")["managed"]) == moves
