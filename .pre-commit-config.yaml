@@ -1,11 +1,12 @@
 # Pre-commit hooks for the repo's own files. The skills/ directory is
 # explicitly excluded — it's managed by the weekly sync workflow and
-# contains upstream content we don't want to reformat.
+# contains upstream content we don't want to reformat. The license texts
+# are third-party too, and the sync copies them into packages byte for byte.
 #
 # Setup:
 #   pip install pre-commit
 #   pre-commit install
-exclude: ^skills/
+exclude: ^(skills|scripts/licenses)/
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
