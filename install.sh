@@ -39,7 +39,8 @@ if [[ $# -eq 0 && -z "${CI:-}" && -t 1 && -t 2 &&
   set -- --auto-interactive
 fi
 if [[ -n "$script_path" && -f "$script_path" ]]; then
-  script_dir="$(cd "$(dirname "$script_path")" && pwd -P)"
+  # With the caller's CDPATH, cd may print the folder as well.
+  script_dir="$(CDPATH='' cd "$(dirname "$script_path")" && pwd -P)"
   if [[ -f "$script_dir/scripts/install_skills.py" ]]; then
     if "$python" -I -c "$trusted" "$script_dir"; then
       exec "$python" -P -B "$script_dir/scripts/install_skills.py" "$@"

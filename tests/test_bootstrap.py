@@ -196,6 +196,21 @@ def test_install_sh_from_a_checkout_keeps_the_script_folder_off_sys_path(remote,
     assert not (data_dir(home) / installer.CLONE).exists(), "a checkout install needs no library clone"
 
 
+@pytest.mark.skipif(WINDOWS or not shutil.which("bash"), reason="install.sh is the POSIX bootstrap")
+def test_install_sh_finds_its_checkout_by_a_relative_path_under_cdpath(tmp_path):
+    """cd prints the folder it finds through CDPATH: that line must not end up in the script's folder,
+    or the bootstrap silently downloads an installer instead of running the checkout's."""
+    checkout = tmp_path / "checkout"
+    put(checkout / "scripts/install_skills.py", "import sys\nprint('adjacent', *sys.argv[1:])\n")
+    (checkout / "skills").mkdir()
+    shutil.copyfile(ROOT / "install.sh", checkout / "install.sh")
+    env = {**os.environ, "CDPATH": str(tmp_path), "SKILLS_PYTHON": sys.executable}
+    env["SKILLS_INSTALLER_URL"] = (tmp_path / "missing.py").as_uri()
+    command = ["bash", "checkout/install.sh", "--list"]
+    result = subprocess.run(command, env=env, cwd=tmp_path, capture_output=True, text=True)
+    assert result.stdout == "adjacent --list\n", result.stderr
+
+
 def plant_installer(folder: Path) -> Path:
     """A scripts/install_skills.py beside a staged bootstrap, with the skills/ folder a checkout has:
     run, it writes a marker. Returns the marker's path."""
