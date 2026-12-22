@@ -201,6 +201,20 @@ def test_the_exact_id_outranks_skills_that_mention_it_more_often(library):
     ]
 
 
+def test_a_match_inside_another_word_ranks_below_a_word_of_the_description(library):
+    index = json.loads((library / installer.INDEX).read_text())
+    index["skills"].update(
+        {
+            "internal-journalism": {"name": "internal-journalism", "description": "Newsroom style."},
+            "sequencing": {"name": "sequencing", "description": "Aligns reads (RNA, DNA)."},
+            "bulkrna": {"name": "bulkrna", "description": "Counts transcripts."},
+        }
+    )
+    (library / installer.INDEX).write_text(json.dumps(index))
+    found = [line.split(" ")[0] for line in search(library, "rna").stdout.splitlines()[1:]]
+    assert found == ["rna_tools", "bulkrna", "sequencing", "internal-journalism"]
+
+
 def test_a_printed_windows_path_drops_the_extended_length_prefix():
     """The state keeps the prefix; PowerShell's default -Path does not open it."""
     for saved, shown in [

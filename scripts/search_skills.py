@@ -39,7 +39,11 @@ def score(query: list[str], skill_id: str, info: dict) -> int | None:
         return None
     points = 1000 if query and query in (words(skill_id), words(info.get("name", ""))) else 0
     for word in query:
-        points += 20 * (f" {word} " in head) + 10 * (word in head) + 3 * (f" {word} " in body) + (word in body)
+        # Inside another word ("RNA" in "journalism") a match counts least; one may end a compound name
+        # ("ligandmpnn"). Prose has punctuation: "(RNA, DNA)".
+        points += 20 * (f" {word} " in head) + 10 * (f" {word}" in head or f"{word} " in head) + (word in head)
+        starts = re.search(rf"(?<!\w){re.escape(word)}", body) is not None
+        points += 3 * (f" {word} " in body) + 4 * starts + (word in body)
     return points
 
 
