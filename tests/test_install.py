@@ -1049,6 +1049,21 @@ def test_old_backups_are_pruned_to_the_newest_few(sandbox, monkeypatch):
     assert (home / ".codex/skills/alpha").exists()
 
 
+def test_an_old_backup_that_cannot_be_deleted_fails_nothing(sandbox, monkeypatch, capsys):
+    """The update is done when the pruning starts: a file held open leaves the backup for a later one."""
+    home, source = sandbox
+    monkeypatch.setenv("SKILLS_KEEP_BACKUPS", "1")
+    run(source)
+    revise(source)
+    capsys.readouterr()
+    with monkeypatch.context() as patched:
+        patched.setattr(installer, "rmtree", lambda path: (_ for _ in ()).throw(PermissionError(13, "in use", path)))
+        assert run(source) == 0
+    assert "for a later run" in capsys.readouterr().err and len(backups(home)) == 2
+    (source / "alpha/helper.txt").write_text("alpha revised again\n")
+    assert run(source) == 0 and len(backups(home)) == 1
+
+
 @pytest.mark.parametrize("damaged", ["restore.json", "claude.json"])
 def test_an_unreadable_state_file_is_named(sandbox, damaged):
     home, source = sandbox

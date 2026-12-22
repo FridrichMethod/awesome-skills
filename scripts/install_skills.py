@@ -2667,12 +2667,15 @@ def recover(state: Path, keep: int = KEEP_BACKUPS) -> Path | None:
 
 def prune_backups(state: Path, keep: int):
     """Keep the newest journals (with the copies of a backup that keeps them), and every one still
-    applying."""
+    applying. A failure only warns, as in drop_copies."""
     if keep <= 0:
         return
     for saved in backup_dirs(state)[:-keep]:
-        if read_json(saved / "restore.json", {}).get("status") in {"complete", "restored", "preparing", None}:
-            rmtree(saved)
+        try:
+            if read_json(saved / "restore.json", {}).get("status") in {"complete", "restored", "preparing", None}:
+                rmtree(saved)
+        except (InstallError, OSError) as exc:
+            warn(f"{display(saved)} stays for a later run: {exc}")
 
 
 def held_trees(journal: dict, made: bool) -> set | None:
