@@ -358,9 +358,13 @@ def test_tree_digest_includes_paths_empty_directories_and_executable_bits(tmp_pa
     assert ss.skill_tree_digest(root) != baseline
 
 
-def test_bad_manifest_fails_closed(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("skill_id", "origins"),
+    [("../escape", [origin()]), ("..", [origin()]), ("example", []), ("example", [origin(revision="")])],
+)
+def test_bad_manifest_fails_closed(tmp_path: Path, skill_id: str, origins: list) -> None:
     metadata = tmp_path / "library_sources.json"
-    metadata.write_text(json.dumps({"../escape": {"origins": []}}))
+    metadata.write_text(json.dumps({skill_id: {"origins": origins}}))
     with pytest.raises(ValueError, match="Invalid library provenance"):
         ss.LibrarySources(tmp_path / "library", metadata)
 
