@@ -827,9 +827,12 @@ def skill_ids(skills: Path) -> list[str]:
 
 # --- Hidden copies
 
-# Codex's bundled system skills (0.165): the sync gives a library skill of such an ID a
+# Codex's bundled system skills (0.179): the sync gives a library skill of such an ID a
 # source-qualified one, since `$ID` would be ambiguous.
-CODEX_SYSTEM_SKILLS = frozenset({"imagegen", "openai-docs", "review-agent", "skill-creator", "skill-installer"})
+CODEX_SYSTEM_SKILLS = frozenset(
+    "create-statusline imagegen match-settings-to-the-task openai-docs review-agent skill-creator "
+    "skill-installer".split()
+)
 # Claude Code's own commands and bundled skills (2.1.316, listed by `claude -p` and the interactive
 # ones): a personal skill folder of that name takes over /NAME, its allowed-tools and !`...` lines
 # included, while the model listing still shows the bundled text. Never a Claude copy; the sync gives

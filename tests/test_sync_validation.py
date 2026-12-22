@@ -464,6 +464,15 @@ def test_claude_code_command_names_get_a_source_qualified_id(pipeline):
     assert ss.library_problems(library.skills_dest) == []
 
 
+@pytest.mark.parametrize("name", ["create-statusline", "match-settings-to-the-task"])
+def test_codex_system_skill_names_get_a_source_qualified_id(pipeline, name):
+    """With such an ID, $ID matches two skills and Codex injects neither."""
+    library, _, builders = pipeline
+    builders.append(lambda dest: [write_skill(dest / f"skills/{name}")])
+    assert sync(pipeline)["new"] == 1
+    assert [p.name for p in library.skills_dest.iterdir()] == [f"{name}-one"]
+
+
 def test_reserved_library_ids_move_to_their_variant_with_provenance(tmp_path):
     skills = tmp_path / "skills"
     write_skill(skills / "review-agent", extra={"notes.md": "kept\n"})
