@@ -156,4 +156,18 @@ On Windows, run `.\install.ps1 --interactive` with PyYAML available to the
 selected Python. Keep the checkout and Python environment in place for the
 launcher. Update the checkout before running the installer again.
 
+## Uninstall
+
+Clear both sets for each client. In the same command, add
+`--remove-optional ID` for each add-on.
+
+```bash
+"$skills" --claude-only --selection= --manual=
+"$skills" --codex-only --selection= --manual=
+```
+
+Modified copies and your own skills stay in place. Then delete the
+[data and state directories](reference.md#environment-variables), which hold
+the library, launcher, saved choices and recovery backups.
+
 See the [reference](reference.md) for flags, custom locations and recovery.
