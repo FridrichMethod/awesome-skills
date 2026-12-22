@@ -410,6 +410,17 @@ def test_a_second_root_linked_into_codexs_first_names_the_fix_that_works(sandbox
     assert "SKILLS_CODEX_DEST2" not in err
 
 
+def test_a_link_to_itself_blocks_no_update(sandbox, tmp_path):
+    """Path.resolve() raises on such a loop before Python 3.13."""
+    home, source = sandbox
+    if not can_symlink(tmp_path):
+        pytest.skip("symlinks unavailable")
+    (home / ".agents/skills").mkdir(parents=True)
+    (home / ".agents/skills/loop").symlink_to("loop", target_is_directory=True)
+    assert run(source) == 0
+    assert os.path.islink(home / ".agents/skills/loop") and codex_copy(home, "alpha").is_dir()
+
+
 INTO_CLAUDE = "leads into Claude's skills"
 NO_CODEX = ["--codex-only", "--selection", "", "--manual", ""]  # the remedies that keep the link
 SEEN_ONLY = ["--claude-only", "--manual", ""]

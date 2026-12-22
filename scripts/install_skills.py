@@ -3172,7 +3172,7 @@ def codex_view_of_claude(agents: Path, codex_root: Path, claude: list[Path]) -> 
         except OSError:
             links = []
         for link in links:
-            target = native(link.resolve())
+            target = native(Path(os.path.realpath(link)))  # resolve() raises on a loop before Python 3.13
             found = next((c for c, r in roots if target == r or target in r.parents), None)
             if found:
                 return link, found
