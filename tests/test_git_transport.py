@@ -1161,6 +1161,21 @@ def test_ssh_never_prompts_or_waits_forever_unless_configured(remote, monkeypatc
     assert installer.Git().env["GIT_SSH_COMMAND"] == "ssh -i fixture-key"
 
 
+def test_only_transfers_run_without_lazy_fetching(remote, monkeypatch):
+    """Checked by the environment alone: with a shallow remote, git would fork without limit."""
+    original, seen = subprocess.run, {}
+
+    def spy(command, **kwargs):
+        for name in ("clone", "fetch", "sparse-checkout", "cat-file"):
+            if name in command:
+                seen.setdefault(name, set()).add(kwargs["env"].get("GIT_NO_LAZY_FETCH"))
+        return original(command, **kwargs)
+
+    monkeypatch.setattr(installer.subprocess, "run", spy)
+    assert run() == 0 and run() == 0
+    assert seen == {"clone": {"1"}, "fetch": {"1"}, "sparse-checkout": {None}, "cat-file": {None}}
+
+
 def test_a_failed_blob_download_is_reported_not_healed(remote, monkeypatch):
     home, upstream = remote
     run()

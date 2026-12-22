@@ -1196,11 +1196,13 @@ class Git:
         return [*command, *args]
 
     def run(self, repo: Path | None, *args: str, stdin: str = "", check: bool = True) -> bytes:
+        # A transfer never needs a lazy fetch, and from a shallow remote git 2.43 nests them without end.
+        env = self.env | {"GIT_NO_LAZY_FETCH": "1"} if {"clone", "fetch"} & set(args) else self.env
         result = subprocess.run(
             self.command(repo, *args),
             input=stdin.encode(),
             capture_output=True,
-            env=self.env,
+            env=env,
             cwd=self.cwd if repo is None else None,
         )
         if check and result.returncode:
