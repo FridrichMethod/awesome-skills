@@ -536,7 +536,9 @@ installer.main(sys.argv[3:])
 
 def killed_at(step: str, *args):
     command = [sys.executable, "-B", "-c", KILLED_AT, str(ROOT), step, "--remote", *args]
-    result = subprocess.run(command, capture_output=True, text=True)
+    kept = str(Path(os.environ["HOME"]).parent)  # the kill skips the installer's own cleanup
+    env = {**os.environ, "TMPDIR": kept, "TEMP": kept, "TMP": kept}
+    result = subprocess.run(command, capture_output=True, text=True, env=env)
     assert result.returncode == 137, result.stderr
 
 
