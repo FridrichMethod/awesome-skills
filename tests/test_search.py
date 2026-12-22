@@ -121,14 +121,14 @@ def test_search_browses_a_parent_and_prefers_curated_variants_unless_named(libra
     path = library / installer.INDEX
     index = json.loads(path.read_text())
     index["skills"]["single-cell-qc"]["name"] = "single-cell-qc"
-    index["skills"]["other-version"] = index["skills"]["single-cell-qc"]
+    index["skills"]["variant"] = index["skills"]["single-cell-qc"]
     index["subsets"] = {
-        "bio/cells": ["other-version"],
+        "bio/cells": ["variant"],
         "bio/other": ["alpha"],
-        "catalog/bio/test": ["single-cell-qc", "other-version"],
+        "catalog/bio/test": ["single-cell-qc", "variant"],
     }
     path.write_text(json.dumps(index))
-    assert search(library, "single", "cell", "qc").stdout.splitlines()[1].startswith("other-version - ")
+    assert search(library, "single", "cell", "qc").stdout.splitlines()[1].startswith("variant - ")
     assert search(library, "single-cell-qc").stdout.splitlines()[1].startswith("single-cell-qc - ")
     assert search(library, "--subset", "bio").stdout.startswith("2 match(es)")
     assert search(library, "--subset", "bio", "qc").stdout.startswith("1 match(es)")
