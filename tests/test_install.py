@@ -449,17 +449,20 @@ def test_restore_takes_the_lock(sandbox):
     assert (home / ".claude/skills/alpha").exists()
 
 
-@pytest.mark.parametrize("damage", ["missing", "edited"])
-def test_restore_never_removes_a_live_copy_for_a_damaged_saved_one(sandbox, damage):
+@pytest.mark.parametrize("skill_id, damage", [("alpha", "missing"), ("alpha", "edited"), ("gamma", "missing")])
+def test_restore_refuses_a_damaged_saved_copy(sandbox, skill_id, damage):
+    """Of a replaced skill (alpha) or of one the update removed (gamma)."""
     home, source = sandbox
+    skill(source, "gamma")
     run(source, "--claude-only")
     revise(source)
+    shutil.rmtree(source / "gamma")
     run(source, "--claude-only")
     backup = backups(home)[-1]
     if damage == "missing":
-        shutil.rmtree(backup / "claude/alpha")
+        shutil.rmtree(backup / "claude" / skill_id)
     else:
-        (backup / "claude/alpha/helper.txt").write_text("edited\n")
+        (backup / "claude" / skill_id / "helper.txt").write_text("edited\n")
     before = installer.fingerprint(home)
     with pytest.raises(installer.InstallError, match="Missing or changed recovery copy"):
         run(source, "--restore", str(backup))
