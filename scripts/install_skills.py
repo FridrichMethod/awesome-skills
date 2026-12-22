@@ -1810,7 +1810,13 @@ def heal_clone(git: Git, data: Path, url: str, branch: str, error: GitError) -> 
     broken = data / f"{CLONE}.broken-{time.time_ns():020d}"
     move(data / CLONE, broken)
     warn(f"library clone is damaged ({error}); moved it to {display(broken)} and cloning again")
-    create_clone(git, data, url, branch)
+    try:
+        create_clone(git, data, url, branch)
+    except BaseException:
+        if not os.path.lexists(data / CLONE):  # the launcher and search still run its scripts
+            move(broken, data / CLONE)
+            warn(f"put the damaged clone back at {display(data / CLONE)}")
+        raise
     return True
 
 

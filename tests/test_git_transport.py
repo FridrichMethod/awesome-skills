@@ -1047,6 +1047,29 @@ def test_a_broken_clone_is_moved_aside_once_and_cloned_again(remote, capsys):
     assert len(list(data_dir(home).glob(f"{installer.CLONE}.broken-*"))) == 1
 
 
+def test_a_broken_clone_stays_until_its_replacement_is_ready(remote, monkeypatch):
+    """The launcher runs the clone's own scripts, so an install must never be left without one."""
+    home, _ = remote
+    run()
+    repo = clone(home)
+    put(repo / ".git/HEAD", "garbage\n")
+    original = installer.Git.run
+
+    def no_clone(self, target, *args, **kwargs):
+        if args[0] == "clone":
+            raise installer.GitError("git clone failed: fatal: early EOF", "fatal: early EOF")
+        return original(self, target, *args, **kwargs)
+
+    with monkeypatch.context() as link:
+        link.setattr(installer.Git, "run", no_clone)
+        with pytest.raises(installer.GitError, match="git clone failed"):
+            run()
+    assert (repo / "scripts/install_skills.py").is_file()
+    assert not list(data_dir(home).glob(f"{installer.CLONE}.broken-*"))
+    assert run() == 0
+    assert git("-C", str(repo), "rev-parse", "HEAD")
+
+
 def test_inherited_git_environment_never_reaches_another_repository(remote, monkeypatch, tmp_path):
     home, upstream = remote
     other = tmp_path / "other"
