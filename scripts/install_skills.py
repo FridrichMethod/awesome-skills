@@ -1616,9 +1616,9 @@ class GitLibrary(Library):
                     kinds[parts[1]][rel] = "file"
                 else:
                     kinds[parts[1]][rel] = {"120000": "link", "160000": "submodule"}.get(mode, f"mode {mode}")
-        index = check_index(self._json(INDEX, required=True))
+        index = check_index(self._json(INDEX))
         self.subsets = subset_groups(index.get("subsets", {}))
-        provenance = self._json(PROVENANCE, required=False)
+        provenance = self._json(PROVENANCE)
         ids = sorted(i for i in trees if "SKILL.md" in files.get(i, {}))
         self.optional = optional_catalog(index.get("optional", {}), ids)
         indexed = {i for i in ids if valid_index_entry(index["skills"].get(i))}
@@ -1634,9 +1634,8 @@ class GitLibrary(Library):
         self._files = files
         self.configure_aliases()
 
-    def _json(self, name: str, required: bool) -> dict:
-        raw = self.git.run(self.repo, "cat-file", "blob", f"{self.revision}:{name}", check=required)
-        value = json.loads(raw.decode("utf-8")) if raw else {}
+    def _json(self, name: str) -> dict:
+        value = json.loads(self.git.run(self.repo, "cat-file", "blob", f"{self.revision}:{name}").decode("utf-8"))
         if not isinstance(value, dict):
             raise InstallError(f"Expected an object: {name} at {self.revision[:12]}")
         return value

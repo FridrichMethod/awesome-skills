@@ -1222,6 +1222,39 @@ def test_a_failed_blob_download_is_reported_not_healed(remote, monkeypatch):
     assert (home / ".claude/skills/alpha/helper.txt").read_bytes() == b"alpha revised\n"
 
 
+def test_a_provenance_file_that_cannot_be_fetched_never_hides_a_changed_owner(remote, monkeypatch):
+    home, upstream = remote
+
+    def publish(owner):
+        origin = {"repository": f"https://github.com/{owner}/alpha", "path": "skills/alpha", "current": True}
+        put(upstream.work / installer.PROVENANCE, json.dumps({"alpha": {"origins": [origin]}}))
+        upstream.skill("alpha", body=owner)
+        upstream.commit(owner)
+
+    publish("original")
+    assert run("--claude-only", "--enable", "alpha") == 0
+    before = snapshot(home / ".claude"), manifest(home, "claude")
+    publish("another")
+    original, away = installer.Git.run, upstream.bare.with_name("away.git")
+
+    def drop_provenance(self, repo, *args, **kwargs):
+        if args[0] != "cat-file" or not args[-1].endswith(installer.PROVENANCE):
+            return original(self, repo, *args, **kwargs)
+        upstream.bare.rename(away)
+        try:
+            return original(self, repo, *args, **kwargs)
+        finally:
+            away.rename(upstream.bare)
+
+    with monkeypatch.context() as link:
+        link.setattr(installer.Git, "run", drop_provenance)
+        with pytest.raises(installer.GitError, match="git cat-file failed"):
+            run("--claude-only")
+    assert (snapshot(home / ".claude"), manifest(home, "claude")) == before
+    with pytest.raises(installer.PersonNeeded, match="different source"):
+        run("--claude-only")
+
+
 def fail_once(monkeypatch, command: str, stderr: str) -> list:
     original, calls = installer.Git.run, []
 
