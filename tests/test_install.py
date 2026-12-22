@@ -536,6 +536,17 @@ def test_local_shell_updater_preserves_selection_without_arguments(sandbox):
     assert hidden_from_codex(codex_copy(home, "beta")) and not hidden_from_codex(codex_copy(home, "alpha"))
 
 
+@pytest.mark.parametrize("flags, message", [(["--search", "alpha"], "add --list"), (["--remote"], "not a downloaded")])
+def test_a_flag_that_would_be_ignored_is_refused(sandbox, monkeypatch, capsys, flags, message):
+    """--search alone would update both clients, --source with --remote install another library."""
+    home, source = sandbox
+    monkeypatch.setenv("SKILLS_REPOSITORY_URL", (home / "no-remote").as_uri())
+    with pytest.raises(SystemExit) as exc:
+        run(source, *flags)
+    assert exc.value.code == 2 and message in capsys.readouterr().err
+    assert not list(home.iterdir())
+
+
 def test_a_local_install_needs_the_installer_file_itself(sandbox):
     """Without a file of its own (a script on standard input, or `python -c`) the installer knows no
     absolute path for itself, its search helper or sync_skills.py: a local install then refuses

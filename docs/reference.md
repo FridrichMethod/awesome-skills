@@ -56,7 +56,7 @@ add-ons. Clearing one set leaves the others intact. Bash accepts
 | Option | Effect |
 | --- | --- |
 | `--list` | Print bundled IDs, names, descriptions, tree IDs, origins, and conflicts as JSON. |
-| `--search TEXT` | Filter `--list` by a case-insensitive substring of an ID, name, description, or origin. Without `--list`, the installer can run an update. |
+| `--search TEXT` | Filter `--list` by a case-insensitive substring of an ID, name, description, or origin. Requires `--list`. |
 | `--list-subsets` | Print topic and source paths with distinct skill counts. |
 | `--list-optional` | Print external package pins and requirements as JSON without downloading packages. |
 | `--source DIR` | From a local installer, read a complete skills directory. A sparse checkout or installer-managed clone cannot serve as a local source. |

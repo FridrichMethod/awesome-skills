@@ -3654,6 +3654,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):  # a path the encoding lacks must not fail a finished install
         sys.stdout.reconfigure(errors="backslashreplace")
+    if args.search and not args.list:
+        parser.error("--search filters --list: add --list, or run `awesome-skills search TEXT`")
+    if args.remote and args.source is not None:
+        parser.error("--source needs a local installer, not a downloaded one")
     subsets = [path for group in args.subset or [] for path in group.split(",")]
     if subsets:
         if (
@@ -3684,9 +3688,7 @@ def main(argv: list[str] | None = None) -> int:
     menu = args.interactive or args.auto_interactive
     if menu and args.profile:
         parser.error("--profile cannot be combined with the menu")
-    if (menu or args.profile) and (
-        changes or args.list or args.list_subsets or args.list_optional or args.search or args.restore
-    ):
+    if (menu or args.profile) and (changes or args.list or args.list_subsets or args.list_optional or args.restore):
         parser.error("the menu and --profile exclude explicit selections, listing and --restore")
     if changes and not (args.codex_only or args.claude_only):
         parser.error("selection changes require --codex-only or --claude-only")

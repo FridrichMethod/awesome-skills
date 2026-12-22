@@ -91,6 +91,8 @@ def test_piped_install_sh(remote, tmp_path):
     planted = plant_modules(tmp_path / "caller")  # the directory the hook or the user runs it from
     check_contract(home, env, ["bash", str(piped)], cwd=tmp_path / "caller")
     assert not planted.exists(), "the installer runs isolated (-I): the caller's directory is not on sys.path"
+    local = subprocess.run(["bash", str(piped), "--source", str(ROOT / "skills")], env=env, capture_output=True)
+    assert local.returncode == 2 and b"--source needs a local installer" in local.stderr, local.stderr
     missing = subprocess.run(["bash", str(piped)], env={**env, "SKILLS_PYTHON": "no-such-python"}, capture_output=True)
     assert missing.returncode == 1 and b"Python 3.11+ is required" in missing.stderr
     old = tmp_path / "old-python"  # stands in for a python3 older than 3.11
