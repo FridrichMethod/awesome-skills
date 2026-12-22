@@ -1058,7 +1058,8 @@ def test_inherited_git_environment_never_reaches_another_repository(remote, monk
     attributes = tmp_path / "global-attributes"
     attributes.write_text("* text eol=crlf\n")
     with open(os.environ["GIT_CONFIG_GLOBAL"], "a") as config:
-        config.write(f"[core]\n\tautocrlf = true\n\tattributesFile = {attributes.as_posix()}\n")
+        config.write(f"[core]\n\tautocrlf = true\n\tattributesFile = {attributes.as_posix()}\n\tsplitIndex = true\n")
+        config.write("[clone]\n\tdefaultRemoteName = upstream\n")
     with monkeypatch.context() as hook:  # what a git hook or a shell inside another repo exports
         hook.setenv("GIT_DIR", str(other / ".git"))
         hook.setenv("GIT_WORK_TREE", str(other))
