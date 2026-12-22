@@ -478,18 +478,6 @@
       }
     ]
   },
-  "attack-surface-analysis": {
-    "digest": "3bc9ae8549abbee66d7730e9a2f608b361eab635ac12234b7c856984f93b4d91",
-    "name": "attack-surface-analysis",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-security/skills/attack-surface-analysis",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
-      }
-    ]
-  },
   "attack-tree-construction": {
     "digest": "addfebde89aebb0565d622ef393035e39bd6750aa4b834466133c96ac761d161",
     "name": "attack-tree-construction",
@@ -822,30 +810,6 @@
       }
     ]
   },
-  "breakdown-diagnosis": {
-    "digest": "14a0ead221f8dff34278a4dbb7bb215d28ffe341800fabde009263a4423b6ac9",
-    "name": "breakdown-diagnosis",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/breakdown-diagnosis",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
-      }
-    ]
-  },
-  "breakdown-to-next-report": {
-    "digest": "afdd4312a5f66c575e14c653c11fcec94eac5fd9f9a1eb3991d8122335579c6f",
-    "name": "breakdown-to-next-report",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/breakdown-to-next-report",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
-      }
-    ]
-  },
   "build-mcp-app": {
     "digest": "b69698f93f02d22acafbf427f700bf414b3afe97eb22f02a427acf43a49bb7e7",
     "name": "build-mcp-app",
@@ -1038,18 +1002,6 @@
       }
     ]
   },
-  "ci-review": {
-    "digest": "c8e393d7a72930fc8f638ec8ed0b2c2d23264edf4cfb8e3e332bd9252562f100",
-    "name": "ci-review",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-security/skills/ci-review",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
-      }
-    ]
-  },
   "cirq": {
     "digest": "c3c068f2fd921361e86c14688bc37fcabc6577971f9d3f81bb31614c02a385de",
     "name": "cirq",
@@ -1151,18 +1103,6 @@
         "path": "dev-toolkit/skills/claude-md-updater",
         "repository": "https://github.com/jamditis/claude-skills-journalism.git",
         "revision": "a3571988d7be4e9d70e677006e313e72fe4e8328"
-      }
-    ]
-  },
-  "claude-security": {
-    "digest": "1e7af4e27ebc79226fb27a02e5b68d0657a939cd23eed3f2c2c64b1f448f5144",
-    "name": "claude-security",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-security/skills/claude-security",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
       }
     ]
   },
@@ -1521,42 +1461,6 @@
       }
     ]
   },
-  "custom-connector": {
-    "digest": "8324ac2676829c0773dba7800683976f9fcf0ef7063e57af0b7dc7bc6530c55f",
-    "name": "custom-connector",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/custom-connector",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
-      }
-    ]
-  },
-  "customer-inquiry-intake": {
-    "digest": "a1df4b8aacf1f7638f0e8a482faf593eaae66abe9559dc198afd875782e5a62e",
-    "name": "customer-inquiry-intake",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/customer-inquiry-intake",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c9308d8f85c0dd11919e9c9620743e5246980241"
-      }
-    ]
-  },
-  "daily-production-report": {
-    "digest": "2c3e23a1e70bf6e1f3f50eaa297e34ac8fbbdee7c412a0f16d022647bc80161a",
-    "name": "daily-production-report",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/daily-production-report",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c9308d8f85c0dd11919e9c9620743e5246980241"
-      }
-    ]
-  },
   "dask": {
     "digest": "9fb40fb4528435ed3d9a93910af733013bf11f95c074a284a12019ef36d2df83",
     "name": "dask",
@@ -1566,18 +1470,6 @@
         "path": "skills/dask",
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
         "revision": "06ce43d059369d7e1d7c3dad9f9df57c120f9368"
-      }
-    ]
-  },
-  "data-consolidate": {
-    "digest": "8cb9d82d4124f4249ae115ad24e3bdb9b54bf5149958bc4822a79de508d00e52",
-    "name": "data-consolidate",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/data-consolidate",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
       }
     ]
   },
@@ -1842,18 +1734,6 @@
         "path": "skills/depmap",
         "repository": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
         "revision": "06ce43d059369d7e1d7c3dad9f9df57c120f9368"
-      }
-    ]
-  },
-  "design-space-explore": {
-    "digest": "424c76e1fe2b2a3b9d260f7c4e49ef51727ec61216e0e94a3f56f22ee799982d",
-    "name": "design-space-explore",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/design-space-explore",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
       }
     ]
   },
@@ -3211,30 +3091,6 @@
       }
     ]
   },
-  "inspection-to-capa": {
-    "digest": "91a2705005a82b4b41cedd1ce4a29bb221b0d140f1d4e7825a0e0618cd4657bf",
-    "name": "inspection-to-capa",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/inspection-to-capa",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
-      }
-    ]
-  },
-  "install-cli": {
-    "digest": "acb70a5d0d2081de6938bf0c5712ff63415a84f5cc210d2e77f891db80da69f9",
-    "name": "install-cli",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-security/skills/install-cli",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
-      }
-    ]
-  },
   "interaction-design": {
     "digest": "c33cb2ff028f1a97be53c693098c1aa28faea5bce2ed591963148ff8b68addb1",
     "name": "interaction-design",
@@ -4071,18 +3927,6 @@
       }
     ]
   },
-  "morning-plant-pulse": {
-    "digest": "b3269d256f7dc10db14b6d39ce10c2a8e9fc046f8fb4c4b84136628c19487328",
-    "name": "morning-plant-pulse",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/morning-plant-pulse",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c9308d8f85c0dd11919e9c9620743e5246980241"
-      }
-    ]
-  },
   "mosaic": {
     "digest": "871ec7dc6ed1cb496dd49ac07c0c051e97ed2fae2c36bbf10e59460aceecf8d8",
     "name": "mosaic",
@@ -4467,18 +4311,6 @@
       }
     ]
   },
-  "ncr-writeup": {
-    "digest": "6ef049cfd057815770ad53fcdd73c1a98c0501de4d34514d1e8aa71700e1e2dd",
-    "name": "ncr-writeup",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/ncr-writeup",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
-      }
-    ]
-  },
   "networkx": {
     "digest": "17865403b58c80938ef6202a6015727ef9495da6cd6f17ac6ad0073c28c32623",
     "name": "networkx",
@@ -4668,18 +4500,6 @@
         "path": "plugins/incident-response/skills/on-call-handoff-patterns",
         "repository": "https://github.com/wshobson/agents.git",
         "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
-      }
-    ]
-  },
-  "onboarding": {
-    "digest": "a81ce0d7828120485bb6d527d6816f3c063f34acec751222abbc2c34f5902567",
-    "name": "onboarding",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/onboarding",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
       }
     ]
   },
@@ -6139,18 +5959,6 @@
       }
     ]
   },
-  "quote-build": {
-    "digest": "aac66b4d4d1f3ef18eaefa39908b165c469622c760455fe08b10aea4250bb74a",
-    "name": "quote-build",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/quote-build",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c9308d8f85c0dd11919e9c9620743e5246980241"
-      }
-    ]
-  },
   "qutip": {
     "digest": "1459c9c3579349b87e00e9f284b32b64a9d95ac238683088b75110c88fb0e41b",
     "name": "qutip",
@@ -6507,18 +6315,6 @@
       }
     ]
   },
-  "rfq-to-quote": {
-    "digest": "c561dd27b974cdfb9881e4050b97e33e369c997d5d67499fca197073580f255b",
-    "name": "rfq-to-quote",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/rfq-to-quote",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c9308d8f85c0dd11919e9c9620743e5246980241"
-      }
-    ]
-  },
   "risk-metrics-calculation": {
     "digest": "25cea53cad76fad0fcc699396b18b593400badb07bc3d37eb49e36114fef1003",
     "name": "risk-metrics-calculation",
@@ -6528,18 +6324,6 @@
         "path": "plugins/quantitative-trading/skills/risk-metrics-calculation",
         "repository": "https://github.com/wshobson/agents.git",
         "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
-      }
-    ]
-  },
-  "root-cause-capa": {
-    "digest": "105a5351a3388f5232dd544c2c4edc3bd8960f9f707698e667e6db5ea04423f3",
-    "name": "root-cause-capa",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/root-cause-capa",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
       }
     ]
   },
@@ -7571,30 +7355,6 @@
       }
     ]
   },
-  "supplier-escape-to-alternate-source": {
-    "digest": "2fd0e87d64408e99a81eef14c62786bb35ec21b53f40661082f6aca5a55ff032",
-    "name": "supplier-escape-to-alternate-source",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/supplier-escape-to-alternate-source",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
-      }
-    ]
-  },
-  "supplier-quote-request": {
-    "digest": "0054bf0777e795e473f52298553ce4fdc3186b5257a6f5e395f752ed08e3dbe3",
-    "name": "supplier-quote-request",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/supplier-quote-request",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
-      }
-    ]
-  },
   "supply-chain-hardening": {
     "digest": "b55015a448ec145fdfccee10a3a9006605afe6c513cc38b9cf282ff63ec31c21",
     "name": "supply-chain-hardening",
@@ -7912,18 +7672,6 @@
         "path": "plugins/conductor/skills/track-management",
         "repository": "https://github.com/wshobson/agents.git",
         "revision": "36715e2bc3094d584612ec4cf91d290bfb526ac8"
-      }
-    ]
-  },
-  "trade-study-report": {
-    "digest": "b54601df8479d479899de64f8818eeefc7028173e1b142964878ff461d67c79f",
-    "name": "trade-study-report",
-    "origins": [
-      {
-        "current": true,
-        "path": "plugins/claude-for-manufacturing/skills/trade-study-report",
-        "repository": "https://github.com/anthropics/claude-plugins-official.git",
-        "revision": "c976f697a0dd0ea98e9836908c6954f490674239"
       }
     ]
   },
