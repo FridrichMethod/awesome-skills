@@ -85,7 +85,8 @@ def display(path: Path) -> str:
 
 
 def shorten(text: str) -> str:
-    text = " ".join(str(text).split())
+    text = "".join(c if c.isprintable() else " " for c in str(text))  # upstream text: no terminal controls
+    text = " ".join(text.split())
     return text if len(text) <= WIDTH else text[: WIDTH - 3].rstrip() + "..."
 
 

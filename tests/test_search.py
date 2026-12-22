@@ -91,6 +91,14 @@ def test_the_exact_id_ranks_first_and_output_is_bounded(library):
     assert long.endswith("...") and len(long.split(" - ", 1)[1]) == 150
 
 
+def test_a_description_cannot_send_control_characters_to_the_terminal(library):
+    """A double-quoted YAML scalar may decode to them, and search shows skills nobody reviewed."""
+    index = json.loads((library / installer.INDEX).read_text())
+    index["skills"]["alpha"]["description"] = "Plots\x1b[1A\x1b[2K\x07 \x9b2J \u202edata"
+    (library / installer.INDEX).write_text(json.dumps(index))
+    assert search(library, "plots").stdout.splitlines()[1:] == ["alpha - Plots [1A [2K 2J data"]
+
+
 def test_optional_results_are_distinct_from_visible_and_respect_client_support(library, tmp_path):
     path = library / installer.INDEX
     index = json.loads(path.read_text())
