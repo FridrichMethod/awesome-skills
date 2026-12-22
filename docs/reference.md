@@ -105,8 +105,9 @@ The data directory holds `library/` for remote installs and
 `bin/awesome-skills` for the launcher. Windows also gets
 `bin/awesome-skills.ps1`. The state directory holds `codex.json`,
 `claude.json` and `backups/`. The launcher remembers the installation's
-paths and Python executable. Keep the checkout available if you installed
-from local files.
+paths and Python executable, plus `SKILLS_BRANCH` and
+`SKILLS_REPOSITORY_URL` if set. Rerun the bootstrap without them to return
+to the defaults. Keep the checkout available if you installed from local files.
 
 Keep state and data outside client discovery paths. They can share a
 directory. All client destinations must be separate, including when you
