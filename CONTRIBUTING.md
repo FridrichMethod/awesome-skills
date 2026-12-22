@@ -67,7 +67,8 @@ what it requires at runtime and where its redistribution terms appear.
 1. Add the HTTPS Git URL, unique source key and description to `UPSTREAMS`
    in [scripts/sync_skills.py](scripts/sync_skills.py). Assign that key to
    exactly one `catalog` group in [subsets.json](subsets.json). Update
-   [the source list](docs/sources.md).
+   [the source list](docs/sources.md). If the packages omit the upstream
+   license, add its notice to [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 2. Choose the import scope. Default discovery uses skill directories and
    skips nested roots. `EXCLUDE` omits exact paths. For a few Markdown-only
    directories under a repository MIT notice, use `INCLUDE`.

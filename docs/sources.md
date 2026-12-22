@@ -84,8 +84,9 @@ installer verifies the selected files against those pins.
 The [MIT license](../LICENSE) covers this project's curation, scripts and
 workflows. Each skill retains its upstream terms. Before reusing a skill,
 check its `LICENSE`, `NOTICE`, README and inline notices, including those in
-supporting directories. If the package omits a license file, check the
-upstream repository at the revision recorded for that skill.
+supporting directories. If the package omits a license file, check
+[the third-party notices](../THIRD_PARTY_NOTICES.md) and the upstream
+repository at the revision recorded for that skill.
 
 - The Orchestra and ECC selections include copies of the projects' MIT
   notices. See [PEFT](../skills/peft/LICENSE) and
